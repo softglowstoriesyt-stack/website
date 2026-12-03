@@ -6,8 +6,9 @@ interface Props {
   timerDefault?: "0" | "30" | "60" | "90" | "end";
   eager?: boolean;
   poster?: string;
+  depth?: boolean;
 }
-const { id, title, playLabel = "Play", timerDefault = "0", eager = false, poster } = Astro.props;
+const { id, title, playLabel = "Play", timerDefault = "0", eager = false, poster, depth = false } = Astro.props;
 const preview = poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const chips = [
   { value: "0", label: "Off" },
@@ -20,7 +21,7 @@ const chips = [
 
 <div class="listen">
   <div class="embed" data-youtube={id}>
-    <img src={preview} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} decoding="async" />
+    <img src={preview} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} decoding="async" data-depth={depth ? "" : undefined} />
     <button type="button" class="play" data-title={title}>
       {playLabel}
       <span class="visually-hidden"> {title} on YouTube</span>

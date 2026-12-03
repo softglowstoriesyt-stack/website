@@ -24,6 +24,7 @@ import {
 } from "../lib/episodes";
 
 const tonight = tonightEpisode();
+const still = heroImage(tonight) || youtubeThumb(tonight);
 
 const description = tonight.summary;
 const image = youtubeThumb(tonight);
@@ -80,8 +81,35 @@ const places = [
 
 <Base title={tonight.title} documentTitle={documentTitle(tonight)} description={description} image={image} imageAlt={tonight.title} jsonLd={[podcast, video]}>
   <div class="wrap">
-    <div class="hero-scene" data-parallax="0.035">
-    <article class="panel tonight" data-preview-root>
+    <p class="skip-cinema-row"><a class="skip-cinema" href="#tonight" data-skip-cinema>Skip to tonight</a></p>
+    <div class="cinema" data-cinema style="--p: 0">
+      <div class="cinema-track">
+      <div class="cinema-sticky">
+        <div class="cinema-stage" data-cinema-stage aria-hidden="true">
+          <div class="cine-layer cine-sky"></div>
+          <div class="cine-town">
+            <span style="--h: 58%"></span>
+            <span style="--h: 74%"></span>
+            <span style="--h: 46%"></span>
+            <span style="--h: 68%"></span>
+            <span style="--h: 40%"></span>
+            <span style="--h: 72%"></span>
+            <span style="--h: 54%"></span>
+            <span style="--h: 66%"></span>
+            <span style="--h: 48%"></span>
+          </div>
+          <div class="cine-road"></div>
+          <div class="cine-window">
+            <img src={still} alt="" width="1280" height="720" />
+            <span class="cine-bloom"></span>
+          </div>
+          <div class="cine-mist"></div>
+          <div class="rain-layer"></div>
+          <div class="rain-layer far"></div>
+        </div>
+      </div>
+      </div>
+        <article id="tonight" class="panel tonight cinema-card" tabindex="-1" data-preview-root>
       <div class="tonight-copy">
         <p class="kicker">Tonight · {kindLabel(tonight)} · {tonight.place}</p>
         <h1>{tonight.title}</h1>
@@ -112,10 +140,10 @@ const places = [
           <a href={pin} rel="noopener noreferrer">Save on Pinterest</a>
         </p>
       </div>
-    </article>
+        </article>
     </div>
 
-    <section class="chooser" id="chooser" data-parallax="0.03">
+    <section class="chooser" id="chooser">
       <h2>Which town tonight?</h2>
       <div class="timer-chips" role="group" aria-label="Mood">
         {

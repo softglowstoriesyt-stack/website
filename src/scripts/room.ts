@@ -624,6 +624,82 @@ function bindChooser() {
   });
 }
 
+function bindCinema() {
+  const root = document.querySelector<HTMLElement>("[data-cinema]");
+  const skip = document.querySelector<HTMLAnchorElement>("[data-skip-cinema]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const arrive = () => {
+    if (!root) {
+      document.getElementById("tonight")?.scrollIntoView();
+      return;
+    }
+    const top = root.offsetTop + root.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+    document.getElementById("tonight")?.focus();
+  };
+  skip?.addEventListener("click", (event) => {
+    event.preventDefault();
+    arrive();
+  });
+  if (!root || reduced || document.documentElement.classList.contains("cinema-static")) return;
+  let ticking = false;
+  const update = () => {
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
+    let progress = 0;
+    if (mobile) {
+      const card = document.getElementById("tonight");
+      const span = Math.max((card?.offsetTop || 0) - root.offsetTop, 1);
+      const scrolled = Math.min(Math.max(window.scrollY - root.offsetTop, 0), span);
+      progress = scrolled / span;
+    } else {
+      const track = root.querySelector<HTMLElement>(".cinema-track");
+      const total = (track?.offsetHeight || 0) - window.innerHeight;
+      const scrolled = Math.min(Math.max(-(track?.getBoundingClientRect().top || 0), 0), Math.max(total, 0));
+      progress = total > 0 ? scrolled / total : 1;
+    }
+    root.style.setProperty("--p", progress.toFixed(4));
+    ticking = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+}
+
+function bindDepth() {
+  if (document.documentElement.classList.contains("cinema-static")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const nodes = [...document.querySelectorAll<HTMLElement>("[data-depth]")];
+  if (!nodes.length) return;
+  let ticking = false;
+  const update = () => {
+    const height = window.innerHeight || 1;
+    for (const node of nodes) {
+      const rect = node.getBoundingClientRect();
+      const center = (rect.top + rect.height / 2) / height;
+      const shift = Math.max(-12, Math.min(12, (0.5 - center) * 18));
+      node.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.035)`;
+    }
+    ticking = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+}
+
 function bindTimerToggle() {
   document.querySelectorAll<HTMLButtonElement>("[data-timer-toggle]").forEach((button) => {
     if (button.dataset.bound === "1") return;
@@ -648,3 +724,5 @@ bindShare();
 bindCadence();
 bindChooser();
 bindTimerToggle();
+bindCinema();
+bindDepth();
