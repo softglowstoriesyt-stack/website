@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import { episodes, siteLinks } from "../../lib/episodes";
+
+const tonight = episodes.find((episode) => episode.id === "n27");
+if (!tonight) throw new Error("Tonight's story is missing");
+
+const rows = [
+  { href: siteLinks.youtube, label: "YouTube" },
+  { href: siteLinks.spotify, label: "Spotify" },
+  { href: siteLinks.apple, label: "Apple Podcasts" },
+  { href: siteLinks.amazon, label: "Amazon Music" },
+  { href: siteLinks.tiktok, label: "TikTok" },
+  { href: siteLinks.instagram, label: "Instagram" },
+  { href: siteLinks.pinterest, label: "Pinterest" },
+  { href: siteLinks.playAll, label: "All nights playlist" },
+  { href: "/stories/", label: "Stories" },
+].filter((row) => row.href);
+
+const description = `Tonight: ${tonight.title}. The other places to listen are listed below.`;
+---
+
+<Base title="Links" description={description} noindex={true}>
+  <div class="wrap page-intro">
+    <p class="eyebrow">Link in bio</p>
+    <h1>Soft Glow Stories</h1>
+    <nav class="link-hub" aria-label="Listen">
+      <a class="tonight-link" href={`/nights/${tonight.slug}/`}>Tonight: {tonight.title}</a>
+      {rows.map((row) => (
+        <a href={row.href} rel={row.href.startsWith("http") ? "noopener noreferrer" : undefined}>{row.label}</a>
+      ))}
+    </nav>
+  </div>
+</Base>

@@ -7,6 +7,10 @@ export default defineConfig({
   trailingSlash: "always",
   output: "static",
   devToolbar: { enabled: false },
+  redirects: {
+    "/stories": "/nights/",
+    "/places": "/nights/",
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.includes("/notes/a-lamp-and-the-rain") && !page.includes("video-sitemap"),

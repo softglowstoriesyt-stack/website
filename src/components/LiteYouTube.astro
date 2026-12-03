@@ -3,9 +3,17 @@ interface Props {
   id: string;
   title: string;
   playLabel?: string;
+  timerDefault?: "0" | "30" | "60" | "90" | "end";
 }
-const { id, title, playLabel = "Play" } = Astro.props;
+const { id, title, playLabel = "Play", timerDefault = "0" } = Astro.props;
 const poster = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const chips = [
+  { value: "0", label: "Off" },
+  { value: "30", label: "30 min" },
+  { value: "60", label: "60 min" },
+  { value: "90", label: "90 min" },
+  { value: "end", label: "Stop before the end" },
+];
 ---
 
 <div class="listen">
@@ -17,16 +25,15 @@ const poster = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     </button>
   </div>
   <div class="listen-tools">
-    <label>
-      Timer
-      <select data-timer>
-        <option value="0">Off</option>
-        <option value="30">30 min</option>
-        <option value="45">45 min</option>
-        <option value="60">60 min</option>
-        <option value="90">90 min</option>
-      </select>
-    </label>
+    <div class="timer-chips" role="group" aria-label="Timer">
+      {
+        chips.map((chip) => (
+          <button type="button" data-timer-value={chip.value} aria-pressed={chip.value === timerDefault ? "true" : "false"}>
+            {chip.label}
+          </button>
+        ))
+      }
+    </div>
     <p class="timer-status" data-timer-status role="status"></p>
   </div>
 </div>

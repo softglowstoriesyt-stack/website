@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
+import SuggestTown from "../../components/SuggestTown.astro";
 import { episodes, placeNames, shelves } from "../../lib/episodes";
 
 const groups = shelves(episodes);
@@ -47,6 +48,7 @@ const filters = [
         {places.map((place) => <option value={place}>{place}</option>)}
       </select>
     </label>
+    <SuggestTown />
 
     {
       groups.map((group) => (
