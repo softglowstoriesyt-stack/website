@@ -1,3 +1,76 @@
-# New repo
+# Soft Glow Stories
 
-This repo was created by a Cursor cloud agent.
+The website for [softglowstories.com](https://softglowstories.com): slow bedtime stories, set in rainy British towns. One soft British voice, rain, and no music.
+
+The site is a static build. GitHub Pages serves the `dist` folder. There is no server, no account, and no tracking script.
+
+## Run it locally
+
+Node.js 22 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server listens on port 4187. `npm run build` checks the catalogue, writes `dist/`, and checks that every episode page exists.
+
+## Add an episode
+
+Append one object to `src/data/episodes.json`. The next build makes the page, the catalogue card, and the sitemap entry.
+
+```json
+{
+  "id": "n28",
+  "night": 28,
+  "kind": "night",
+  "slug": "whitstable-oyster-loft",
+  "title": "A Rainy Night in the Whitstable Oyster Loft",
+  "seoTitle": "A Rainy Night in the Whitstable Oyster Loft | A Rainy Victorian Sleep Story",
+  "youtubeId": "xxxxxxxxxxx",
+  "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
+  "spotifyNote": "show",
+  "fullNightId": null,
+  "published": "2026-12-05",
+  "durationSeconds": 7200,
+  "lengthLabel": "2 hr",
+  "themes": ["rain", "sea"],
+  "place": "Whitstable",
+  "year": 1888,
+  "summary": "Rain on an oyster loft above the street in Whitstable, one gold lamp in the window.",
+  "description": "What a listener should know: the place, what is real, and when the voice fades.",
+  "opening": "Tonight the last tub is covered, the lamp stays gold, and the rain keeps on the glass.",
+  "voiceFadesAt": "01:12:00",
+  "chapters": [{ "at": "0:00", "title": "The loft" }]
+}
+```
+
+`kind` is `night`, `compilation`, or `short`. Themes used by the filters are `rain`, `sea`, `train`, `snow`, and `compilation`. A short can point at its long night with `fullNightId` (for example `"n22"`). `spotifyNote` is `episode` when `spotifyUrl` is that night, and `show` when it opens the show.
+
+`opening` is optional. Leave it out, or set it to `null`, when there is no story opening to print.
+
+Sleep notes live in `src/data/notes.json`. A note with `"draft": true` is built so you can read it, marked noindex, left out of the sitemap, and disallowed in `robots.txt`.
+
+The catalogue page groups nights by place, with theme filters. It is not ordered by date.
+
+`/start/` is the first-visit page, including the visible questions. It does not emit FAQ schema.
+
+Each night page includes VideoObject JSON-LD. `video-sitemap.xml` lists every episode for Google. `robots.txt` points at both sitemaps.
+
+Lights down is a header control. It stores the choice in `localStorage` under `sgs-lights`. The sleep timer sits beside the player and uses the YouTube IFrame API only after Play. Where `setVolume` is available the sound eases down, then the story pauses. On iPhone and iPad it pauses without a fade.
+
+A night page has a Pinterest link. It is a normal link to Pinterest’s save page, not a Pinterest script.
+
+## Deploy
+
+Push to `main`. The GitHub Actions workflow `.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages.
+
+In the repository settings, set Pages to **GitHub Actions**. The custom domain is `softglowstories.com`. `public/CNAME` is copied into the build and contains that hostname. Point the domain’s A records and `www` CNAME at GitHub Pages, then wait for the certificate.
+
+## Fonts
+
+Headings and the story text use Libre Caslon Text, self-hosted from `public/fonts/`. The files are the SIL Open Font License build. The license is `public/fonts/OFL.txt`.
+
+## What is not here
+
+There is no email form that sends anywhere, and no affiliate code. Two hidden sections in the footer (`future-signup` and `future-sleep-kit`) are placeholders for later. They are not shown, and they do not load a third-party script.

@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import LiteYouTube from "../components/LiteYouTube.astro";
+import {
+  episodes,
+  heroImage,
+  isoDuration,
+  kindLabel,
+  pinterestHref,
+  siteLinks,
+  youtubeWatchUrl,
+} from "../lib/episodes";
+
+const tonight = episodes.find((episode) => episode.id === "n27");
+if (!tonight) throw new Error("Tonight's story is missing");
+
+const description = tonight.summary;
+const image = heroImage(tonight);
+const imageUrl = new URL(image, Astro.site).href;
+const pageUrl = new URL(`/nights/${tonight.slug}/`, Astro.site).href;
+const pin = pinterestHref(pageUrl, imageUrl, tonight.summary);
+
+const podcast = {
+  "@context": "https://schema.org",
+  "@type": "PodcastSeries",
+  name: "Soft Glow Stories",
+  alternateName: "Soft Glow Stories: Rainy Victorian Sleep Stories",
+  description: "Rainy Victorian sleep stories. One soft British voice, and no music. Press play, lights down.",
+  url: "https://softglowstories.com/",
+  inLanguage: "en-GB",
+  webFeed: siteLinks.rss,
+  image: "https://softglowstories.com/images/og-home.jpg",
+  author: { "@type": "Organization", name: "Soft Glow Stories" },
+  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon],
+};
+
+const video: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: tonight.seoTitle,
+  description: tonight.summary,
+  thumbnailUrl: imageUrl,
+  uploadDate: tonight.published,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${tonight.youtubeId}`,
+  contentUrl: youtubeWatchUrl(tonight.youtubeId),
+  url: new URL(`/nights/${tonight.slug}/`, Astro.site).href,
+  inLanguage: "en-GB",
+  publisher: { "@type": "Organization", name: "Soft Glow Stories" },
+};
+const duration = isoDuration(tonight.durationSeconds);
+if (duration) video.duration = duration;
+
+const places = [
+  ["Durham", "Durham"],
+  ["Plymouth", "Plymouth"],
+  ["Whitby", "Whitby"],
+  ["York", "York"],
+];
+---
+
+<Base title={tonight.title} description={description} image={image} imageAlt={tonight.title} jsonLd={[podcast, video]}>
+  <div class="wrap">
+    <article class="panel tonight">
+      <div class="tonight-media">
+        <LiteYouTube id={tonight.youtubeId} title={tonight.seoTitle} playLabel="Play tonight" />
+      </div>
+      <div class="tonight-copy">
+        <p class="kicker">Tonight · {kindLabel(tonight)} · {tonight.place}</p>
+        <h1>{tonight.title}</h1>
+        <p class="summary">{tonight.summary}</p>
+        <p class="tagline">Rainy Victorian sleep stories. Press play, lights down.</p>
+        <p class="voice-links">
+          <a href={youtubeWatchUrl(tonight.youtubeId)}>YouTube</a>
+          <a href={tonight.spotifyUrl}>Spotify</a>
+          <a href={`/nights/${tonight.slug}/`}>The night begins</a>
+          <a href={pin} rel="noopener noreferrer">Save on Pinterest</a>
+        </p>
+      </div>
+    </article>
+
+    <nav class="paths" aria-label="Browse">
+      <a class="path" href="/nights/#rain"><strong>Rain</strong><span>Tea rooms, libraries, bakehouses</span></a>
+      <a class="path" href="/nights/#sea"><strong>Sea</strong><span>Cabins, harbours, lighthouse lamps</span></a>
+      <a class="path" href="/nights/#train"><strong>Train</strong><span>Night mail and a quiet berth</span></a>
+      <a class="path" href="/nights/#places"><strong>By place</strong><span>The town, not the date</span></a>
+    </nav>
+
+    <nav class="paths" aria-label="Places">
+      {
+        places.map(([label, place]) => (
+          <a class="path" href={`/nights/?place=${encodeURIComponent(place)}#places`}>
+            <strong>{label}</strong>
+            <span>Nights in this town</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <p class="voice-note"><a href="/start/">New here? Start here.</a></p>
+  </div>
+</Base>

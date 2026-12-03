@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import notes from "../../data/notes.json";
+
+const description = "Short notes on listening to Soft Glow Stories. The first one is still a draft.";
+---
+
+<Base title="Sleep notes" description={description}>
+  <div class="wrap prose page-intro">
+    <p class="eyebrow">Listening</p>
+    <h1>Sleep notes</h1>
+    <p>
+      A small shelf of notes about how these nights are meant to be heard. Not reviews, and not a method.
+      Just the practical things: the lamp, the volume, the timer.
+    </p>
+    <ul class="chapters">
+      {
+        notes.map((note) => (
+          <li>
+            <time>{note.draft ? "Draft" : note.date}</time>
+            <span>
+              <a href={`/notes/${note.slug}/`}>{note.title}</a>
+              {note.draft ? " — not finished, and not listed for search." : ""}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

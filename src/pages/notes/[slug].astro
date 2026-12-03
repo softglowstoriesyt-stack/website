@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import notes from "../../data/notes.json";
+
+export function getStaticPaths() {
+  return notes.map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
+}
+
+interface Note {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  draft: boolean;
+  paragraphs: string[];
+}
+
+const { note } = Astro.props as { note: Note };
+---
+
+<Base title={note.title} description={note.description} noindex={note.draft}>
+  <article class="wrap prose page-intro">
+    <p class="crumbs"><a href="/notes/">Sleep notes</a></p>
+    {note.draft && <p class="draft-flag">Draft</p>}
+    <h1>{note.title}</h1>
+    {note.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</Base>

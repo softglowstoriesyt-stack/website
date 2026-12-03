@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import NightCard from "../../components/NightCard.astro";
+import { episodes, placeNames, shelves } from "../../lib/episodes";
+
+const groups = shelves(episodes);
+const places = placeNames();
+const description =
+  "Browse Soft Glow Stories by place and by theme: rain, sea, train, snow, and the long nights.";
+
+const filters = [
+  { id: "all", label: "All" },
+  { id: "rain", label: "Rain" },
+  { id: "sea", label: "Sea" },
+  { id: "train", label: "Train" },
+  { id: "snow", label: "Snow" },
+  { id: "long", label: "Long nights" },
+  { id: "shorts", label: "Shorts" },
+];
+---
+
+<Base title="All nights" description={description}>
+  <div class="wrap" data-catalogue>
+    <header class="page-intro" id="places">
+      <p class="eyebrow">By place and theme</p>
+      <h1>All nights</h1>
+      <p class="lede">
+        The shelf is the town, then the kind of night. Rain, sea, a train, or snow. Dates are on the night itself,
+        not the way through the list.
+      </p>
+    </header>
+
+    <div class="filters" role="toolbar" aria-label="Theme">
+      {
+        filters.map((filter) => (
+          <button type="button" data-filter={filter.id} aria-pressed={filter.id === "all" ? "true" : "false"}>
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <label class="place-label">
+      Place
+      <select data-place>
+        <option value="">All places</option>
+        {places.map((place) => <option value={place}>{place}</option>)}
+      </select>
+    </label>
+
+    {
+      groups.map((group) => (
+        <section class="place-group" data-place-group={group.place}>
+          <h2>{group.place}</h2>
+          <ul class="grid">
+            {group.episodes.map((episode) => <NightCard episode={episode} />)}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="empty" data-catalogue-empty hidden>Nothing on this shelf.</p>
+  </div>
+</Base>

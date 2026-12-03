@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /notes/a-lamp-and-the-rain
+
+Sitemap: https://softglowstories.com/sitemap-index.xml
+Sitemap: https://softglowstories.com/video-sitemap.xml

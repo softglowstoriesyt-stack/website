@@ -1,0 +1,44 @@
+---
+import { siteLinks } from "../lib/episodes";
+
+const links = [
+  { href: siteLinks.youtube, label: "YouTube" },
+  { href: siteLinks.spotify, label: "Spotify" },
+  { href: siteLinks.apple, label: "Apple Podcasts" },
+  { href: siteLinks.amazon, label: "Amazon Music" },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-row">
+    <a href="/nights/">All nights</a>
+    <a href="/start/">Start here</a>
+    <a href="/about/">About</a>
+    <a href="/notes/">Sleep notes</a>
+    {
+      links.map((link) => (
+        <a href={link.href} rel="noopener noreferrer">{link.label}</a>
+      ))
+    }
+  </div>
+  <p class="fine">
+    Listen only when it is safe to fall asleep. One soft British voice, rain, and no music.
+    The narration is an AI voice, Arthur Keel. Press play, lights down.
+  </p>
+  <p class="fine">Soft Glow Stories · softglowstories.com</p>
+</footer>
+
+<section hidden id="future-signup" data-placeholder="email-signup">
+  <h2>A quiet note, now and then</h2>
+  <p>A letter about new nights may live here later. This page does not collect an address, and it does not call a signup service.</p>
+  <form>
+    <label for="future-email">Email</label>
+    <input id="future-email" name="email" type="email" autocomplete="email" disabled />
+    <button type="button" disabled>Not open</button>
+  </form>
+</section>
+
+<section hidden id="future-sleep-kit" data-placeholder="sleep-kit">
+  <h2>A small sleep kit</h2>
+  <p>A quiet list of lamps and things for a rainy night may live here later. No shop, and no affiliate links.</p>
+</section>

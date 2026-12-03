@@ -1,0 +1,30 @@
+---
+import { cardImage, kindLabel, prettyLength, type Episode } from "../lib/episodes";
+
+interface Props {
+  episode: Episode;
+}
+const { episode } = Astro.props;
+const themes = episode.themes.join(" ");
+---
+
+<li data-kind={episode.kind} data-themes={themes} data-place={episode.kind === "compilation" ? "" : episode.place ?? ""}>
+  <a class="card" href={`/nights/${episode.slug}/`}>
+    <div class="card-media">
+      <img
+        src={cardImage(episode)}
+        alt=""
+        width="480"
+        height="360"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="badge">{kindLabel(episode)} · {prettyLength(episode)}</span>
+    </div>
+    <div class="card-body">
+      <p class="meta">{episode.place ?? (episode.kind === "compilation" ? "Several rooms" : "A short listen")}</p>
+      <h3>{episode.title}</h3>
+      <p>{episode.summary}</p>
+    </div>
+  </a>
+</li>

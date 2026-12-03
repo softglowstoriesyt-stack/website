@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+
+const description = "Where to begin with Soft Glow Stories, and answers to the questions people ask before the first night.";
+
+const questions = [
+  {
+    q: "Where do I begin?",
+    a: "Play tonight’s story. If you would rather start at the first room, the lending library in Saltwick-on-Stour is Night 2.",
+  },
+  {
+    q: "Is there music?",
+    a: "No. One soft British voice, and rain or snow. Nothing under it.",
+  },
+  {
+    q: "Do I need to watch?",
+    a: "No. Set the phone face down. The picture stays where it is.",
+  },
+  {
+    q: "When does the voice stop?",
+    a: "On most nights, a little after an hour. The time is written on the night. The rain carries on after that.",
+  },
+  {
+    q: "Are the places real?",
+    a: "The towns and the streets are real. The people, and sometimes the shop, are invented. Each night says which is which.",
+  },
+  {
+    q: "What is Lights down?",
+    a: "It dims this website: the sky, the pictures, the page. It does not change the recording. Your choice is remembered on this browser.",
+  },
+  {
+    q: "What does the timer do?",
+    a: "Choose 30, 45, 60 or 90 minutes beside the player. When the time is up the story pauses. Where the browser allows it, the sound eases down first. On an iPhone it pauses, without a fade.",
+  },
+  {
+    q: "Where else can I listen?",
+    a: "The same nights are on YouTube, Spotify, Apple Podcasts and Amazon Music. Links are in the footer.",
+  },
+];
+---
+
+<Base title="Start here" description={description}>
+  <div class="wrap prose page-intro">
+    <p class="eyebrow">First visit</p>
+    <h1>Start here</h1>
+    <p>
+      A night is a quiet room. Rain or snow on the glass, a lamp, and one voice. There is no plot to follow.
+      Press play, then look away.
+    </p>
+    <p>
+      <a class="btn btn-gold" href="/">Play tonight</a>
+    </p>
+    <p>
+      Or begin with <a href="/nights/lending-library/">the lending library</a>, the first room in the series.
+      The whole shelf, sorted by town, is on <a href="/nights/#places">All nights</a>.
+    </p>
+    <h2>Before you settle in</h2>
+    <p>
+      Volume low enough that the voice sits beside the rain. A lamp is enough. Lights down, in the header,
+      dims the page if the room is already dark. The timer is beside the player.
+    </p>
+    <h2 id="faq">Questions</h2>
+    {
+      questions.map((item) => (
+        <section>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </section>
+      ))
+    }
+  </div>
+</Base>
