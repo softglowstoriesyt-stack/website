@@ -1,9 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { episodes, siteLinks } from "../../lib/episodes";
+import { siteLinks, tonightEpisode } from "../../lib/episodes";
 
-const tonight = episodes.find((episode) => episode.id === "n27");
-if (!tonight) throw new Error("Tonight's story is missing");
+const tonight = tonightEpisode();
 
 const rows = [
   { href: siteLinks.youtube, label: "YouTube" },

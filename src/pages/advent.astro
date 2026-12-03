@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import { episodes, type Episode } from "../lib/episodes";
+
+const year = 2026;
+
+function nightForDay(day: number): Episode | undefined {
+  const iso = `${year}-12-${String(day).padStart(2, "0")}`;
+  return episodes
+    .filter((episode) => episode.kind === "night" && episode.public !== false && episode.published === iso)
+    .sort((a, b) => (b.night ?? 0) - (a.night ?? 0))[0];
+}
+
+const doors = Array.from({ length: 24 }, (_, index) => {
+  const day = index + 1;
+  return { day, night: nightForDay(day) };
+});
+
+const description = "A door for each day of December. When the date arrives, the door opens onto that night.";
+---
+
+<Base title="December" description={description}>
+  <div class="wrap page-intro">
+    <p class="eyebrow">December</p>
+    <h1>Twenty-four doors</h1>
+    <p class="lede">
+      One door for each day from the 1st to the 24th. A door opens on its date, when a night has been published for it.
+      Later doors stay shut.
+    </p>
+    <ol class="advent">
+      {
+        doors.map(({ day, night }) => (
+          <li>
+            <a
+              class="door"
+              data-advent-day={day}
+              data-night={night ? `/nights/${night.slug}/` : undefined}
+            >
+              <span class="door-num">{day}</span>
+              <span class="door-state" data-door-state>{night ? night.place : "Quiet"}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <script is:inline>
+    (function () {
+      var now = new Date();
+      var y = now.getFullYear();
+      var m = now.getMonth();
+      var openThrough = y > 2026 || (y === 2026 && m > 11) ? 24 : y === 2026 && m === 11 ? now.getDate() : 0;
+      document.querySelectorAll("[data-advent-day]").forEach(function (door) {
+        var day = Number(door.getAttribute("data-advent-day"));
+        var href = door.getAttribute("data-night");
+        var state = door.querySelector("[data-door-state]");
+        if (day > openThrough) {
+          door.setAttribute("aria-disabled", "true");
+          door.removeAttribute("href");
+          if (state) state.textContent = "Locked";
+          return;
+        }
+        if (!href) {
+          door.setAttribute("aria-disabled", "true");
+          if (state) state.textContent = "Quiet";
+          return;
+        }
+        door.setAttribute("href", href);
+        door.classList.add("is-open");
+        if (state) state.textContent = "Open";
+      });
+    })();
+  </script>
+</Base>

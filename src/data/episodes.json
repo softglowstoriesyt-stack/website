@@ -67,7 +67,10 @@
     ],
     "id": "n27",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": true,
+    "still": "/images/stills/rye-tea-room.jpg"
   },
   {
     "youtubeId": "98k2zBYgIws",
@@ -133,7 +136,10 @@
     ],
     "id": "n26",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/durham-bakehouse.jpg"
   },
   {
     "youtubeId": "craTruyo31w",
@@ -147,7 +153,8 @@
     "durationSeconds": 7801,
     "lengthLabel": "2 hr 10 min",
     "themes": [
-      "snow"
+      "snow",
+      "village"
     ],
     "place": "Haworth, West Yorkshire",
     "year": 1887,
@@ -195,7 +202,10 @@
     ],
     "id": "n25",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/haworth-snowed-in.jpg"
   },
   {
     "youtubeId": "B2sqmTYQoIw",
@@ -258,7 +268,10 @@
     ],
     "id": "n24",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": true,
+    "still": "/images/stills/edinburgh-mail-at-berwick.jpg"
   },
   {
     "youtubeId": "YgfBvbOAwFw",
@@ -272,7 +285,8 @@
     "durationSeconds": 7801,
     "lengthLabel": "2 hr 10 min",
     "themes": [
-      "rain"
+      "rain",
+      "library"
     ],
     "place": "Winchester",
     "year": 1887,
@@ -312,7 +326,10 @@
     ],
     "id": "n23",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/winchester-library.jpg"
   },
   {
     "youtubeId": "EBYLDaHQ_m8",
@@ -367,7 +384,10 @@
     ],
     "id": "n22",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/plymouth-cabin.jpg"
   },
   {
     "youtubeId": "TRUITuiTjyM",
@@ -381,7 +401,8 @@
     "durationSeconds": 7801,
     "lengthLabel": "2 hr 10 min",
     "themes": [
-      "rain"
+      "rain",
+      "village"
     ],
     "place": "Grasmere",
     "year": 1883,
@@ -421,7 +442,10 @@
     ],
     "id": "n21",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/grasmere-cottage.jpg"
   },
   {
     "youtubeId": "8ky6OkgxR1w",
@@ -475,7 +499,10 @@
     ],
     "id": "n20",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/lincoln-clockmaker.jpg"
   },
   {
     "youtubeId": "-AM7-ot-mSQ",
@@ -529,7 +556,10 @@
     ],
     "id": "n19",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/harrogate-tea-room.jpg"
   },
   {
     "youtubeId": "zgrV-BFDSo4",
@@ -584,7 +614,10 @@
     ],
     "id": "n18",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/bristol-harbour.jpg"
   },
   {
     "youtubeId": "ARwh2XHWZcM",
@@ -598,7 +631,8 @@
     "durationSeconds": 7421,
     "lengthLabel": "2 hr 3 min",
     "themes": [
-      "rain"
+      "rain",
+      "library"
     ],
     "place": "Norwich",
     "year": 1884,
@@ -638,7 +672,10 @@
     ],
     "id": "n17",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/norwich-bindery.jpg"
   },
   {
     "youtubeId": "N7NznF3N9p8",
@@ -693,7 +730,10 @@
     ],
     "id": "n16",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/dundee-lighthouse.jpg"
   },
   {
     "youtubeId": "hyxFoiaRdo4",
@@ -707,7 +747,8 @@
     "durationSeconds": 7421,
     "lengthLabel": "2 hr 3 min",
     "themes": [
-      "rain"
+      "rain",
+      "library"
     ],
     "place": "Exeter",
     "year": 1890,
@@ -763,7 +804,10 @@
     ],
     "id": "n15",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": true,
+    "still": "/images/stills/exeter-bookshop.jpg"
   },
   {
     "youtubeId": "M4EjGAAjTLs",
@@ -833,7 +877,10 @@
     ],
     "id": "n14",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/scarborough-bakehouse.jpg"
   },
   {
     "youtubeId": "11CluMXY9II",
@@ -903,7 +950,10 @@
     ],
     "id": "n13",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/cambridge-tavern.jpg"
   },
   {
     "youtubeId": "YURxcYRcmqE",
@@ -974,7 +1024,10 @@
     ],
     "id": "n12",
     "fullNightId": null,
-    "spotifyNote": "episode"
+    "spotifyNote": "episode",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/edinburgh-night-mail.jpg"
   },
   {
     "youtubeId": "Jo2RBNMht84",
@@ -1045,7 +1098,10 @@
     ],
     "id": "n11",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/whitby-lighthouse.jpg"
   },
   {
     "youtubeId": "mmyKG8BcfS0",
@@ -1059,7 +1115,8 @@
     "durationSeconds": 10801,
     "lengthLabel": "3 hr",
     "themes": [
-      "rain"
+      "rain",
+      "library"
     ],
     "place": "Oxford",
     "year": 1891,
@@ -1115,7 +1172,10 @@
     ],
     "id": "n10",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/oxford-bookshop.jpg"
   },
   {
     "youtubeId": "th5gi17K7S8",
@@ -1186,7 +1246,10 @@
     ],
     "id": "n09",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/bath-night-mail.jpg"
   },
   {
     "youtubeId": "pcn94723kXY",
@@ -1256,7 +1319,10 @@
     ],
     "id": "n08",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/york-coaching-inn.jpg"
   },
   {
     "youtubeId": "D9r5AdoTppg",
@@ -1271,7 +1337,8 @@
     "lengthLabel": "2 hr",
     "themes": [
       "rain",
-      "sea"
+      "sea",
+      "village"
     ],
     "place": "Ebbsworth, Essex",
     "year": 1888,
@@ -1327,7 +1394,10 @@
     ],
     "id": "n07",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/essex-tide-mill.jpg"
   },
   {
     "youtubeId": "9pOqV2toeZc",
@@ -1341,7 +1411,8 @@
     "durationSeconds": 7201,
     "lengthLabel": "2 hr",
     "themes": [
-      "rain"
+      "rain",
+      "village"
     ],
     "place": "Brindleford, Somerset",
     "year": 1887,
@@ -1389,7 +1460,10 @@
     ],
     "id": "n06",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/glove-makers-window.jpg"
   },
   {
     "youtubeId": "Oznn-hMvpaQ",
@@ -1403,7 +1477,8 @@
     "durationSeconds": 7201,
     "lengthLabel": "2 hr",
     "themes": [
-      "rain"
+      "rain",
+      "village"
     ],
     "place": "Aldermere, Norfolk",
     "year": 1888,
@@ -1451,7 +1526,10 @@
     ],
     "id": "n05",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/dyers-loft.jpg"
   },
   {
     "youtubeId": "hYJWea2kXfs",
@@ -1465,7 +1543,8 @@
     "durationSeconds": 7201,
     "lengthLabel": "2 hr",
     "themes": [
-      "rain"
+      "rain",
+      "village"
     ],
     "place": "Thurlbridge, Gloucestershire",
     "year": 1885,
@@ -1509,7 +1588,10 @@
     ],
     "id": "n04",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/gloucestershire-choir-vestry.jpg"
   },
   {
     "youtubeId": "I_vyi3voJR8",
@@ -1568,7 +1650,10 @@
     ],
     "id": "n03",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/chandlers-back-room.jpg"
   },
   {
     "youtubeId": "T9hFUi4TANc",
@@ -1582,7 +1667,8 @@
     "durationSeconds": 7201,
     "lengthLabel": "2 hr",
     "themes": [
-      "rain"
+      "rain",
+      "library"
     ],
     "place": "Saltwick-on-Stour, Suffolk",
     "year": 1886,
@@ -1630,7 +1716,10 @@
     ],
     "id": "n02",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/lending-library.jpg"
   },
   {
     "youtubeId": "90yr1kCb8Qk",
@@ -1674,7 +1763,10 @@
     ],
     "id": "c8",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/rainy-victorian-rooms.jpg"
   },
   {
     "youtubeId": "9TcrtcSHO-s",
@@ -1719,7 +1811,10 @@
     ],
     "id": "c9",
     "fullNightId": null,
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/nine-hours.jpg"
   },
   {
     "youtubeId": "-djUdS1BpTU",
@@ -1745,7 +1840,10 @@
     "chapters": [],
     "id": "s12",
     "fullNightId": "n27",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-rye-christmas.jpg"
   },
   {
     "youtubeId": "5jKdLotzrY8",
@@ -1771,7 +1869,10 @@
     "chapters": [],
     "id": "s13",
     "fullNightId": "n26",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-durham-christmas.jpg"
   },
   {
     "youtubeId": "3CSn8fkH62E",
@@ -1797,7 +1898,10 @@
     "chapters": [],
     "id": "s11",
     "fullNightId": "n25",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-haworth-snow.jpg"
   },
   {
     "youtubeId": "WVuT_GVTGVE",
@@ -1824,7 +1928,10 @@
     "chapters": [],
     "id": "s10",
     "fullNightId": "n24",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-berwick.jpg"
   },
   {
     "youtubeId": "hVWSi69zPHI",
@@ -1839,7 +1946,8 @@
     "lengthLabel": "Short",
     "themes": [
       "rain",
-      "short"
+      "short",
+      "library"
     ],
     "place": "Winchester",
     "year": null,
@@ -1850,7 +1958,10 @@
     "chapters": [],
     "id": "s09",
     "fullNightId": "n23",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-winchester.jpg"
   },
   {
     "youtubeId": "GHHr9dxKRkM",
@@ -1876,7 +1987,10 @@
     "chapters": [],
     "id": "s08",
     "fullNightId": "n19",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-harrogate.jpg"
   },
   {
     "youtubeId": "AFs7CD3V-PQ",
@@ -1903,7 +2017,10 @@
     "chapters": [],
     "id": "s07",
     "fullNightId": "n22",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-plymouth.jpg"
   },
   {
     "youtubeId": "JYCmk-irYSU",
@@ -1930,7 +2047,10 @@
     "chapters": [],
     "id": "s06",
     "fullNightId": "n18",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-bristol.jpg"
   },
   {
     "youtubeId": "MIy1iPGlgXs",
@@ -1956,7 +2076,10 @@
     "chapters": [],
     "id": "s05",
     "fullNightId": "n17",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-norwich.jpg"
   },
   {
     "youtubeId": "aT2q6ImxBlA",
@@ -1982,7 +2105,10 @@
     "chapters": [],
     "id": "s04",
     "fullNightId": "n14",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-scarborough.jpg"
   },
   {
     "youtubeId": "S7J_8sHzIqQ",
@@ -2009,7 +2135,10 @@
     "chapters": [],
     "id": "s03",
     "fullNightId": "n11",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-whitby-keeper.jpg"
   },
   {
     "youtubeId": "Qfg9qaTBiJ4",
@@ -2036,7 +2165,10 @@
     "chapters": [],
     "id": "s02",
     "fullNightId": "n11",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-whitby-lantern-room.jpg"
   },
   {
     "youtubeId": "X4d8v2viMxk",
@@ -2063,6 +2195,9 @@
     "chapters": [],
     "id": "s01",
     "fullNightId": "n11",
-    "spotifyNote": "show"
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/short-whitby.jpg"
   }
 ]

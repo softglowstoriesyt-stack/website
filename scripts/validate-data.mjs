@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const episodes = JSON.parse(readFileSync(new URL("../src/data/episodes.json", import.meta.url), "utf8"));
-const required = ["id", "kind", "slug", "title", "seoTitle", "youtubeId", "spotifyUrl", "published", "summary", "themes"];
+const required = ["id", "kind", "slug", "title", "seoTitle", "youtubeId", "published", "summary", "themes"];
 const ids = new Set();
 const slugs = new Set();
 const videos = new Set();
@@ -23,8 +23,14 @@ for (const episode of episodes) {
   ids.add(episode.id);
   slugs.add(episode.slug);
   videos.add(episode.youtubeId);
-  if (!episode.spotifyUrl.startsWith("https://")) {
+  if (episode.spotifyUrl && !String(episode.spotifyUrl).startsWith("https://")) {
     throw new Error(`${episode.id} has a bad Spotify URL`);
+  }
+  if (episode.public !== undefined && typeof episode.public !== "boolean") {
+    throw new Error(`${episode.id} public must be true or false`);
+  }
+  if (episode.still && !String(episode.still).startsWith("/images/")) {
+    throw new Error(`${episode.id} still must be a local image path`);
   }
   if (episode.kind === "night") {
     if (typeof episode.night !== "number") throw new Error(`${episode.id} needs a night number`);

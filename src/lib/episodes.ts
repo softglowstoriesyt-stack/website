@@ -7,14 +7,21 @@ export type Episode = {
   id: string;
   night: number | null;
   kind: "night" | "compilation" | "short";
+  /** Place id. It does not change when the title is edited. */
   slug: string;
+  /** Exact YouTube title. */
   title: string;
   seoTitle: string;
   youtubeId: string;
+  /** Spotify episode URL when one exists. Empty uses the show. */
   spotifyUrl: string;
   spotifyNote: "episode" | "show";
   fullNightId: string | null;
+  /** YouTube publish date, YYYY-MM-DD. */
   published: string;
+  /** False hides a night from Tonight until it is public. */
+  public?: boolean;
+  featured?: boolean;
   durationSeconds: number | null;
   lengthLabel: string;
   themes: string[];
@@ -23,13 +30,45 @@ export type Episode = {
   summary: string;
   description: string;
   opening: string | null;
+  /** Text-free still. The YouTube thumbnail is only for sharing. */
+  still?: string | null;
   voiceFadesAt: string | null;
   chapters: Chapter[];
 };
 
+export type PlaylistLink = {
+  id: string;
+  label: string;
+  url: string;
+  themes: string[];
+};
+
 export const episodes = rawEpisodes as Episode[];
 
-export const siteLinks = links;
+export const siteLinks = links as typeof links & {
+  subscribe: string;
+  playlistsPage: string;
+  playlists: PlaylistLink[];
+  analytics?: { goatcounter?: string };
+};
+
+export const playlists = siteLinks.playlists;
+
+/** Newest public night. A new JSON entry with a later publish date becomes Tonight. */
+export function tonightEpisode(): Episode {
+  const nights = episodes.filter((episode) => episode.kind === "night" && episode.public !== false);
+  if (!nights.length) throw new Error("No public night in the catalogue");
+  return [...nights].sort((a, b) => {
+    if (a.published !== b.published) return a.published < b.published ? 1 : -1;
+    return (b.night ?? 0) - (a.night ?? 0);
+  })[0];
+}
+
+export function featuredEpisodes(): Episode[] {
+  const picked = episodes.filter((episode) => episode.featured && episode.public !== false);
+  const order = ["n15", "n24", "n27"];
+  return [...picked].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+}
 
 const byId = new Map(episodes.map((episode) => [episode.id, episode]));
 
@@ -49,9 +88,18 @@ const localStill: Record<string, string> = {
   M4EjGAAjTLs: "/images/n14-scarborough.jpg",
 };
 
-/** Large still for a hero. Local files where we have them, otherwise YouTube. */
+/** Share card made from the night's maxres YouTube thumbnail. */
 export function ogCard(episode: Episode): string {
   return `/images/cards/${episode.slug}-og.jpg`;
+}
+
+export function pinCard(episode: Episode): string {
+  return `/images/cards/${episode.slug}-pin.jpg`;
+}
+
+/** YouTube's own thumbnail. Used for og:image and VideoObject, not the hero. */
+export function youtubeThumb(episode: Episode): string {
+  return `https://i.ytimg.com/vi/${episode.youtubeId}/maxresdefault.jpg`;
 }
 
 export function storyCard(episode: Episode): string {
@@ -62,8 +110,63 @@ export function shareLine(title: string): string {
   return `A calm bedtime story I listened to tonight: ${title}`;
 }
 
-export function heroImage(episode: Episode): string {
-  return localStill[episode.youtubeId] ?? `https://i.ytimg.com/vi/${episode.youtubeId}/maxresdefault.jpg`;
+/** Text-free still for the hero. Falls back only when no still has been made. */
+export function heroImage(episode: Episode): string | undefined {
+  if (episode.still) return episode.still;
+  return localStill[episode.youtubeId];
+}
+
+export function spotifyHref(episode: Episode): string {
+  if (episode.spotifyUrl?.includes("/episode/")) return episode.spotifyUrl;
+  return siteLinks.spotify;
+}
+
+export function subscribeHref(): string {
+  return siteLinks.subscribe || `${siteLinks.youtube}?sub_confirmation=1`;
+}
+
+export function keywordLine(episode: Episode): string {
+  const withWhat = episode.themes.includes("snow")
+    ? "snow"
+    : episode.themes.includes("sea")
+      ? "the sea"
+      : episode.themes.includes("train")
+        ? "a train"
+        : "rain";
+  return `Sleep story with ${withWhat} · soft British voice · no music · ${spokenLength(episode)}`;
+}
+
+export function documentTitle(episode: Episode): string {
+  return `${episode.title} | Rain Sleep Story, Soft British Voice`;
+}
+
+export function timestampSeconds(at: string): number {
+  const parts = at.split(":").map((part) => Number(part));
+  if (parts.some((part) => Number.isNaN(part))) return 0;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return parts[0];
+}
+
+export function chapterHref(episode: Episode, at: string): string {
+  return `${youtubeWatchUrl(episode.youtubeId)}&t=${timestampSeconds(at)}s`;
+}
+
+/** Two or three paragraphs of the opening, or the full text when it is already written in paragraphs. */
+export function storyParagraphs(episode: Episode): string[] {
+  if (episode.opening?.includes("\n\n")) return paragraphs(episode.opening);
+  const scene = paragraphs(episode.description).find((paragraph) => !/invented|are real|is real/.test(paragraph));
+  const cleaned = scene
+    ?.replace(/\s*No plot[\s\S]*$/, "")
+    .replace(/\s*Nothing to solve[\s\S]*$/, "")
+    .replace(/\s*The voice fades[\s\S]*$/, "")
+    .trim();
+  const blocks = [episode.opening, episode.summary, cleaned].filter((paragraph): paragraph is string => Boolean(paragraph));
+  const unique: string[] = [];
+  for (const block of blocks) {
+    if (!unique.includes(block)) unique.push(block);
+  }
+  return unique.slice(0, 3);
 }
 
 /** Smaller 16:9-ish frame for grids. hqdefault is reliable and light. */
@@ -125,18 +228,24 @@ export const themeLabels: Record<string, string> = {
   sea: "Sea",
   train: "Train",
   snow: "Snow",
+  village: "Village",
+  library: "Library",
   compilation: "Long night",
   short: "Short",
 };
 
-export function prettyLength(episode: Episode): string {
-  if (episode.kind === "short" || !episode.durationSeconds) return "Short";
+export function spokenLength(episode: Episode): string {
+  if (!episode.durationSeconds) return episode.lengthLabel || "a short listen";
   const hours = Math.floor(episode.durationSeconds / 3600);
   const minutes = Math.floor((episode.durationSeconds % 3600) / 60);
-  if (hours && minutes) return `${hours} hr ${minutes} min`;
-  if (hours === 1) return "1 hour";
-  if (hours) return `${hours} hours`;
+  if (hours && minutes) return `${hours} h ${minutes} min`;
+  if (hours) return `${hours} h`;
   return `${minutes} min`;
+}
+
+export function prettyLength(episode: Episode): string {
+  if (episode.kind === "short" || !episode.durationSeconds) return "Short";
+  return spokenLength(episode);
 }
 
 export function shelfName(episode: Episode): string {

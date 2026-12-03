@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
     <loc>${xml(loc)}</loc>
     <video:video>
       <video:thumbnail_loc>${xml(thumb)}</video:thumbnail_loc>
-      <video:title>${xml(episode.seoTitle)}</video:title>
+      <video:title>${xml(episode.title)}</video:title>
       <video:description>${xml(description)}</video:description>
       <video:player_loc>${xml(`https://www.youtube-nocookie.com/embed/${episode.youtubeId}`)}</video:player_loc>
       <video:publication_date>${xml(episode.published)}T00:00:00+00:00</video:publication_date>

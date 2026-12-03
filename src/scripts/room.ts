@@ -104,8 +104,8 @@ function bindPlayer(embed: HTMLElement) {
     }
     if (mode === "end") {
       status.textContent = iosLike()
-        ? "Pauses about 90 seconds before the end."
-        : "Eases down, then pauses, about 90 seconds before the end.";
+        ? "Pauses when the story ends."
+        : "Eases down, then pauses, when the story ends.";
       return;
     }
     status.textContent = iosLike()
@@ -204,6 +204,7 @@ function bindPlayer(embed: HTMLElement) {
     await loadApi();
     if (!window.YT?.Player) return;
     player = new window.YT.Player(mount, {
+      host: "https://www.youtube-nocookie.com",
       videoId: id,
       width: "1280",
       height: "720",
@@ -227,8 +228,11 @@ function bindLights() {
   const apply = (down: boolean) => {
     document.documentElement.classList.toggle("lights-down", down);
     if (!button) return;
+    const label = down ? "Lights up" : "Lights down";
     button.setAttribute("aria-pressed", down ? "true" : "false");
-    button.textContent = down ? "Lights up" : "Lights down";
+    button.setAttribute("aria-label", label);
+    const text = button.querySelector(".tool-label");
+    if (text) text.textContent = label;
   };
   apply(document.documentElement.classList.contains("lights-down"));
   if (!button || button.dataset.bound === "1") return;
@@ -574,17 +578,9 @@ function bindChooser() {
     return;
   }
   const poolFor = (mood: string) => {
-    if (mood === "village") {
-      return items.filter(
-        (item) =>
-          item.kind === "night" &&
-          item.themes.includes("rain") &&
-          !item.themes.includes("sea") &&
-          !item.themes.includes("train") &&
-          !item.themes.includes("snow"),
-      );
-    }
-    return items.filter((item) => item.themes.includes(mood));
+    if (mood === "compilations") return items.filter((item) => item.kind === "compilation");
+    const theme = mood === "sea" ? "sea" : mood === "library" ? "library" : mood;
+    return items.filter((item) => item.kind !== "short" && item.themes.includes(theme));
   };
   document.querySelectorAll<HTMLButtonElement>("[data-mood]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -600,9 +596,19 @@ function bindChooser() {
       }
       const pool = poolFor(mood).slice(0, 6);
       results.replaceChildren();
+      const playlist = button.dataset.playlist;
+      if (playlist) {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = playlist;
+        link.rel = "noopener noreferrer";
+        link.textContent = "See the full playlist on YouTube";
+        row.append(link);
+        results.append(row);
+      }
       if (!pool.length) {
         const empty = document.createElement("li");
-        empty.textContent = "Nothing in this mood.";
+        empty.textContent = "Nothing in this mood on the site yet.";
         results.append(empty);
         return;
       }
@@ -618,6 +624,19 @@ function bindChooser() {
   });
 }
 
+function bindTimerToggle() {
+  document.querySelectorAll<HTMLButtonElement>("[data-timer-toggle]").forEach((button) => {
+    if (button.dataset.bound === "1") return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", () => {
+      const panel = button.parentElement?.querySelector<HTMLElement>("[data-timer-panel]");
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      panel?.classList.toggle("is-open", open);
+    });
+  });
+}
+
 bindPreview();
 bindRain();
 bindParallax();
@@ -628,3 +647,4 @@ bindCatalogue();
 bindShare();
 bindCadence();
 bindChooser();
+bindTimerToggle();
