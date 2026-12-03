@@ -2,11 +2,12 @@
 import Base from "../layouts/Base.astro";
 import AwakeStrip from "../components/AwakeStrip.astro";
 import LiteYouTube from "../components/LiteYouTube.astro";
+import ShareBar from "../components/ShareBar.astro";
 import {
   episodes,
-  heroImage,
   isoDuration,
   kindLabel,
+  ogCard,
   pinterestHref,
   siteLinks,
   youtubeWatchUrl,
@@ -16,8 +17,17 @@ const tonight = episodes.find((episode) => episode.id === "n27");
 if (!tonight) throw new Error("Tonight's story is missing");
 
 const description = tonight.summary;
-const image = heroImage(tonight);
+const image = ogCard(tonight);
 const imageUrl = new URL(image, Astro.site).href;
+const chooser = episodes
+  .filter((episode) => episode.kind === "night")
+  .map((episode) => ({
+    slug: episode.slug,
+    title: episode.title,
+    place: episode.place,
+    themes: episode.themes,
+    kind: episode.kind,
+  }));
 const pageUrl = new URL(`/nights/${tonight.slug}/`, Astro.site).href;
 const pin = pinterestHref(pageUrl, imageUrl, tonight.summary);
 const shareUrl = pageUrl;
@@ -62,9 +72,19 @@ const places = [
 
 <Base title={tonight.title} description={description} image={image} imageAlt={tonight.title} jsonLd={[podcast, video]}>
   <div class="wrap">
-    <article class="panel tonight">
+    <div class="hero-scene" data-parallax="0.035">
+    <article class="panel tonight" data-preview-root>
       <div class="tonight-media">
-        <LiteYouTube id={tonight.youtubeId} title={tonight.seoTitle} playLabel="Play tonight" />
+        <div class="still-frame">
+          <LiteYouTube id={tonight.youtubeId} title={tonight.seoTitle} playLabel="Play tonight" eager />
+          <div class="rain-layer" aria-hidden="true"></div>
+          <div class="rain-layer far" aria-hidden="true"></div>
+          <div class="lamp-glow" aria-hidden="true"></div>
+        </div>
+        <div class="preview-row">
+          <button type="button" data-preview="30">Listen for 30 seconds</button>
+          <button type="button" data-keep-listening hidden>Keep listening</button>
+        </div>
       </div>
       <div class="tonight-copy">
         <p class="kicker">Tonight · {kindLabel(tonight)} · {tonight.place}</p>
@@ -76,12 +96,34 @@ const places = [
           <a href={tonight.spotifyUrl}>Spotify</a>
           <a href={`/nights/${tonight.slug}/`}>The night begins</a>
           <a href={pin} rel="noopener noreferrer">Save on Pinterest</a>
-          <button type="button" class="share" data-share data-share-title={tonight.title} data-share-url={shareUrl}>
-            Share tonight's story
-          </button>
         </p>
       </div>
     </article>
+    </div>
+
+    <section class="chooser" id="chooser" data-parallax="0.03">
+      <h2>Which town tonight?</h2>
+      <div class="timer-chips" role="group" aria-label="Mood">
+        <button type="button" data-mood="rain">Rain</button>
+        <button type="button" data-mood="sea">Sea</button>
+        <button type="button" data-mood="snow">Snow</button>
+        <button type="button" data-mood="village">Village</button>
+        <button type="button" data-mood="train">Train</button>
+        <button type="button" data-mood="surprise">Surprise me</button>
+      </div>
+      <ul class="chooser-results" data-chooser-results></ul>
+      <script id="chooser-data" type="application/json" set:html={JSON.stringify(chooser)}></script>
+    </section>
+
+    <ShareBar
+      title={tonight.title}
+      url={shareUrl}
+      card={image}
+      media={imageUrl}
+      storyImage={`/images/cards/${tonight.slug}-story.jpg`}
+      commentsUrl={`${youtubeWatchUrl(tonight.youtubeId)}#comments`}
+      nativeLabel="Share tonight's story"
+    />
 
     <AwakeStrip />
 

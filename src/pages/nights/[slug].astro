@@ -2,17 +2,18 @@
 import Base from "../../layouts/Base.astro";
 import AwakeStrip from "../../components/AwakeStrip.astro";
 import LiteYouTube from "../../components/LiteYouTube.astro";
+import ShareBar from "../../components/ShareBar.astro";
 import NightCard from "../../components/NightCard.astro";
 import {
   episodeById,
   episodes,
   formatDate,
-  heroImage,
   isoDuration,
   kindLabel,
+  ogCard,
   paragraphs,
-  pinterestHref,
   prettyLength,
+  storyCard,
   relatedEpisodes,
   themeLabels,
   youtubeWatchUrl,
@@ -34,7 +35,7 @@ const { episode } = Astro.props;
 const fullNight = episodeById(episode.fullNightId);
 const related = relatedEpisodes(episode);
 const description = episode.summary;
-const image = heroImage(episode);
+const image = ogCard(episode);
 const videoLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
@@ -54,7 +55,6 @@ if (duration) videoLd.duration = duration;
 const about = paragraphs(episode.description).filter((paragraph) => paragraph !== episode.summary);
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const mediaUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
-const pin = pinterestHref(pageUrl, mediaUrl, episode.summary);
 const shareLabel = episode.id === "n27" ? "Share tonight's story" : "Share this story";
 
 const themeLine = episode.themes
@@ -97,11 +97,16 @@ const themeLine = episode.themes
     <p class="voice-links">
       <a href={youtubeWatchUrl(episode.youtubeId)}>Listen on YouTube</a>
       <a href={episode.spotifyUrl}>Listen on Spotify</a>
-      <a href={pin} rel="noopener noreferrer">Save on Pinterest</a>
-      <button type="button" class="share" data-share data-share-title={episode.title} data-share-url={pageUrl}>
-        {shareLabel}
-      </button>
     </p>
+    <ShareBar
+      title={episode.title}
+      url={pageUrl}
+      card={image}
+      media={mediaUrl}
+      storyImage={storyCard(episode)}
+      commentsUrl={`${youtubeWatchUrl(episode.youtubeId)}#comments`}
+      nativeLabel={shareLabel}
+    />
     {
       episode.spotifyNote === "show" && episode.kind !== "short" && (
         <p class="voice-note">Spotify opens the show. This night is listed there.</p>

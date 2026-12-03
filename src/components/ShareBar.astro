@@ -1,0 +1,48 @@
+---
+interface Props {
+  title: string;
+  url: string;
+  card: string;
+  media: string;
+  storyImage: string;
+  commentsUrl: string;
+  nativeLabel: string;
+}
+
+const { title, url, card, media, storyImage, commentsUrl, nativeLabel } = Astro.props;
+const text = `A calm bedtime story I listened to tonight: ${title}`;
+const message = `${text} ${url}`;
+const encodedText = encodeURIComponent(text);
+const encodedUrl = encodeURIComponent(url);
+const encodedMessage = encodeURIComponent(message);
+const x = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
+const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+const whatsapp = `https://wa.me/?text=${encodedMessage}`;
+const pinterest = `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&media=${encodeURIComponent(media)}&description=${encodedText}`;
+const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessage}`;
+---
+
+<section class="share-block">
+  <h2>Share</h2>
+  <div class="share-row">
+    <a href={x} rel="noopener noreferrer">X</a>
+    <a href={facebook} rel="noopener noreferrer">Facebook</a>
+    <a href={whatsapp} rel="noopener noreferrer">WhatsApp</a>
+    <a href={pinterest} rel="noopener noreferrer">Pinterest</a>
+    <a href={email}>Email</a>
+    <button type="button" data-copy data-copy-value={url}>Copy link</button>
+    <button type="button" class="share" data-share data-share-title={text} data-share-url={url}>{nativeLabel}</button>
+  </div>
+  <img class="share-card" src={card} width="1200" height="630" alt="" loading="lazy" decoding="async" />
+  <p class="voice-links">
+    <a href={storyImage} download>Save image for stories</a>
+  </p>
+  <div class="recommend">
+    <h2>Recommend to a friend</h2>
+    <p class="recommend-text">{message}</p>
+    <p class="voice-links">
+      <button type="button" data-copy data-copy-value={message}>Copy message</button>
+      <a href={commentsUrl} rel="noopener noreferrer">Join the conversation</a>
+    </p>
+  </div>
+</section>

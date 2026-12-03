@@ -50,6 +50,18 @@ const localStill: Record<string, string> = {
 };
 
 /** Large still for a hero. Local files where we have them, otherwise YouTube. */
+export function ogCard(episode: Episode): string {
+  return `/images/cards/${episode.slug}-og.jpg`;
+}
+
+export function storyCard(episode: Episode): string {
+  return `/images/cards/${episode.slug}-story.jpg`;
+}
+
+export function shareLine(title: string): string {
+  return `A calm bedtime story I listened to tonight: ${title}`;
+}
+
 export function heroImage(episode: Episode): string {
   return localStill[episode.youtubeId] ?? `https://i.ytimg.com/vi/${episode.youtubeId}/maxresdefault.jpg`;
 }
