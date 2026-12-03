@@ -54,6 +54,10 @@ const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
     <script is:inline>
       try {
         if (localStorage.getItem("sgs-lights") === "down") document.documentElement.classList.add("lights-down");
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var save = navigator.connection && navigator.connection.saveData;
+        var low = navigator.deviceMemory && navigator.deviceMemory <= 2;
+        if (reduce || save || low) document.documentElement.classList.add("cinema-static");
       } catch (e) {}
     </script>
     {ld && <script type="application/ld+json" set:html={ld} />}

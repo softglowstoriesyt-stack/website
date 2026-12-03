@@ -10,6 +10,7 @@ import {
   episodeById,
   episodes,
   formatDate,
+  heroImage,
   isoDuration,
   keywordLine,
   kindLabel,
@@ -134,6 +135,8 @@ const themeLine = episode.themes
         id={episode.youtubeId}
         title={episode.title}
         playLabel="Play"
+        poster={heroImage(episode)}
+        depth
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
       />
       <p class="subscribe-row">
