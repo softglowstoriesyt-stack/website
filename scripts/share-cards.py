@@ -40,11 +40,11 @@ def ensure_font() -> None:
 
 
 def cover(image: Image.Image, width: int, height: int) -> Image.Image:
-    scale = max(width / image.width, height / image.height)
+    """Fill the frame from the lower part of the still, so a title across the top is outside the crop."""
+    scale = max(width / image.width, height / image.height) * 1.85
     resized = image.resize((int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS)
     left = max(0, (resized.width - width) // 2)
-    # Painted titles sit at the top of the stills. Keep the lower part of the picture.
-    top = max(0, int((resized.height - height) * 0.72))
+    top = max(0, resized.height - height)
     return resized.crop((left, top, left + width, top + height))
 
 
@@ -94,12 +94,8 @@ def fade_left(canvas: Image.Image, x: int, width: int) -> None:
 def draw_og(still: Image.Image | None, title: str) -> Image.Image:
     canvas = Image.new("RGB", (1200, 630), SKY)
     if still:
-        scale = min(700 / still.width, 630 / still.height)
-        fitted = still.resize((int(still.width * scale), int(still.height * scale)), Image.Resampling.LANCZOS)
-        plate = Image.new("RGB", (700, 630), SKY)
-        plate.paste(fitted, (700 - fitted.width, (630 - fitted.height) // 2))
-        canvas.paste(plate, (500, 0))
-        fade_left(canvas, 500, 180)
+        canvas.paste(cover(still, 720, 630), (480, 0))
+        fade_left(canvas, 480, 280)
     draw = ImageDraw.Draw(canvas)
     small = font(28)
     face = font(54)
