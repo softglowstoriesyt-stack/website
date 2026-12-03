@@ -63,6 +63,9 @@ const home = readFileSync(join(dist, "index.html"), "utf8");
 if (!home.includes("yLX3ItEvvVo")) throw new Error("Homepage is missing tonight's story");
 if (!home.includes("PodcastSeries")) throw new Error("Homepage is missing PodcastSeries JSON-LD");
 if (home.includes("<iframe")) throw new Error("Homepage embed should wait for a click");
+if (home.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into the production homepage");
+const builtJs = readFileSync(join(dist, "index.html"), "utf8");
+if (builtJs.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into production");
 
 const draft = readFileSync(join(dist, "notes/a-lamp-and-the-rain/index.html"), "utf8");
 if (!draft.includes("noindex")) throw new Error("Draft note should be noindex");
