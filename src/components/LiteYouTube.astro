@@ -10,10 +10,10 @@ const poster = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 <div class="listen">
   <div class="embed" data-youtube={id}>
-    <button type="button" data-title={title}>
-      <img src={poster} alt="" width="480" height="360" />
-      <span class="play">{playLabel}</span>
-      <span class="visually-hidden">{title} on YouTube</span>
+    <img src={poster} alt="" width="480" height="270" />
+    <button type="button" class="play" data-title={title}>
+      {playLabel}
+      <span class="visually-hidden"> {title} on YouTube</span>
     </button>
   </div>
   <div class="listen-tools">
