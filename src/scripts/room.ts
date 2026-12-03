@@ -3,6 +3,7 @@ type Player = {
   pauseVideo: () => void;
   unMute: () => void;
   setVolume: (volume: number) => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getDuration: () => number;
   getCurrentTime: () => number;
 };
@@ -151,6 +152,19 @@ function bindPlayer(embed: HTMLElement) {
 
   const schedule = () => {
     clearTimer();
+    const previewSeconds = Number(embed.dataset.previewSeconds || 0);
+    if (previewSeconds && player) {
+      if (status) status.textContent = "Thirty seconds, then it pauses.";
+      const fadeMs = iosLike() ? 0 : 4_000;
+      timerId = window.setTimeout(() => {
+        if (!player) return;
+        if (iosLike()) player.pauseVideo();
+        else fadeThenPause(player, 4_000);
+        const keep = embed.closest("[data-preview-root]")?.querySelector<HTMLElement>("[data-keep-listening]");
+        if (keep) keep.hidden = false;
+      }, Math.max(0, previewSeconds * 1000 - fadeMs));
+      return;
+    }
     writeStatus();
     if (!player) return;
     const mode = choice();
@@ -179,6 +193,7 @@ function bindPlayer(embed: HTMLElement) {
     });
   });
   writeStatus();
+  embed.addEventListener("sgs-reschedule", () => schedule());
 
   button.addEventListener("click", async () => {
     const id = embed.dataset.youtube;
@@ -196,6 +211,7 @@ function bindPlayer(embed: HTMLElement) {
       events: {
         onReady: (event: PlayerEvent) => {
           player = event.target;
+          (embed as HTMLElement & { __sgsPlayer?: Player }).__sgsPlayer = event.target;
           event.target.playVideo();
           const frame = embed.querySelector("iframe");
           if (frame) frame.title = title;
@@ -378,8 +394,237 @@ function bindCadence() {
   });
 }
 
+function bindPreview() {
+  document.querySelectorAll<HTMLButtonElement>("[data-preview]").forEach((button) => {
+    if (button.dataset.bound === "1") return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", () => {
+      const root = button.closest("[data-preview-root]");
+      const embed = root?.querySelector<HTMLElement>("[data-youtube]");
+      if (!embed) return;
+      embed.dataset.previewSeconds = button.dataset.preview || "30";
+      const keep = root?.querySelector<HTMLElement>("[data-keep-listening]");
+      if (keep) keep.hidden = true;
+      const playing = (embed as HTMLElement & { __sgsPlayer?: Player }).__sgsPlayer;
+      if (playing) {
+        try {
+          playing.seekTo(0, true);
+          playing.setVolume(100);
+          playing.playVideo();
+        } catch {
+          /* the ready handler schedules the thirty seconds */
+        }
+        embed.dispatchEvent(new Event("sgs-reschedule"));
+        return;
+      }
+      embed.querySelector<HTMLButtonElement>("button.play")?.click();
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-keep-listening]").forEach((button) => {
+    if (button.dataset.bound === "1") return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", () => {
+      const embed = button.closest("[data-preview-root]")?.querySelector<HTMLElement>("[data-youtube]");
+      const playing = (embed as (HTMLElement & { __sgsPlayer?: Player }) | null | undefined)?.__sgsPlayer;
+      if (embed) embed.dataset.previewSeconds = "";
+      try {
+        playing?.setVolume(100);
+        playing?.playVideo();
+      } catch {
+        /* leave the picture as it is */
+      }
+      button.hidden = true;
+    });
+  });
+}
+
+function bindRain() {
+  const button = document.querySelector<HTMLButtonElement>("[data-rain]");
+  if (!button || button.dataset.bound === "1") return;
+  button.dataset.bound = "1";
+  const key = "sgs-rain";
+  let audio: { context: AudioContext; source: AudioBufferSourceNode } | null = null;
+  const saved = (() => {
+    try {
+      return localStorage.getItem(key) === "on";
+    } catch {
+      return false;
+    }
+  })();
+  button.setAttribute("aria-pressed", saved ? "true" : "false");
+
+  const stop = () => {
+    try {
+      audio?.source.stop();
+      void audio?.context.close();
+    } catch {
+      /* already quiet */
+    }
+    audio = null;
+  };
+
+  const start = () => {
+    if (audio) return;
+    const context = new AudioContext();
+    const length = context.sampleRate * 3;
+    const buffer = context.createBuffer(1, length, context.sampleRate);
+    const data = buffer.getChannelData(0);
+    let brown = 0;
+    for (let index = 0; index < length; index += 1) {
+      const white = Math.random() * 2 - 1;
+      brown = (brown + white * 0.02) / 1.02;
+      data[index] = brown * 3.2 + white * 0.08;
+    }
+    let peak = 0.001;
+    for (let index = 0; index < length; index += 1) peak = Math.max(peak, Math.abs(data[index]));
+    for (let index = 0; index < length; index += 1) data[index] /= peak;
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    const highpass = context.createBiquadFilter();
+    highpass.type = "highpass";
+    highpass.frequency.value = 220;
+    const lowpass = context.createBiquadFilter();
+    lowpass.type = "lowpass";
+    lowpass.frequency.value = 1600;
+    const gain = context.createGain();
+    gain.gain.value = 0.035;
+    source.connect(highpass).connect(lowpass).connect(gain).connect(context.destination);
+    source.start();
+    audio = { context, source };
+  };
+
+  const setOn = (on: boolean) => {
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    try {
+      localStorage.setItem(key, on ? "on" : "off");
+    } catch {
+      /* private mode */
+    }
+    if (on) start();
+    else stop();
+  };
+
+  button.addEventListener("click", () => {
+    setOn(button.getAttribute("aria-pressed") !== "true");
+  });
+  if (saved) {
+    const resume = () => {
+      if (button.getAttribute("aria-pressed") === "true") start();
+      window.removeEventListener("pointerdown", resume);
+    };
+    window.addEventListener("pointerdown", resume);
+  }
+}
+
+function bindParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const nodes = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
+  if (!nodes.length) return;
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    for (const node of nodes) {
+      const depth = Number(node.dataset.parallax || "0.04");
+      node.style.transform = `translate3d(0, ${Math.round(y * depth)}px, 0)`;
+    }
+    ticking = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+}
+
+function bindCopy() {
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    if (button.dataset.bound === "1") return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", async () => {
+      const value = button.dataset.copyValue || "";
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        return;
+      }
+      const previous = button.textContent;
+      button.textContent = "Copied";
+      window.setTimeout(() => {
+        button.textContent = previous;
+      }, 1400);
+    });
+  });
+}
+
+type ChooserItem = { slug: string; title: string; place: string | null; themes: string[]; kind: string };
+
+function bindChooser() {
+  const data = document.getElementById("chooser-data");
+  const results = document.querySelector<HTMLElement>("[data-chooser-results]");
+  if (!data || !results) return;
+  let items: ChooserItem[] = [];
+  try {
+    items = JSON.parse(data.textContent || "[]") as ChooserItem[];
+  } catch {
+    return;
+  }
+  const poolFor = (mood: string) => {
+    if (mood === "village") {
+      return items.filter(
+        (item) =>
+          item.kind === "night" &&
+          item.themes.includes("rain") &&
+          !item.themes.includes("sea") &&
+          !item.themes.includes("train") &&
+          !item.themes.includes("snow"),
+      );
+    }
+    return items.filter((item) => item.themes.includes(mood));
+  };
+  document.querySelectorAll<HTMLButtonElement>("[data-mood]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const mood = button.dataset.mood || "";
+      document.querySelectorAll<HTMLButtonElement>("[data-mood]").forEach((other) => {
+        other.setAttribute("aria-pressed", other === button ? "true" : "false");
+      });
+      if (mood === "surprise") {
+        const nights = items.filter((item) => item.kind === "night");
+        const pick = nights[Math.floor(Math.random() * nights.length)];
+        if (pick) location.href = `/nights/${pick.slug}/`;
+        return;
+      }
+      const pool = poolFor(mood).slice(0, 6);
+      results.replaceChildren();
+      if (!pool.length) {
+        const empty = document.createElement("li");
+        empty.textContent = "Nothing in this mood.";
+        results.append(empty);
+        return;
+      }
+      for (const item of pool) {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `/nights/${item.slug}/`;
+        link.textContent = item.place ? `${item.place} — ${item.title}` : item.title;
+        li.append(link);
+        results.append(li);
+      }
+    });
+  });
+}
+
+bindPreview();
+bindRain();
+bindParallax();
+bindCopy();
 bindLights();
 document.querySelectorAll<HTMLElement>("[data-youtube]").forEach(bindPlayer);
 bindCatalogue();
 bindShare();
 bindCadence();
+bindChooser();

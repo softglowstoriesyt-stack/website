@@ -432,9 +432,11 @@ h1 {
   min-height: 100%;
 }
 
-.card:hover {
+.card:hover,
+.card:focus-visible {
   color: inherit;
-  border-color: rgba(228, 184, 106, 0.45);
+  border-color: rgba(228, 184, 106, 0.55);
+  box-shadow: 0 0 28px rgba(228, 184, 106, 0.16);
 }
 
 .card-media {
@@ -932,11 +934,143 @@ html.lights-down .lights {
   }
 }
 
+.hero-scene {
+  position: relative;
+}
+
+.scene-bg,
+.rain-layer,
+.lamp-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-bg {
+  background: radial-gradient(ellipse at 70% 20%, rgba(228, 184, 106, 0.08), transparent 55%);
+}
+
+.still-frame {
+  position: relative;
+}
+
+.still-frame .rain-layer,
+.still-frame .lamp-glow {
+  z-index: 2;
+  bottom: auto;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.rain-layer {
+  opacity: 0.16;
+  background-image: linear-gradient(to bottom, transparent 0 68%, rgba(244, 236, 223, 0.75) 68% 100%);
+  background-size: 2px 18px;
+  animation: rain-fall 2.8s linear infinite;
+}
+
+.rain-layer.far {
+  opacity: 0.08;
+  background-size: 1px 28px;
+  animation-duration: 4.6s;
+}
+
+.lamp-glow {
+  inset: 8% 6% auto auto;
+  width: 42%;
+  height: 46%;
+  background: radial-gradient(circle, rgba(228, 184, 106, 0.28), transparent 68%);
+  animation: lamp-flicker 6.5s ease-in-out infinite;
+}
+
+.preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 0.9rem 0.9rem;
+}
+
+.preview-row button,
+.share-row button,
+.share-row a,
+.recommend button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chooser {
+  margin-top: 1.8rem;
+}
+
+.chooser h2,
+.share-block h2,
+.recommend h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
+}
+
+.chooser-results {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 0;
+}
+
+.chooser-results a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.share-block {
+  margin-top: 1.4rem;
+}
+
+.share-row,
+.recommend .voice-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.share-card {
+  width: min(100%, 36rem);
+  height: auto;
+  margin-top: 0.8rem;
+  border-radius: 0.8rem;
+}
+
+.recommend {
+  margin-top: 1rem;
+}
+
+.recommend-text {
+  color: var(--muted);
+  max-width: 40rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero,
   .panel,
-  .card {
-    animation: none;
+  .card,
+  .rain-layer,
+  .lamp-glow,
+  .starfield {
+    animation: none !important;
+  }
+
+  .rain-layer {
+    opacity: 0.08;
+  }
+
+  .lamp-glow {
+    opacity: 0.45;
   }
 }
 
@@ -952,5 +1086,27 @@ html.lights-down .lights {
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes rain-fall {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 18px;
+  }
+}
+
+@keyframes lamp-flicker {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  45% {
+    opacity: 0.58;
+  }
+  70% {
+    opacity: 0.46;
   }
 }

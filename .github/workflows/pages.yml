@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Image tools
+        run: pip install pillow
       - name: Install
         run: npm ci
       - name: Build
