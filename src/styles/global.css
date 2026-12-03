@@ -1354,91 +1354,85 @@ html.lights-down .rain-hint {
   overflow: hidden;
 }
 
-.cine-layer,
-.cine-town,
-.cine-road,
-.cine-window,
+.cine-plate,
 .cine-mist {
   position: absolute;
+  inset: 0;
   pointer-events: none;
   will-change: transform;
 }
 
-.cine-sky {
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 18%, rgba(88, 108, 150, 0.18), transparent 46%),
-    linear-gradient(180deg, #10182a 0%, #1c140f 58%, #090b10 100%);
+.cine-plate {
+  background-image: url("/images/street/street-960.webp");
+  background-image: image-set(
+    url("/images/street/street-960.avif") type("image/avif"),
+    url("/images/street/street-960.webp") type("image/webp")
+  );
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 58%;
+  transform-origin: 50% 52%;
 }
 
-.cine-town {
-  left: -4%;
-  right: -4%;
-  bottom: 16%;
-  height: 48%;
-  display: flex;
-  align-items: flex-end;
-  gap: 1.2%;
-  transform: translate3d(0, calc(var(--p) * 8vh), 0) scale(calc(1 + var(--p) * 0.55));
-  transform-origin: 50% 100%;
+@media (min-width: 1100px) {
+  .cine-plate {
+    background-image: url("/images/street/street-1280.webp");
+    background-image: image-set(
+      url("/images/street/street-1280.avif") type("image/avif"),
+      url("/images/street/street-1280.webp") type("image/webp")
+    );
+  }
 }
 
-.cine-town span {
-  flex: 1;
-  height: var(--h);
-  background:
-    linear-gradient(180deg, rgba(228, 184, 106, 0.16), transparent 18%) 50% 22% / 18% 10% no-repeat,
-    linear-gradient(#1a1e28, #12151c);
-  box-shadow: inset 0 0 0 1px rgba(244, 236, 223, 0.05);
+.cine-far {
+  z-index: 1;
+  transform: scale(calc(1.04 + var(--p) * 0.42));
 }
 
-.cine-road {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 20%;
-  background: linear-gradient(180deg, #16141a 0%, #0a0c10 100%);
+.cine-mid {
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0 50%, #000 66%);
+  mask-image: linear-gradient(180deg, transparent 0 50%, #000 66%);
+  transform: scale(calc(1.04 + var(--p) * 0.58));
 }
 
-.cine-road::after {
-  content: "";
+.cine-near-left {
+  z-index: 3;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 26%, transparent 44%);
+  mask-image: linear-gradient(90deg, #000 0 26%, transparent 44%);
+  transform: scale(calc(1.03 + var(--p) * 0.72));
+}
+
+.cine-near-right {
+  z-index: 3;
+  -webkit-mask-image: linear-gradient(270deg, #000 0 26%, transparent 44%);
+  mask-image: linear-gradient(270deg, #000 0 26%, transparent 44%);
+  transform: scale(calc(1.03 + var(--p) * 0.72));
+}
+
+.cine-still {
   position: absolute;
-  left: 50%;
-  top: 0;
-  width: 22%;
-  height: 78%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(228, 184, 106, 0.2), transparent 80%);
-}
-
-.cine-window {
-  left: 50%;
-  top: 42%;
-  width: min(34vw, 420px);
-  aspect-ratio: 16 / 10;
-  transform: translate3d(-50%, -50%, 0) scale(calc(0.42 + var(--p) * 1.85));
-  opacity: calc(1 - max(0, var(--p) - 0.64) / 0.3);
-  border-radius: 0.2rem;
-  overflow: hidden;
-  box-shadow:
-    0 0 24px rgba(228, 184, 106, 0.45),
-    0 0 90px rgba(228, 184, 106, 0.22);
-}
-
-.cine-window img {
-  width: 100%;
-  height: 100%;
+  left: 45.6%;
+  top: 49.6%;
+  width: 8.6%;
+  height: 11.5%;
   object-fit: cover;
-  object-position: center 68%;
+  object-position: center 72%;
+  opacity: calc(clamp(0, (var(--p) - 0.4) * 2.1, 1));
+  box-shadow: 0 0 14px rgba(228, 184, 106, 0.45);
 }
 
-.cine-bloom {
+.cine-signglow {
   position: absolute;
-  inset: -20%;
-  background: radial-gradient(circle, rgba(228, 184, 106, 0.35), transparent 62%);
+  left: 46%;
+  top: 48.2%;
+  width: 8%;
+  height: 2.4%;
+  background: radial-gradient(ellipse at center, rgba(228, 184, 106, 0.28), transparent 72%);
 }
 
 .cine-mist {
+  z-index: 4;
   inset: 0;
   background:
     radial-gradient(ellipse at 18% 78%, rgba(244, 236, 223, 0.09), transparent 42%),
@@ -1447,6 +1441,7 @@ html.lights-down .rain-hint {
 }
 
 .cinema-stage .rain-layer {
+  z-index: 5;
   inset: 0;
   height: 100%;
   aspect-ratio: auto;
@@ -1476,16 +1471,21 @@ html.lights-down .rain-hint {
     height: 30vh;
   }
 
-  .cine-window {
-    width: 72%;
-    top: 48%;
-    transform: translate3d(-50%, -50%, 0) scale(calc(0.9 + var(--p) * 0.35));
-    opacity: calc(1 - var(--p) * 0.85);
+  .cine-far {
+    transform: scale(calc(1.08 + var(--p) * 0.12));
+  }
+
+  .cine-mid {
+    transform: scale(calc(1.08 + var(--p) * 0.18));
+  }
+
+  .cine-near-left,
+  .cine-near-right {
+    transform: scale(calc(1.06 + var(--p) * 0.22));
   }
 
   .cinema-stage {
-    transform: scale(calc(1 + var(--p) * 0.08));
-    opacity: calc(1 - var(--p) * 0.75);
+    opacity: calc(1 - var(--p) * 0.8);
   }
 
   .cinema-card {
