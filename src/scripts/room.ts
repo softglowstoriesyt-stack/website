@@ -323,23 +323,48 @@ function bindCatalogue() {
   window.addEventListener("hashchange", apply);
 }
 
+function closeShareMenus() {
+  document.querySelectorAll<HTMLElement>(".share-fallback").forEach((menu) => menu.setAttribute("hidden", ""));
+  document.querySelectorAll<HTMLButtonElement>("[data-send]").forEach((button) => {
+    button.setAttribute("aria-expanded", "false");
+  });
+}
+
 function bindShare() {
-  document.querySelectorAll<HTMLButtonElement>("[data-share]").forEach((button) => {
+  const handheld = window.matchMedia("(pointer: coarse)").matches && window.matchMedia("(max-width: 900px)").matches;
+  document.querySelectorAll<HTMLButtonElement>("[data-send]").forEach((button) => {
     if (button.dataset.bound === "1") return;
     button.dataset.bound = "1";
+    const menu = document.getElementById(button.getAttribute("aria-controls") || "");
     button.addEventListener("click", async () => {
       const title = button.dataset.shareTitle || document.title;
+      const text = button.dataset.shareText || "";
       const url = button.dataset.shareUrl || location.href;
-      if (navigator.share) {
+      if (handheld && typeof navigator.share === "function") {
         try {
-          await navigator.share({ title, url });
+          await navigator.share({ title, text, url });
           return;
         } catch (error) {
           if (error instanceof DOMException && error.name === "AbortError") return;
         }
       }
-      location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+      if (!menu) return;
+      const willOpen = menu.hasAttribute("hidden");
+      closeShareMenus();
+      if (willOpen) {
+        menu.removeAttribute("hidden");
+        button.setAttribute("aria-expanded", "true");
+      }
     });
+  });
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest("[data-send], .share-fallback")) return;
+    closeShareMenus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeShareMenus();
   });
 }
 

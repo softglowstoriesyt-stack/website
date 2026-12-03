@@ -32,9 +32,31 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
     <a href={pinterest} rel="noopener noreferrer">Pinterest</a>
     <a href={email}>Email</a>
     <button type="button" data-copy data-copy-value={url}>Copy link</button>
-    <button type="button" class="share" data-share data-share-title={text} data-share-url={url}>{nativeLabel}</button>
   </div>
-  <img class="share-card" src={card} width="1200" height="630" alt="" loading="lazy" decoding="async" />
+  <div class="send-block">
+    <button
+      type="button"
+      class="btn btn-gold"
+      data-send
+      data-share-title={title}
+      data-share-text={text}
+      data-share-url={url}
+      aria-expanded="false"
+      aria-controls="share-menu-story"
+    >
+      {nativeLabel}
+    </button>
+    <div class="share-fallback" id="share-menu-story" hidden>
+      <a href={x} rel="noopener noreferrer">X</a>
+      <a href={facebook} rel="noopener noreferrer">Facebook</a>
+      <a href={whatsapp} rel="noopener noreferrer">WhatsApp</a>
+      <a href={email}>Email</a>
+      <button type="button" data-copy data-copy-value={message}>Copy</button>
+    </div>
+  </div>
+  <div class="share-frame">
+    <img src={card} width="1200" height="630" alt="" decoding="async" />
+  </div>
   <p class="voice-links">
     <a href={storyImage} download>Save image for stories</a>
     {pinImage && <a href={pinImage} download>Save for Pinterest</a>}
@@ -42,8 +64,28 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
   <div class="recommend">
     <h2>Recommend to a friend</h2>
     <p class="recommend-text">{message}</p>
+    <div class="send-block">
+      <button
+        type="button"
+        class="btn btn-gold"
+        data-send
+        data-share-title={title}
+        data-share-text={text}
+        data-share-url={url}
+        aria-expanded="false"
+        aria-controls="share-menu-friend"
+      >
+        Send to a friend
+      </button>
+      <div class="share-fallback" id="share-menu-friend" hidden>
+        <a href={x} rel="noopener noreferrer">X</a>
+        <a href={facebook} rel="noopener noreferrer">Facebook</a>
+        <a href={whatsapp} rel="noopener noreferrer">WhatsApp</a>
+        <a href={email}>Email</a>
+        <button type="button" data-copy data-copy-value={message}>Copy</button>
+      </div>
+    </div>
     <p class="voice-links">
-      <button type="button" data-copy data-copy-value={message}>Copy message</button>
       <a href={commentsUrl} rel="noopener noreferrer">Comment on YouTube</a>
     </p>
   </div>
