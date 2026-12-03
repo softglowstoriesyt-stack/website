@@ -5,17 +5,25 @@ import LiteYouTube from "../../components/LiteYouTube.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import NightCard from "../../components/NightCard.astro";
 import {
+  chapterHref,
+  documentTitle,
   episodeById,
   episodes,
   formatDate,
   isoDuration,
+  keywordLine,
   kindLabel,
   ogCard,
   paragraphs,
-  prettyLength,
+  pinCard,
+  siteLinks,
+  spotifyHref,
   storyCard,
+  storyParagraphs,
+  subscribeHref,
   relatedEpisodes,
   themeLabels,
+  youtubeThumb,
   youtubeWatchUrl,
   type Episode,
 } from "../../lib/episodes";
@@ -35,27 +43,55 @@ const { episode } = Astro.props;
 const fullNight = episodeById(episode.fullNightId);
 const related = relatedEpisodes(episode);
 const description = episode.summary;
-const image = ogCard(episode);
+const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
+const thumb = youtubeThumb(episode);
 const videoLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: episode.seoTitle,
+  name: episode.title,
   description: episode.summary,
-  thumbnailUrl: image.startsWith("http") ? image : new URL(image, Astro.site).href,
+  thumbnailUrl: thumb,
   uploadDate: episode.published,
   embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeId}`,
   contentUrl: youtubeWatchUrl(episode.youtubeId),
-  url: new URL(`/nights/${episode.slug}/`, Astro.site).href,
+  url: pageUrl,
   inLanguage: "en-GB",
   publisher: { "@type": "Organization", name: "Soft Glow Stories" },
 };
 const duration = isoDuration(episode.durationSeconds);
 if (duration) videoLd.duration = duration;
 
+const crumbsLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Nights", item: new URL("/nights/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: episode.title, item: pageUrl },
+  ],
+};
+
+const jsonLd: Record<string, unknown>[] = [videoLd, crumbsLd];
+if (episode.spotifyUrl?.includes("/episode/")) {
+  const podcast: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "PodcastEpisode",
+    name: episode.title,
+    description: episode.summary,
+    url: pageUrl,
+    datePublished: episode.published,
+    inLanguage: "en-GB",
+    associatedMedia: { "@type": "MediaObject", contentUrl: episode.spotifyUrl },
+    partOfSeries: { "@type": "PodcastSeries", name: "Soft Glow Stories", url: siteLinks.spotify },
+  };
+  if (duration) podcast.duration = duration;
+  jsonLd.push(podcast);
+}
+
 const about = paragraphs(episode.description).filter((paragraph) => paragraph !== episode.summary);
-const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
-const mediaUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
-const shareLabel = episode.id === "n27" ? "Share tonight's story" : "Share this story";
+const opening = storyParagraphs(episode);
+const shareLabel = "Share this story";
+const spotify = spotifyHref(episode);
 
 const themeLine = episode.themes
   .filter((theme) => theme !== "short")
@@ -63,9 +99,16 @@ const themeLine = episode.themes
   .join(" · ");
 ---
 
-<Base title={episode.title} description={description} image={image} imageAlt={episode.title} jsonLd={videoLd}>
+<Base
+  title={episode.title}
+  documentTitle={documentTitle(episode)}
+  description={description}
+  image={thumb}
+  imageAlt={episode.title}
+  jsonLd={jsonLd}
+>
   <article class="wrap">
-    <p class="crumbs"><a href="/nights/">All nights</a> / {kindLabel(episode)}</p>
+    <p class="crumbs"><a href="/">Tonight</a> / <a href="/nights/">All nights</a> / {kindLabel(episode)}</p>
     <header class="page-intro">
       <p class="kicker">
         {kindLabel(episode)}
@@ -73,9 +116,9 @@ const themeLine = episode.themes
         {episode.year ? ` · ${episode.year}` : ""}
       </p>
       <h1>{episode.title}</h1>
-      <p class="lede">{episode.summary}</p>
+      <p class="keyword">{keywordLine(episode)}</p>
       <p class="voice-note">
-        {formatDate(episode.published)} · {prettyLength(episode)}
+        {formatDate(episode.published)}
         {themeLine ? ` · ${themeLine}` : ""}
       </p>
       {episode.voiceFadesAt && <p class="voice-note">The voice fades at {episode.voiceFadesAt}. The rain carries on.</p>}
@@ -89,26 +132,30 @@ const themeLine = episode.themes
     <div class="panel listen-panel">
       <LiteYouTube
         id={episode.youtubeId}
-        title={episode.seoTitle}
+        title={episode.title}
         playLabel="Play"
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
       />
+      <p class="subscribe-row">
+        <a class="btn btn-gold" href={subscribeHref()}>Subscribe on YouTube</a>
+      </p>
     </div>
     <p class="voice-links">
       <a href={youtubeWatchUrl(episode.youtubeId)}>Listen on YouTube</a>
-      <a href={episode.spotifyUrl}>Listen on Spotify</a>
+      <a href={spotify}>Listen on Spotify</a>
     </p>
     <ShareBar
       title={episode.title}
       url={pageUrl}
-      card={image}
-      media={mediaUrl}
+      card={ogCard(episode)}
+      media={new URL(pinCard(episode), Astro.site).href}
       storyImage={storyCard(episode)}
+      pinImage={pinCard(episode)}
       commentsUrl={`${youtubeWatchUrl(episode.youtubeId)}#comments`}
       nativeLabel={shareLabel}
     />
     {
-      episode.spotifyNote === "show" && episode.kind !== "short" && (
+      !episode.spotifyUrl?.includes("/episode/") && episode.kind !== "short" && (
         <p class="voice-note">Spotify opens the show. This night is listed there.</p>
       )
     }
@@ -122,10 +169,10 @@ const themeLine = episode.themes
     }
 
     {
-      episode.opening && (
+      opening.length > 0 && (
         <section class="story panel">
           <h2>The night begins</h2>
-          <p class="opening">{episode.opening}</p>
+          {opening.map((paragraph) => <p class="opening">{paragraph}</p>)}
         </section>
       )
     }
@@ -147,7 +194,7 @@ const themeLine = episode.themes
             {episode.chapters.map((chapter) => (
               <li>
                 <time>{chapter.at}</time>
-                <span>{chapter.title}</span>
+                <a href={chapterHref(episode, chapter.at)}>{chapter.title}</a>
               </li>
             ))}
           </ol>

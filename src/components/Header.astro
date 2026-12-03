@@ -22,8 +22,24 @@ function current(href: string) {
     </svg>
     <span class="brand-name">Soft Glow Stories</span>
   </a>
-  <button class="lights" type="button" data-lights aria-pressed="false">Lights down</button>
-  <button class="lights" type="button" data-rain aria-pressed="false">Soft rain</button>
+  <div class="header-tools">
+    <button class="lights icon-btn" type="button" data-lights aria-pressed="false" aria-label="Lights down">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 2.2c.3 1.8.2 3.2 0 4.4-2 .4-3.4 1.6-4 3.4-.4 1.3-.1 2.4.6 3.3 1.1 1.4 3 2 5.4 1.7 1.4-.2 2.5-.8 3.2-1.7.7-.9.8-2 .4-3.3-.6-1.8-1.9-3-3.9-3.4.2-1.2.2-2.6-.3-4.4H12z"></path>
+        <path fill="currentColor" d="M9.2 16.2h5.6l.7 1.8c.2.6.1 1.1-.3 1.5-.6.5-1.7.7-3.2.7s-2.6-.2-3.2-.7c-.4-.4-.5-.9-.3-1.5l.7-1.8z"></path>
+      </svg>
+      <span class="tool-label">Lights down</span>
+    </button>
+    <span class="rain-pair">
+      <button class="lights icon-btn" type="button" data-rain aria-pressed="false" aria-label="Soft rain, for reading, not with the story">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 4.5 5.2 9.2M12 3.5 10 9M17 4.5 15.2 9.2M8.5 12.5 6.8 17M13.5 12 11.6 17.2M18.2 12.5 16.6 16.8"></path>
+        </svg>
+        <span class="tool-label">Soft rain</span>
+      </button>
+      <span class="rain-hint">for reading, not with the story</span>
+    </span>
+  </div>
   <nav class="nav" aria-label="Primary">
     {
       items.map((item) => (

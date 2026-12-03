@@ -39,26 +39,51 @@ def ensure_font() -> None:
         print("font download skipped", error)
 
 
-def cover(image: Image.Image, width: int, height: int) -> Image.Image:
-    """Fill the frame from the lower part of the still, so a title across the top is outside the crop."""
-    scale = max(width / image.width, height / image.height) * 1.85
-    resized = image.resize((int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS)
-    left = max(0, (resized.width - width) // 2)
-    top = max(0, resized.height - height)
-    return resized.crop((left, top, left + width, top + height))
+def fetch_image(url: str) -> Image.Image | None:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            image = Image.open(BytesIO(response.read())).convert("RGB")
+    except Exception:
+        return None
+    if image.width < 640:
+        return None
+    return image
 
 
 def load_still(episode: dict) -> Image.Image | None:
-    local = LOCAL.get(episode["youtubeId"])
+    video_id = episode["youtubeId"]
+    for name in ("maxresdefault", "sddefault", "hqdefault"):
+        image = fetch_image(f"https://i.ytimg.com/vi/{video_id}/{name}.jpg")
+        if image:
+            return image
+    local = LOCAL.get(video_id)
     if local and local.exists():
         return Image.open(local).convert("RGB")
-    url = f"https://i.ytimg.com/vi/{episode['youtubeId']}/hqdefault.jpg"
-    try:
-        with urllib.request.urlopen(url, timeout=25) as response:
-            return Image.open(BytesIO(response.read())).convert("RGB")
-    except Exception as error:
-        print("still", episode["slug"], error)
-        return None
+    print("still", episode["slug"], "missing")
+    return None
+
+
+def fit_width(image: Image.Image, width: int) -> Image.Image:
+    scale = width / image.width
+    return image.resize((width, max(1, int(image.height * scale))), Image.Resampling.LANCZOS)
+
+
+def keep_top(image: Image.Image, width: int, height: int) -> Image.Image:
+    """Scale to the full width and keep the top, so a title painted there is not cropped away."""
+    fitted = fit_width(image, width)
+    if fitted.height <= height:
+        plate = Image.new("RGB", (width, height), SKY)
+        plate.paste(fitted, (0, 0))
+        return plate
+    return fitted.crop((0, 0, width, height))
+
+
+def text_free(image: Image.Image) -> Image.Image:
+    """Drop the upper band, where YouTube titles are painted, and keep the room."""
+    top = int(image.height * 0.52)
+    cropped = image.crop((0, top, image.width, image.height))
+    return fit_width(cropped, 1280)
 
 
 def wrap(draw: ImageDraw.ImageDraw, text: str, face: ImageFont.ImageFont, width: int, limit: int) -> list[str]:
@@ -92,65 +117,88 @@ def fade_left(canvas: Image.Image, x: int, width: int) -> None:
 
 
 def draw_og(still: Image.Image | None, title: str) -> Image.Image:
-    canvas = Image.new("RGB", (1200, 630), SKY)
+    """The share card is the full maxres frame. The painted YouTube title stays in view."""
+    del title
     if still:
-        canvas.paste(cover(still, 720, 630), (480, 0))
-        fade_left(canvas, 480, 280)
+        return keep_top(still, 1200, 630)
+    return Image.new("RGB", (1200, 630), SKY)
+
+
+def draw_pin(still: Image.Image | None, title: str, summary: str = "") -> Image.Image:
+    canvas = Image.new("RGB", (1000, 1500), SKY)
+    picture_bottom = 80
+    if still:
+        fitted = fit_width(still, 1000)
+        if fitted.height > 860:
+            fitted = fitted.crop((0, 0, 1000, 860))
+        canvas.paste(fitted, (0, 0))
+        picture_bottom = fitted.height
     draw = ImageDraw.Draw(canvas)
-    small = font(28)
-    face = font(54)
-    draw.text((64, 150), "Tonight I listened to…", font=small, fill=GOLD)
-    y = 210
-    for line in wrap(draw, title, face, 430, 5):
+    small = font(32)
+    face = font(52)
+    y = picture_bottom + 48
+    draw.text((64, y), "Tonight I listened to…", font=small, fill=GOLD)
+    y += 70
+    for line in wrap(draw, title, face, 872, 5):
         draw.text((64, y), line, font=face, fill=INK)
-        y += 64
-    draw.text((64, 540), "Soft Glow Stories", font=small, fill=INK)
+        y += 62
+    if summary:
+        y += 18
+        for line in wrap(draw, summary, small, 872, 5):
+            draw.text((64, y), line, font=small, fill=INK)
+            y += 42
+    draw.text((64, 1400), "Soft Glow Stories", font=small, fill=INK)
     return canvas
 
 
 def draw_story(still: Image.Image | None, title: str) -> Image.Image:
     canvas = Image.new("RGB", (1080, 1920), SKY)
-    picture_bottom = 980
+    picture_bottom = 80
     if still:
-        fitted = still.resize((1080, int(still.height * 1080 / still.width)), Image.Resampling.LANCZOS)
+        fitted = fit_width(still, 1080)
+        if fitted.height > 1200:
+            fitted = fitted.crop((0, 0, 1080, 1200))
         canvas.paste(fitted, (0, 0))
         picture_bottom = fitted.height
-        shade = Image.new("RGB", (1080, 180), SKY)
-        mask = Image.new("L", (1080, 180))
-        pixels = mask.load()
-        for row in range(180):
-            alpha = int(255 * (row / 180))
-            for column in range(1080):
-                pixels[column, row] = alpha
-        canvas.paste(shade, (0, max(0, picture_bottom - 180)), mask)
     draw = ImageDraw.Draw(canvas)
     small = font(36)
-    face = font(68)
-    y = min(1920 - 420, picture_bottom + 48)
+    face = font(64)
+    y = min(1920 - 420, picture_bottom + 56)
     draw.text((72, y), "Tonight I listened to…", font=small, fill=GOLD)
     y += 78
-    for line in wrap(draw, title, face, 936, 5):
+    for line in wrap(draw, title, face, 936, 6):
         draw.text((72, y), line, font=face, fill=INK)
-        y += 82
+        y += 78
     draw.text((72, 1760), "Soft Glow Stories", font=small, fill=INK)
     return canvas
 
 
 def main() -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
     ensure_font()
     OUT.mkdir(parents=True, exist_ok=True)
+    stills = ROOT / "public/images/stills"
+    stills.mkdir(parents=True, exist_ok=True)
     episodes = json.loads(EPISODES.read_text())
-    made = 0
-    for episode in episodes:
-        og = OUT / f"{episode['slug']}-og.jpg"
-        story = OUT / f"{episode['slug']}-story.jpg"
-        if og.exists() and story.exists() and og.stat().st_size > 8000 and story.stat().st_size > 8000:
-            continue
+
+    def build(episode: dict) -> str:
         still = load_still(episode)
-        draw_og(still, episode["title"]).save(og, "JPEG", quality=76, optimize=True, progressive=True)
-        draw_story(still, episode["title"]).save(story, "JPEG", quality=74, optimize=True, progressive=True)
-        made += 1
-    print(f"share cards ready, {made} new")
+        slug = episode["slug"]
+        draw_og(still, episode["title"]).save(OUT / f"{slug}-og.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+        draw_pin(still, episode["title"], episode.get("summary") or "").save(
+            OUT / f"{slug}-pin.jpg", "JPEG", quality=82, optimize=True, progressive=True
+        )
+        draw_story(still, episode["title"]).save(OUT / f"{slug}-story.jpg", "JPEG", quality=78, optimize=True, progressive=True)
+        if still:
+            text_free(still).save(stills / f"{slug}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+            episode["still"] = f"/images/stills/{slug}.jpg"
+        return slug
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        done = list(pool.map(build, episodes))
+    EPISODES.write_text(json.dumps(episodes, indent=2, ensure_ascii=False) + "\n")
+    print(f"share cards ready, {len(done)}")
 
 
 if __name__ == "__main__":

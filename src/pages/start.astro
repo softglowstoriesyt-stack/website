@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import NightCard from "../components/NightCard.astro";
+import { featuredEpisodes } from "../lib/episodes";
+
+const featured = featuredEpisodes();
 
 const description = "Where to begin with Soft Glow Stories, and answers to the questions people ask before the first night.";
 
@@ -22,7 +26,7 @@ const questions = [
   },
   {
     q: "Is the narrator a real person?",
-    a: "The stories are written for the channel and read by an AI voice, Arthur Keel, chosen to stay soft and steady all night.",
+    a: "The stories are written for the channel. They are AI-narrated by Arthur Keel, chosen to stay soft and steady all night.",
   },
   {
     q: "Are the places real?",
@@ -34,7 +38,7 @@ const questions = [
   },
   {
     q: "What does the timer do?",
-    a: "Choose 30, 60 or 90 minutes, or stop about 90 seconds before the end. Where the browser allows it, the sound eases down first. On an iPhone it pauses, without a fade. Use the timer if you like.",
+    a: "Choose 30, 60 or 90 minutes, or stop when the story ends, about 90 seconds before the recording finishes. Where the browser allows it, the sound eases down first. On an iPhone it pauses, without a fade. Use the timer if you like.",
   },
   {
     q: "Where else can I listen?",
@@ -58,6 +62,10 @@ const questions = [
       Or begin with <a href="/nights/lending-library/">the lending library</a>, the first room in the series.
       The whole shelf, sorted by town, is on <a href="/nights/#places">All nights</a>.
     </p>
+    <h2>Three nights to begin with</h2>
+    <ul class="grid">
+      {featured.map((episode) => <NightCard episode={episode} />)}
+    </ul>
     <h2>Before you settle in</h2>
     <p>
       Volume low enough that the voice sits beside the rain. A lamp is enough. Lights down, in the header,

@@ -5,27 +5,30 @@ interface Props {
   playLabel?: string;
   timerDefault?: "0" | "30" | "60" | "90" | "end";
   eager?: boolean;
+  poster?: string;
 }
-const { id, title, playLabel = "Play", timerDefault = "0", eager = false } = Astro.props;
-const poster = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const { id, title, playLabel = "Play", timerDefault = "0", eager = false, poster } = Astro.props;
+const preview = poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const chips = [
   { value: "0", label: "Off" },
   { value: "30", label: "30 min" },
   { value: "60", label: "60 min" },
   { value: "90", label: "90 min" },
-  { value: "end", label: "Stop before the end" },
+  { value: "end", label: "Stop when the story ends" },
 ];
 ---
 
 <div class="listen">
   <div class="embed" data-youtube={id}>
-    <img src={poster} alt="" width="480" height="270" loading={eager ? "eager" : "lazy"} decoding="async" />
+    <img src={preview} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} decoding="async" />
     <button type="button" class="play" data-title={title}>
       {playLabel}
       <span class="visually-hidden"> {title} on YouTube</span>
     </button>
   </div>
   <div class="listen-tools">
+    <button type="button" class="timer-toggle" data-timer-toggle aria-expanded="false">Sleep timer</button>
+    <div class="timer-panel" data-timer-panel>
     <div class="timer-chips" role="group" aria-label="Timer">
       {
         chips.map((chip) => (
@@ -34,6 +37,7 @@ const chips = [
           </button>
         ))
       }
+    </div>
     </div>
     <p class="timer-status" data-timer-status role="status"></p>
   </div>

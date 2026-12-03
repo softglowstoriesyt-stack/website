@@ -15,9 +15,9 @@ npm run dev
 
 The dev server listens on port 4187. `npm run build` checks the catalogue, writes `dist/`, and checks that every episode page exists.
 
-## Add an episode
+## Add a night
 
-Append one object to `src/data/episodes.json`. The next build makes the page, the catalogue card, and the sitemap entry.
+Tonight is the newest public night, sorted by `published`. It is not pinned to a night number. Append one object to `src/data/episodes.json`. The slug is the place id and does not change. The next build makes the page, the still, the share images, and the sitemap entry.
 
 ```json
 {
@@ -26,32 +26,41 @@ Append one object to `src/data/episodes.json`. The next build makes the page, th
   "kind": "night",
   "slug": "whitstable-oyster-loft",
   "title": "A Rainy Night in the Whitstable Oyster Loft",
-  "seoTitle": "A Rainy Night in the Whitstable Oyster Loft | A Rainy Victorian Sleep Story",
+  "place": "Whitstable",
+  "description": "What a listener should know: the place, what is real, and when the voice fades.",
   "youtubeId": "xxxxxxxxxxx",
-  "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
+  "published": "2026-12-05",
+  "public": true,
+  "featured": false,
+  "durationSeconds": 6000,
+  "still": null,
+  "spotifyUrl": "",
+  "seoTitle": "A Rainy Night in the Whitstable Oyster Loft",
   "spotifyNote": "show",
   "fullNightId": null,
-  "published": "2026-12-05",
-  "durationSeconds": 7200,
-  "lengthLabel": "2 hr",
+  "lengthLabel": "1 h 40 min",
   "themes": ["rain", "sea"],
-  "place": "Whitstable",
   "year": 1888,
   "summary": "Rain on an oyster loft above the street in Whitstable, one gold lamp in the window.",
-  "description": "What a listener should know: the place, what is real, and when the voice fades.",
   "opening": "Tonight the last tub is covered, the lamp stays gold, and the rain keeps on the glass.",
   "voiceFadesAt": "01:12:00",
   "chapters": [{ "at": "0:00", "title": "The loft" }]
 }
 ```
 
-`kind` is `night`, `compilation`, or `short`. Themes used by the filters are `rain`, `sea`, `train`, `snow`, and `compilation`. A short can point at its long night with `fullNightId` (for example `"n22"`). `spotifyNote` is `episode` when `spotifyUrl` is that night, and `show` when it opens the show.
+`title` is the exact YouTube title. `spotifyUrl` is the episode URL when one exists, and may be left empty (the link then goes to the show). `still` is filled by the share-card script with a text-free picture; leave it null when you add the night. Set `public` to false to keep a night off Tonight until it is published.
+
+`kind` is `night`, `compilation`, or `short`. Themes used by the filters are `rain`, `sea`, `train`, `snow`, `village`, `library`, and `compilation`. A short can point at its long night with `fullNightId` (for example `"n22"`). `spotifyNote` is `episode` when `spotifyUrl` is that night, and `show` when it opens the show.
 
 `opening` is optional. Leave it out, or set it to `null`, when there is no story opening to print.
 
 Sleep notes live in `src/data/notes.json`. A note with `"draft": true` is built so you can read it, marked noindex, left out of the sitemap, and disallowed in `robots.txt`.
 
 The contact address for "Suggest a town" is `contact` in `src/data/links.json` (currently `hello@softglowstories.com`). TikTok, Instagram and Pinterest rows on `/links/` appear when those fields are filled in.
+
+GoatCounter is off until `analytics.goatcounter` in `src/data/links.json` is a site code. With that empty, no analytics script is written and no cookie banner is needed.
+
+`/advent/` is a door for each day of 1–24 December. A door opens onto the night published that day, and only once the date has arrived. `/start/` lists the nights marked `featured`.
 
 The catalogue page groups nights by place, with theme filters. It is not ordered by date.
 

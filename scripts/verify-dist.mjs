@@ -49,8 +49,25 @@ if (!existsSync(join(dist, "start/index.html"))) throw new Error("Missing Start 
 const start = readFileSync(join(dist, "start/index.html"), "utf8");
 if (!start.includes("id=\"faq\"") && !start.includes("id='faq'")) throw new Error("Start here is missing the FAQ");
 if (start.includes("FAQPage")) throw new Error("FAQ schema should not be emitted");
+if (!start.includes("AI-narrated by Arthur Keel")) throw new Error("Start here is missing the narrator line");
+if (!start.includes("exeter-bookshop") || !start.includes("edinburgh-mail-at-berwick") || !start.includes("rye-tea-room")) {
+  throw new Error("Start here is missing the three featured nights");
+}
 
-const banned = ["for adults", "grown-ups", "grown ups", "AI-free", "insomnia"];
+if (!existsSync(join(dist, "advent/index.html"))) throw new Error("Missing December doors");
+const advent = readFileSync(join(dist, "advent/index.html"), "utf8");
+if (!advent.includes("data-advent-day=\"24\"")) throw new Error("Advent is missing a door");
+if (!advent.includes("/nights/rye-tea-room/")) throw new Error("Advent did not open 1 December");
+
+const rye = readFileSync(join(dist, "nights/rye-tea-room/index.html"), "utf8");
+if (!rye.includes("Rain Sleep Story, Soft British Voice")) throw new Error("Night title pattern is missing");
+if (!rye.includes("PodcastEpisode")) throw new Error("Rye is missing PodcastEpisode schema");
+if (!rye.includes("BreadcrumbList")) throw new Error("Rye is missing breadcrumbs");
+if (!rye.includes("Comment on YouTube")) throw new Error("Comment link was not renamed");
+if (!rye.includes("rel=\"canonical\"")) throw new Error("Night page is missing a canonical URL");
+if (!rye.includes("&amp;t=") && !rye.includes("&t=")) throw new Error("Chapters are missing YouTube timestamps");
+
+const banned = ["for adults", "grown-ups", "grown ups", "AI-free", "insomnia", "no ads", " adults"];
 const htmlFiles = [join(dist, "index.html"), join(dist, "about/index.html"), join(dist, "start/index.html")];
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8").toLowerCase();
@@ -59,8 +76,15 @@ for (const file of htmlFiles) {
   }
 }
 
+const nights = episodes.filter((episode) => episode.kind === "night" && episode.public !== false);
+const tonight = [...nights].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : (b.night ?? 0) - (a.night ?? 0)))[0];
 const home = readFileSync(join(dist, "index.html"), "utf8");
-if (!home.includes("yLX3ItEvvVo")) throw new Error("Homepage is missing tonight's story");
+if (!home.includes(tonight.youtubeId)) throw new Error("Homepage is missing tonight's story");
+if (!home.includes("sub_confirmation=1")) throw new Error("Homepage is missing Subscribe on YouTube");
+if (!home.includes("Sleep story with")) throw new Error("Homepage is missing the keyword line");
+if (home.includes("gc.zgo.at")) throw new Error("Analytics should stay off until a GoatCounter id is set");
+if (home.includes("Stop before the end")) throw new Error("Old timer label is still on the homepage");
+if (!home.includes("Stop when the story ends")) throw new Error("Homepage timer was not renamed");
 if (!home.includes("PodcastSeries")) throw new Error("Homepage is missing PodcastSeries JSON-LD");
 if (home.includes("<iframe")) throw new Error("Homepage embed should wait for a click");
 if (home.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into the production homepage");

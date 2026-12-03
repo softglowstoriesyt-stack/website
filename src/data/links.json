@@ -1,5 +1,7 @@
 {
   "youtube": "https://www.youtube.com/@SoftGlowStories",
+  "subscribe": "https://www.youtube.com/@SoftGlowStories?sub_confirmation=1",
+  "playlistsPage": "https://www.youtube.com/@SoftGlowStories/playlists",
   "spotify": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
   "apple": "https://podcasts.apple.com/us/podcast/soft-glow-stories-rainy-victorian-sleep-stories/id6840903770",
   "amazon": "https://music.amazon.com/podcasts/5c19185e-2c98-48d6-b8f8-56db4b86cd58",
@@ -8,5 +10,46 @@
   "tiktok": "",
   "instagram": "",
   "pinterest": "",
-  "contact": "hello@softglowstories.com"
+  "contact": "hello@softglowstories.com",
+  "playlists": [
+    {
+      "id": "sea",
+      "label": "Harbour / Sea",
+      "url": "https://www.youtube.com/playlist?list=PLG3vIxMZcIHU",
+      "themes": ["sea"]
+    },
+    {
+      "id": "snow",
+      "label": "Snow",
+      "url": "https://www.youtube.com/playlist?list=PLHOBmqzrXT_s",
+      "themes": ["snow"]
+    },
+    {
+      "id": "village",
+      "label": "Village",
+      "url": "https://www.youtube.com/@SoftGlowStories/playlists",
+      "themes": ["village"]
+    },
+    {
+      "id": "train",
+      "label": "Train",
+      "url": "https://www.youtube.com/playlist?list=PLFHSzTK_eryA",
+      "themes": ["train"]
+    },
+    {
+      "id": "library",
+      "label": "Library / Bookshop",
+      "url": "https://www.youtube.com/playlist?list=PLS1_M2nQ5qbo",
+      "themes": ["library"]
+    },
+    {
+      "id": "compilations",
+      "label": "Compilations",
+      "url": "https://www.youtube.com/playlist?list=PLdDEBxB_yaxY",
+      "themes": ["compilation"]
+    }
+  ],
+  "analytics": {
+    "goatcounter": ""
+  }
 }
