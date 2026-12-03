@@ -1,0 +1,24 @@
+---
+import LiteYouTube from "./LiteYouTube.astro";
+import { episodes, siteLinks } from "../lib/episodes";
+
+const nine = episodes.find((episode) => episode.id === "c9");
+const eight = episodes.find((episode) => episode.id === "c8");
+if (!nine || !eight) throw new Error("Long compilations are missing");
+---
+
+<section class="awake">
+  <h2>Woke in the night?</h2>
+  <p>Awake again? Press play and let it run.</p>
+  <div class="awake-grid">
+    <div>
+      <h3>Nine hours</h3>
+      <LiteYouTube id={nine.youtubeId} title={nine.seoTitle} playLabel="Play" timerDefault="end" />
+    </div>
+    <div>
+      <h3>Eight hours</h3>
+      <LiteYouTube id={eight.youtubeId} title={eight.seoTitle} playLabel="Play" timerDefault="end" />
+    </div>
+  </div>
+  <p class="voice-links"><a href={siteLinks.playAll}>Play all nights</a></p>
+</section>

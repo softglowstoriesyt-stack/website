@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import SuggestTown from "../components/SuggestTown.astro";
 import { siteLinks } from "../lib/episodes";
 
 const description =
@@ -16,8 +17,7 @@ const description =
       A lighthouse. A sorting carriage on the night mail.
     </p>
     <p>
-      There is one voice, and there is no music. The stories have no plot to solve and nothing you are asked to stay
-      awake for. The voice fades. The rain, or the snow, goes on.
+      There is one voice, and there is no music. The stories have no plot to follow. The voice fades. The rain, or the snow, goes on.
     </p>
     <h2>What is real</h2>
     <p>
@@ -30,19 +30,22 @@ const description =
       The stories are read by Arthur Keel, an AI voice, in slow British English. Captions on YouTube are in many
       languages. The voice itself is not dubbed. There is no thunder, no countdown, and no music under the rain.
     </p>
-    <p>
-      New long nights are published on Monday, Tuesday and Friday at 7:30 in the evening, US Eastern. A longer
-      compilation appears now and then, made from nights already told.
+    <p data-cadence>
+      New long nights are published on Monday, Tuesday and Friday at 7:30 in the evening, US Eastern.
+      <span data-local-time></span>
+      A longer compilation appears now and then, made from nights already told.
     </p>
     <h2>How to listen</h2>
     <p>
-      Press play and set the phone face down. Listen only when it is safe to fall asleep. Lights down, in the header,
-      dims the page. The timer beside the player can pause the story after 30, 45, 60 or 90 minutes. The time the
-      voice fades is written on each night. If you are new, <a href="/start/">start here</a>.
+      Press play and set the phone face down. Listen only when it is safe to fall asleep. Use the timer if you like.
+      Lights down, in the header, dims the page and the picture. The timer can pause after 30, 60 or 90 minutes, or
+      about 90 seconds before the end. The time the voice fades is written on each night. If you are new,
+      <a href="/start/">start here</a>.
     </p>
     <p>
       The same nights are on <a href={siteLinks.youtube}>YouTube</a>, <a href={siteLinks.spotify}>Spotify</a>,
       <a href={siteLinks.apple}>Apple Podcasts</a> and <a href={siteLinks.amazon}>Amazon Music</a>.
     </p>
+    <SuggestTown />
   </div>
 </Base>

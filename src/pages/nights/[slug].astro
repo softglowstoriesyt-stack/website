@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AwakeStrip from "../../components/AwakeStrip.astro";
 import LiteYouTube from "../../components/LiteYouTube.astro";
 import NightCard from "../../components/NightCard.astro";
 import {
@@ -54,6 +55,7 @@ const about = paragraphs(episode.description).filter((paragraph) => paragraph !=
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const mediaUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
 const pin = pinterestHref(pageUrl, mediaUrl, episode.summary);
+const shareLabel = episode.id === "n27" ? "Share tonight's story" : "Share this story";
 
 const themeLine = episode.themes
   .filter((theme) => theme !== "short")
@@ -85,12 +87,20 @@ const themeLine = episode.themes
     </section>
 
     <div class="panel listen-panel">
-      <LiteYouTube id={episode.youtubeId} title={episode.seoTitle} playLabel="Play" />
+      <LiteYouTube
+        id={episode.youtubeId}
+        title={episode.seoTitle}
+        playLabel="Play"
+        timerDefault={episode.kind === "compilation" ? "end" : "0"}
+      />
     </div>
     <p class="voice-links">
       <a href={youtubeWatchUrl(episode.youtubeId)}>Listen on YouTube</a>
       <a href={episode.spotifyUrl}>Listen on Spotify</a>
       <a href={pin} rel="noopener noreferrer">Save on Pinterest</a>
+      <button type="button" class="share" data-share data-share-title={episode.title} data-share-url={pageUrl}>
+        {shareLabel}
+      </button>
     </p>
     {
       episode.spotifyNote === "show" && episode.kind !== "short" && (
@@ -152,5 +162,7 @@ const themeLine = episode.themes
         </section>
       )
     }
+
+    <AwakeStrip />
   </article>
 </Base>

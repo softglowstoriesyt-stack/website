@@ -51,6 +51,8 @@ Append one object to `src/data/episodes.json`. The next build makes the page, th
 
 Sleep notes live in `src/data/notes.json`. A note with `"draft": true` is built so you can read it, marked noindex, left out of the sitemap, and disallowed in `robots.txt`.
 
+The contact address for "Suggest a town" is `contact` in `src/data/links.json` (currently `hello@softglowstories.com`). TikTok, Instagram and Pinterest rows on `/links/` appear when those fields are filled in.
+
 The catalogue page groups nights by place, with theme filters. It is not ordered by date.
 
 `/start/` is the first-visit page, including the visible questions. It does not emit FAQ schema.

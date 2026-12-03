@@ -644,7 +644,96 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 1rem;
-  padding: 0.75rem 1rem 0.9rem;
+  padding: 0.35rem 0.9rem 0.9rem;
+}
+
+.timer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.timer-chips button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+
+.timer-chips button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+}
+
+.awake {
+  margin: 1.6rem 0 0.4rem;
+}
+
+.awake h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.awake > p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.awake-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.awake h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+}
+
+.share {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.link-hub {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.link-hub a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(14, 22, 38, 0.55);
+}
+
+.link-hub a.tonight-link {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+@media (min-width: 800px) {
+  .awake-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .listen-tools label {
@@ -765,9 +854,36 @@ html.lights-down .path {
   background: #070a10;
 }
 
-html.lights-down .card-media img,
-html.lights-down .embed img {
-  filter: brightness(0.55) saturate(0.75);
+html.lights-down .listen {
+  filter: brightness(0.35);
+}
+
+html.lights-down .site-footer,
+html.lights-down .nav,
+html.lights-down .brand,
+html.lights-down .skip,
+html.lights-down .paths,
+html.lights-down .voice-links,
+html.lights-down .suggest {
+  display: none;
+}
+
+html.lights-down .site-header {
+  position: fixed;
+  top: auto;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  left: auto;
+  width: auto;
+  z-index: 6;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+html.lights-down .lights {
+  margin: 0;
+  background: #10192b;
 }
 
 @media (min-width: 720px) {

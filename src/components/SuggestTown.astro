@@ -1,0 +1,9 @@
+---
+import { siteLinks } from "../lib/episodes";
+
+const href = `mailto:${siteLinks.contact}?subject=${encodeURIComponent("A town for a night")}`;
+---
+
+<p class="suggest">
+  <a href={href}>Tell us a town you'd like to hear a night in.</a>
+</p>

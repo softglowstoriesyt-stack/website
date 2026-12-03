@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import AwakeStrip from "../components/AwakeStrip.astro";
 import LiteYouTube from "../components/LiteYouTube.astro";
 import {
   episodes,
@@ -19,6 +20,7 @@ const image = heroImage(tonight);
 const imageUrl = new URL(image, Astro.site).href;
 const pageUrl = new URL(`/nights/${tonight.slug}/`, Astro.site).href;
 const pin = pinterestHref(pageUrl, imageUrl, tonight.summary);
+const shareUrl = pageUrl;
 
 const podcast = {
   "@context": "https://schema.org",
@@ -74,9 +76,14 @@ const places = [
           <a href={tonight.spotifyUrl}>Spotify</a>
           <a href={`/nights/${tonight.slug}/`}>The night begins</a>
           <a href={pin} rel="noopener noreferrer">Save on Pinterest</a>
+          <button type="button" class="share" data-share data-share-title={tonight.title} data-share-url={shareUrl}>
+            Share tonight's story
+          </button>
         </p>
       </div>
     </article>
+
+    <AwakeStrip />
 
     <nav class="paths" aria-label="Browse">
       <a class="path" href="/nights/#rain"><strong>Rain</strong><span>Tea rooms, libraries, bakehouses</span></a>
