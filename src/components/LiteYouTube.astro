@@ -1,0 +1,46 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  playLabel?: string;
+}
+const { id, title, playLabel = "Play" } = Astro.props;
+const poster = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+---
+
+<div class="listen">
+  <div class="embed" data-youtube={id}>
+    <button type="button" data-title={title}>
+      <img src={poster} alt="" width="480" height="360" />
+      <span class="play">{playLabel}</span>
+      <span class="visually-hidden">{title} on YouTube</span>
+    </button>
+  </div>
+  <div class="listen-tools">
+    <label>
+      Timer
+      <select data-timer>
+        <option value="0">Off</option>
+        <option value="30">30 min</option>
+        <option value="45">45 min</option>
+        <option value="60">60 min</option>
+        <option value="90">90 min</option>
+      </select>
+    </label>
+    <p class="timer-status" data-timer-status role="status"></p>
+  </div>
+</div>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

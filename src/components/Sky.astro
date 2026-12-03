@@ -1,0 +1,21 @@
+---
+const layerA = [
+  [8, 12], [18, 22], [27, 9], [36, 28], [44, 14], [53, 33], [62, 11], [71, 24],
+  [79, 8], [88, 19], [15, 40], [33, 46], [58, 42], [84, 37], [92, 15],
+];
+const layerB = [
+  [12, 18], [24, 7], [41, 21], [49, 38], [67, 16], [76, 31], [86, 9], [94, 27],
+  [6, 30], [30, 14], [55, 8], [73, 44],
+];
+
+function shadow(points: number[][]) {
+  return points
+    .map(([x, y], index) => `${x}vw ${y}vh 0 ${index % 4 === 0 ? "1.5px" : "1px"} rgba(244, 236, 223, 0.95)`)
+    .join(", ");
+}
+---
+
+<div class="sky" aria-hidden="true">
+  <span class="starfield a" style={`box-shadow: ${shadow(layerA)}`}></span>
+  <span class="starfield b" style={`box-shadow: ${shadow(layerB)}`}></span>
+</div>

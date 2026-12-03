@@ -1,0 +1,156 @@
+---
+import Base from "../../layouts/Base.astro";
+import LiteYouTube from "../../components/LiteYouTube.astro";
+import NightCard from "../../components/NightCard.astro";
+import {
+  episodeById,
+  episodes,
+  formatDate,
+  heroImage,
+  isoDuration,
+  kindLabel,
+  paragraphs,
+  pinterestHref,
+  prettyLength,
+  relatedEpisodes,
+  themeLabels,
+  youtubeWatchUrl,
+  type Episode,
+} from "../../lib/episodes";
+
+export function getStaticPaths() {
+  return episodes.map((episode) => ({
+    params: { slug: episode.slug },
+    props: { episode },
+  }));
+}
+
+interface Props {
+  episode: Episode;
+}
+
+const { episode } = Astro.props;
+const fullNight = episodeById(episode.fullNightId);
+const related = relatedEpisodes(episode);
+const description = episode.summary;
+const image = heroImage(episode);
+const videoLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: episode.seoTitle,
+  description: episode.summary,
+  thumbnailUrl: image.startsWith("http") ? image : new URL(image, Astro.site).href,
+  uploadDate: episode.published,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeId}`,
+  contentUrl: youtubeWatchUrl(episode.youtubeId),
+  url: new URL(`/nights/${episode.slug}/`, Astro.site).href,
+  inLanguage: "en-GB",
+  publisher: { "@type": "Organization", name: "Soft Glow Stories" },
+};
+const duration = isoDuration(episode.durationSeconds);
+if (duration) videoLd.duration = duration;
+
+const about = paragraphs(episode.description).filter((paragraph) => paragraph !== episode.summary);
+const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
+const mediaUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
+const pin = pinterestHref(pageUrl, mediaUrl, episode.summary);
+
+const themeLine = episode.themes
+  .filter((theme) => theme !== "short")
+  .map((theme) => themeLabels[theme] ?? theme)
+  .join(" · ");
+---
+
+<Base title={episode.title} description={description} image={image} imageAlt={episode.title} jsonLd={videoLd}>
+  <article class="wrap">
+    <p class="crumbs"><a href="/nights/">All nights</a> / {kindLabel(episode)}</p>
+    <header class="page-intro">
+      <p class="kicker">
+        {kindLabel(episode)}
+        {episode.place ? ` · ${episode.place}` : ""}
+        {episode.year ? ` · ${episode.year}` : ""}
+      </p>
+      <h1>{episode.title}</h1>
+      <p class="lede">{episode.summary}</p>
+      <p class="voice-note">
+        {formatDate(episode.published)} · {prettyLength(episode)}
+        {themeLine ? ` · ${themeLine}` : ""}
+      </p>
+      {episode.voiceFadesAt && <p class="voice-note">The voice fades at {episode.voiceFadesAt}. The rain carries on.</p>}
+    </header>
+
+    <section class="story panel settle">
+      <h2>Before you settle in</h2>
+      <p>Set the phone face down. Keep the volume low, so the voice stays quiet. A lamp is enough. You do not need to watch.</p>
+    </section>
+
+    <div class="panel listen-panel">
+      <LiteYouTube id={episode.youtubeId} title={episode.seoTitle} playLabel="Play" />
+    </div>
+    <p class="voice-links">
+      <a href={youtubeWatchUrl(episode.youtubeId)}>Listen on YouTube</a>
+      <a href={episode.spotifyUrl}>Listen on Spotify</a>
+      <a href={pin} rel="noopener noreferrer">Save on Pinterest</a>
+    </p>
+    {
+      episode.spotifyNote === "show" && episode.kind !== "short" && (
+        <p class="voice-note">Spotify opens the show. This night is listed there.</p>
+      )
+    }
+
+    {
+      fullNight && (
+        <p class="voice-note">
+          The full night is <a href={`/nights/${fullNight.slug}/`}>{fullNight.title}</a>.
+        </p>
+      )
+    }
+
+    {
+      episode.opening && (
+        <section class="story panel">
+          <h2>The night begins</h2>
+          <p class="opening">{episode.opening}</p>
+        </section>
+      )
+    }
+
+    {
+      about.length > 0 && (
+        <section class="prose" style="margin-top:1.6rem;">
+          <h2>About this night</h2>
+          {about.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      )
+    }
+
+    {
+      episode.chapters.length > 0 && (
+        <section class="prose">
+          <h2>Chapters</h2>
+          <ol class="chapters">
+            {episode.chapters.map((chapter) => (
+              <li>
+                <time>{chapter.at}</time>
+                <span>{chapter.title}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      related.length > 0 && (
+        <section class="related">
+          <div class="section-head">
+            <h2>Other nights</h2>
+          </div>
+          <ul class="grid">
+            {related.map((item) => <NightCard episode={item} />)}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Base>

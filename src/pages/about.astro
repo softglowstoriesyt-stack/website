@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteLinks } from "../lib/episodes";
+
+const description =
+  "Soft Glow Stories is a series of slow bedtime stories: rainy British towns, one soft voice, and no music.";
+---
+
+<Base title="About" description={description}>
+  <div class="wrap prose page-intro">
+    <p class="eyebrow">The series</p>
+    <h1>About</h1>
+    <p>
+      Soft Glow Stories is a series of slow bedtime stories. Each night is a quiet room in a British town:
+      rain or snow on the glass, a lamp, and a little ordinary work finished before sleep. A tea room. A bakehouse.
+      A lighthouse. A sorting carriage on the night mail.
+    </p>
+    <p>
+      There is one voice, and there is no music. The stories have no plot to solve and nothing you are asked to stay
+      awake for. The voice fades. The rain, or the snow, goes on.
+    </p>
+    <h2>What is real</h2>
+    <p>
+      The towns are real: Rye, Durham, Plymouth, Whitby, York, and the others. The streets you could walk are real.
+      The people in the rooms are invented, and so are the shops when a night says so. Each episode page keeps that
+      note, so a real place is not asked to carry a person who was never there.
+    </p>
+    <h2>The voice</h2>
+    <p>
+      The stories are read by Arthur Keel, an AI voice, in slow British English. Captions on YouTube are in many
+      languages. The voice itself is not dubbed. There is no thunder, no countdown, and no music under the rain.
+    </p>
+    <p>
+      New long nights are published on Monday, Tuesday and Friday at 7:30 in the evening, US Eastern. A longer
+      compilation appears now and then, made from nights already told.
+    </p>
+    <h2>How to listen</h2>
+    <p>
+      Press play and set the phone face down. Listen only when it is safe to fall asleep. Lights down, in the header,
+      dims the page. The timer beside the player can pause the story after 30, 45, 60 or 90 minutes. The time the
+      voice fades is written on each night. If you are new, <a href="/start/">start here</a>.
+    </p>
+    <p>
+      The same nights are on <a href={siteLinks.youtube}>YouTube</a>, <a href={siteLinks.spotify}>Spotify</a>,
+      <a href={siteLinks.apple}>Apple Podcasts</a> and <a href={siteLinks.amazon}>Amazon Music</a>.
+    </p>
+  </div>
+</Base>

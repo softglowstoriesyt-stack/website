@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+import Sky from "../components/Sky.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, image = "/images/og-home.jpg", imageAlt = "Soft Glow Stories", noindex = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
+const fullTitle = title === "Soft Glow Stories" ? "Soft Glow Stories · Rainy Victorian sleep stories" : `${title} · Soft Glow Stories`;
+const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0b1220" />
+    <meta property="og:site_name" content="Soft Glow Stories" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/mark.jpg" />
+    <link rel="preload" href="/fonts/libre-caslon-text-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("sgs-lights") === "down") document.documentElement.classList.add("lights-down");
+      } catch (e) {}
+    </script>
+    {ld && <script type="application/ld+json" set:html={ld} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to the story</a>
+    <Sky />
+    <div class="shell">
+      <Header />
+      <main id="content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <script>
+      import "../scripts/room.ts";
+    </script>
+  </body>
+</html>
