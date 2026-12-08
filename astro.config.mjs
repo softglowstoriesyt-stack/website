@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://softglowstories.com",
+  base: "/",
   trailingSlash: "always",
   output: "static",
   devToolbar: { enabled: false },

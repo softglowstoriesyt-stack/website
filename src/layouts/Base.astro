@@ -17,7 +17,8 @@ interface Props {
 }
 
 const { title, description, image = "/images/og-home.jpg", imageAlt = "Soft Glow Stories", noindex = false, documentTitle, jsonLd } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonicalPath = Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname;
+const canonical = new URL(canonicalPath, Astro.site);
 const imageUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
 const youtubeStill = imageUrl.includes("i.ytimg.com");
 const imageWidth = youtubeStill ? "1280" : "1200";
