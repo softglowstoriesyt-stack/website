@@ -1,12 +1,20 @@
 ---
-import { MAILERLITE_FORM_ACTION, signupEnabled } from "../config";
+import { MAILERLITE_FORM_ACTION, MAILERLITE_RECAPTCHA_SITE_KEY, signupEnabled } from "../config";
 
 const action = MAILERLITE_FORM_ACTION.trim();
+const siteKey = MAILERLITE_RECAPTCHA_SITE_KEY;
 ---
 
 {
   signupEnabled() && (
-    <form class="signup" method="post" action={action} accept-charset="utf-8">
+    <form
+      class="signup"
+      method="post"
+      action={action}
+      accept-charset="utf-8"
+      data-signup
+      data-sitekey={siteKey}
+    >
       <p class="next-live">Tell me when the next night is live</p>
       <div class="signup-row">
         <label>
@@ -17,9 +25,143 @@ const action = MAILERLITE_FORM_ACTION.trim();
       </div>
       <input type="hidden" name="ml-submit" value="1" />
       <input type="hidden" name="anticsrf" value="true" />
+      <div class="signup-captcha" data-recaptcha hidden></div>
+      <p class="signup-status" data-signup-status hidden></p>
       <p class="signup-consent">
         We only email about new nights. Unsubscribe any time. <a href="/privacy/">Privacy</a>.
       </p>
     </form>
+  )
+}
+
+{
+  signupEnabled() && (
+    <script>
+      type Recaptcha = {
+        render: (el: HTMLElement, opts: { sitekey: string }) => number;
+        getResponse: (id?: number) => string;
+        reset: (id?: number) => void;
+      };
+
+      const SUCCESS = "Almost there — check your inbox to confirm.";
+      let loading: Promise<void> | null = null;
+
+      function captcha(): Recaptcha | undefined {
+        return (window as unknown as { grecaptcha?: Recaptcha }).grecaptcha;
+      }
+
+      function loadScript(): Promise<void> {
+        if (captcha()?.render) return Promise.resolve();
+        if (loading) return loading;
+        loading = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://www.google.com/recaptcha/api.js?render=explicit";
+          script.async = true;
+          script.onload = () => {
+            const wait = () => {
+              if (captcha()?.render) resolve();
+              else window.setTimeout(wait, 40);
+            };
+            wait();
+          };
+          script.onerror = () => reject(new Error("recaptcha"));
+          document.head.appendChild(script);
+        });
+        return loading;
+      }
+
+      function widgetId(form: HTMLFormElement): number | null {
+        const slot = form.querySelector<HTMLElement>("[data-recaptcha]");
+        if (!slot || slot.dataset.widget == null || slot.dataset.widget === "") return null;
+        return Number(slot.dataset.widget);
+      }
+
+      async function renderWidget(form: HTMLFormElement) {
+        const slot = form.querySelector<HTMLElement>("[data-recaptcha]");
+        if (!slot || slot.dataset.widget) return;
+        await loadScript();
+        const api = captcha();
+        if (!api || !form.dataset.sitekey) return;
+        slot.hidden = false;
+        const id = api.render(slot, { sitekey: form.dataset.sitekey });
+        slot.dataset.widget = String(id);
+      }
+
+      function setStatus(form: HTMLFormElement, text: string, isError: boolean) {
+        const status = form.querySelector<HTMLElement>("[data-signup-status]");
+        if (!status) return;
+        status.hidden = false;
+        status.textContent = text;
+        status.classList.toggle("is-error", isError);
+      }
+
+      function arm(form: HTMLFormElement) {
+        if (form.dataset.armed === "1") return;
+        form.dataset.armed = "1";
+        const wake = () => {
+          renderWidget(form).catch(() => setStatus(form, "The check could not load. Please try again.", true));
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect();
+              wake();
+            }
+          },
+          { rootMargin: "160px" },
+        );
+        observer.observe(form);
+        form.addEventListener(
+          "focusin",
+          () => {
+            observer.disconnect();
+            wake();
+          },
+          { once: true },
+        );
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const email = form.querySelector<HTMLInputElement>('input[name="fields[email]"]');
+          if (!email?.value) return;
+          await renderWidget(form);
+          const id = widgetId(form);
+          const token = id == null ? "" : captcha()?.getResponse(id) || "";
+          if (!token) {
+            setStatus(form, "Please tick the box so we know a person sent this.", true);
+            return;
+          }
+          const body = new URLSearchParams();
+          body.set("fields[email]", email.value);
+          body.set("ml-submit", "1");
+          body.set("anticsrf", "true");
+          body.set("g-recaptcha-response", token);
+          const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+          if (button) button.disabled = true;
+          setStatus(form, "Sending…", false);
+          try {
+            const response = await fetch(form.action, {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body,
+            });
+            const data = (await response.json()) as { success?: boolean; message?: string };
+            if (data.success) {
+              form.classList.add("is-done");
+              setStatus(form, SUCCESS, false);
+              return;
+            }
+            setStatus(form, data.message || "That did not go through. Please try again.", true);
+            if (id != null) captcha()?.reset(id);
+          } catch {
+            setStatus(form, "That did not go through. Please try again.", true);
+            if (id != null) captcha()?.reset(id);
+          } finally {
+            if (!form.classList.contains("is-done") && button) button.disabled = false;
+          }
+        });
+      }
+
+      document.querySelectorAll<HTMLFormElement>("form[data-signup]").forEach(arm);
+    </script>
   )
 }
