@@ -1,0 +1,25 @@
+---
+import { MAILERLITE_FORM_ACTION, signupEnabled } from "../config";
+
+const action = MAILERLITE_FORM_ACTION.trim();
+---
+
+{
+  signupEnabled() && (
+    <form class="signup" method="post" action={action} accept-charset="utf-8">
+      <p class="next-live">Tell me when the next night is live</p>
+      <div class="signup-row">
+        <label>
+          Email
+          <input type="email" name="fields[email]" autocomplete="email" inputmode="email" required />
+        </label>
+        <button class="btn btn-gold" type="submit">Send the note</button>
+      </div>
+      <input type="hidden" name="ml-submit" value="1" />
+      <input type="hidden" name="anticsrf" value="true" />
+      <p class="signup-consent">
+        We only email about new nights. Unsubscribe any time. <a href="/privacy/">Privacy</a>.
+      </p>
+    </form>
+  )
+}

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { CONTACT_EMAIL } from "../config";
+import { CONTACT_EMAIL, signupEnabled } from "../config";
 
 const description = "What Soft Glow Stories stores, and what it does not.";
 ---
@@ -26,10 +26,18 @@ const description = "What Soft Glow Stories stores, and what it does not.";
       data and no tracking from site to site. Nothing of that kind is sent today.
     </p>
     <h2>Accounts and email</h2>
-    <p>
-      There is no account, and the site does not collect an email address. An optional note about new nights may
-      come later. If it does, it will ask for consent on its own, and this page will say so.
-    </p>
+    {
+      signupEnabled() ? (
+        <p>
+          If you sign up, your email is stored with our email provider MailerLite solely to send new-night notes.
+        </p>
+      ) : (
+        <p>
+          There is no account, and the site does not collect an email address. An optional note about new nights may
+          come later. If it does, it will ask for consent on its own, and this page will say so.
+        </p>
+      )
+    }
     <p>
       Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </p>
