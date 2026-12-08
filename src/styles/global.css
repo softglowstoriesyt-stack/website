@@ -2275,3 +2275,9 @@ html.cinema-static .cinema-card .still-frame .lamp-glow {
     opacity: 0.46;
   }
 }
+
+.door-state {
+  font-size: 0.92rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
