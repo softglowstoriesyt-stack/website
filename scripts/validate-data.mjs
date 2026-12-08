@@ -32,6 +32,12 @@ for (const episode of episodes) {
   if (episode.still && !String(episode.still).startsWith("/images/")) {
     throw new Error(`${episode.id} still must be a local image path`);
   }
+  if (episode.storyOpening != null && episode.storyOpening !== "") {
+    const words = String(episode.storyOpening).trim().split(/\s+/).filter(Boolean).length;
+    if (words < 150 || words > 300) {
+      throw new Error(`${episode.id} storyOpening is ${words} words; leave it empty or use 150–300 words from the script`);
+    }
+  }
   if (episode.kind === "night") {
     if (typeof episode.night !== "number") throw new Error(`${episode.id} needs a night number`);
     if (nights.has(episode.night)) throw new Error(`Duplicate night ${episode.night}`);

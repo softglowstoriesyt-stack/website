@@ -32,6 +32,8 @@ export type Episode = {
   summary: string;
   description: string;
   opening: string | null;
+  /** Script opening, 150–300 words. Empty until the real script is supplied. */
+  storyOpening?: string | null;
   /** Text-free still. The YouTube thumbnail is only for sharing. */
   still?: string | null;
   voiceFadesAt: string | null;
