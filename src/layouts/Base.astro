@@ -80,6 +80,17 @@ const analyticsOn = analyticsProvider !== "" && analyticsToken !== "";
         var low = navigator.deviceMemory && navigator.deviceMemory <= 2;
         if (reduce || save || low) document.documentElement.classList.add("cinema-static");
         else document.documentElement.classList.add("can-reveal");
+        // December only: reveal the Advent links (header nav and homepage card) before first paint.
+        var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Helsinki", month: "numeric", day: "numeric" }).formatToParts(new Date());
+        var month = 0, day = 0;
+        parts.forEach(function (part) {
+          if (part.type === "month") month = Number(part.value);
+          if (part.type === "day") day = Number(part.value);
+        });
+        if (month === 12) {
+          document.documentElement.classList.add("is-december");
+          document.documentElement.setAttribute("data-december-day", String(day));
+        }
       } catch (e) {}
     </script>
     {ld && <script type="application/ld+json" set:html={ld} />}

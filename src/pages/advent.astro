@@ -38,6 +38,7 @@ const description = "A door for each day of December. When the date arrives, the
           <li>
             <a
               class="door"
+              id={`door-${day}`}
               data-advent-day={day}
               data-night={href}
               data-story={story}
@@ -52,10 +53,16 @@ const description = "A door for each day of December. When the date arrives, the
   </div>
   <script is:inline>
     (function () {
-      var now = new Date();
-      var y = now.getFullYear();
-      var m = now.getMonth();
-      var openThrough = y > 2026 || (y === 2026 && m > 11) ? 24 : y === 2026 && m === 11 ? now.getDate() : 0;
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Helsinki", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date());
+      var y = 0, m = 0, d = 0;
+      parts.forEach(function (part) {
+        if (part.type === "year") y = Number(part.value);
+        if (part.type === "month") m = Number(part.value) - 1;
+        if (part.type === "day") d = Number(part.value);
+      });
+      var openThrough = y > 2026 || (y === 2026 && m > 11) ? 24 : y === 2026 && m === 11 ? d : 0;
+      var today = m === 11 && (y === 2026 || y > 2026) ? d : 0;
+      var todayDoor = null;
       document.querySelectorAll("[data-advent-day]").forEach(function (door) {
         var day = Number(door.getAttribute("data-advent-day"));
         var href = door.getAttribute("data-night");
@@ -79,7 +86,19 @@ const description = "A door for each day of December. When the date arrives, the
           door.setAttribute("rel", "noopener noreferrer");
         }
         door.classList.add("is-open");
+        if (day === today && today <= 24) {
+          door.classList.add("is-today");
+          door.setAttribute("aria-current", "date");
+          todayDoor = door;
+        }
       });
+      var hashTarget = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+      var focus = hashTarget || todayDoor;
+      if (focus && !hashTarget) {
+        var rect = focus.getBoundingClientRect();
+        if (rect.top >= 0 && rect.bottom <= window.innerHeight) focus = null;
+      }
+      if (focus) focus.scrollIntoView({ block: "center", behavior: "auto" });
     })();
   </script>
   <noscript>
