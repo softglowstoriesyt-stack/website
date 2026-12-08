@@ -323,24 +323,38 @@ function bindCatalogue() {
   window.addEventListener("hashchange", apply);
 }
 
-function closeShareMenus() {
-  document.querySelectorAll<HTMLElement>(".share-fallback").forEach((menu) => menu.setAttribute("hidden", ""));
-  document.querySelectorAll<HTMLButtonElement>("[data-send]").forEach((button) => {
-    button.setAttribute("aria-expanded", "false");
-  });
+async function copyShareLink(button: HTMLButtonElement, value: string) {
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = value;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.left = "-999px";
+    document.body.append(field);
+    field.select();
+    document.execCommand("copy");
+    field.remove();
+  }
+  const note = button.parentElement?.querySelector<HTMLElement>("[data-share-note]");
+  if (note) {
+    note.hidden = false;
+    window.setTimeout(() => {
+      note.hidden = true;
+    }, 1600);
+  }
 }
 
 function bindShare() {
-  const handheld = window.matchMedia("(pointer: coarse)").matches && window.matchMedia("(max-width: 900px)").matches;
   document.querySelectorAll<HTMLButtonElement>("[data-send]").forEach((button) => {
     if (button.dataset.bound === "1") return;
     button.dataset.bound = "1";
-    const menu = document.getElementById(button.getAttribute("aria-controls") || "");
     button.addEventListener("click", async () => {
       const title = button.dataset.shareTitle || document.title;
       const text = button.dataset.shareText || "";
       const url = button.dataset.shareUrl || location.href;
-      if (handheld && typeof navigator.share === "function") {
+      if (typeof navigator.share === "function") {
         try {
           await navigator.share({ title, text, url });
           return;
@@ -348,23 +362,8 @@ function bindShare() {
           if (error instanceof DOMException && error.name === "AbortError") return;
         }
       }
-      if (!menu) return;
-      const willOpen = menu.hasAttribute("hidden");
-      closeShareMenus();
-      if (willOpen) {
-        menu.removeAttribute("hidden");
-        button.setAttribute("aria-expanded", "true");
-      }
+      await copyShareLink(button, `${text} ${url}`.trim());
     });
-  });
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    if (target.closest("[data-send], .share-fallback")) return;
-    closeShareMenus();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeShareMenus();
   });
 }
 

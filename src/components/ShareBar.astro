@@ -4,13 +4,14 @@ interface Props {
   url: string;
   card: string;
   media: string;
+  thumb: string;
   storyImage: string;
   pinImage?: string;
   commentsUrl: string;
   nativeLabel: string;
 }
 
-const { title, url, card, media, storyImage, pinImage, commentsUrl, nativeLabel } = Astro.props;
+const { title, url, card, media, thumb, storyImage, pinImage, commentsUrl, nativeLabel } = Astro.props;
 const text = `A calm bedtime story I listened to tonight: ${title}`;
 const message = `${text} ${url}`;
 const encodedText = encodeURIComponent(text);
@@ -41,21 +42,13 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
       data-share-title={title}
       data-share-text={text}
       data-share-url={url}
-      aria-expanded="false"
-      aria-controls="share-menu-story"
     >
       {nativeLabel}
     </button>
-    <div class="share-fallback" id="share-menu-story" hidden>
-      <a href={x} rel="noopener noreferrer">X</a>
-      <a href={facebook} rel="noopener noreferrer">Facebook</a>
-      <a href={whatsapp} rel="noopener noreferrer">WhatsApp</a>
-      <a href={email}>Email</a>
-      <button type="button" data-copy data-copy-value={message}>Copy</button>
-    </div>
+    <p class="share-note" data-share-note hidden>Link copied</p>
   </div>
   <div class="share-frame">
-    <img src={card} width="1200" height="630" alt="" decoding="async" />
+    <img src={thumb} width="1280" height="720" alt="" decoding="async" referrerpolicy="no-referrer" />
   </div>
   <p class="voice-links">
     <a href={storyImage} download>Save image for stories</a>
@@ -72,18 +65,10 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
         data-share-title={title}
         data-share-text={text}
         data-share-url={url}
-        aria-expanded="false"
-        aria-controls="share-menu-friend"
       >
         Send to a friend
       </button>
-      <div class="share-fallback" id="share-menu-friend" hidden>
-        <a href={x} rel="noopener noreferrer">X</a>
-        <a href={facebook} rel="noopener noreferrer">Facebook</a>
-        <a href={whatsapp} rel="noopener noreferrer">WhatsApp</a>
-        <a href={email}>Email</a>
-        <button type="button" data-copy data-copy-value={message}>Copy</button>
-      </div>
+      <p class="share-note" data-share-note hidden>Link copied</p>
     </div>
     <p class="voice-links">
       <a href={commentsUrl} rel="noopener noreferrer">Comment on YouTube</a>

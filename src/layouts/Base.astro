@@ -19,7 +19,11 @@ interface Props {
 const { title, description, image = "/images/og-home.jpg", imageAlt = "Soft Glow Stories", noindex = false, documentTitle, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
+const youtubeStill = imageUrl.includes("i.ytimg.com");
+const imageWidth = youtubeStill ? "1280" : "1200";
+const imageHeight = youtubeStill ? "720" : "630";
 const fullTitle = documentTitle ?? (title === "Soft Glow Stories" ? "Soft Glow Stories · Rainy Victorian sleep stories" : `${title} · Soft Glow Stories`);
+const metaDescription = description.trim() || "Rainy Victorian sleep stories. One soft British voice, and no music.";
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
 ---
@@ -30,24 +34,26 @@ const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical.href} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#0b1220" />
     <meta property="og:site_name" content="Soft Glow Stories" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:secure_url" content={imageUrl} />
+    <meta property="og:image:width" content={imageWidth} />
+    <meta property="og:image:height" content={imageHeight} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/images/mark.jpg" />
     <link rel="preload" href="/fonts/libre-caslon-text-400.woff2" as="font" type="font/woff2" crossorigin />
