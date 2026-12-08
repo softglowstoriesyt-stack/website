@@ -222,9 +222,13 @@ main {
 }
 
 .lamp {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1b1d27;
+  box-shadow: 0 0 0 1px rgba(201, 168, 106, 0.45);
 }
 
 .brand-name {
@@ -1333,8 +1337,8 @@ html.lights-down .rain-hint {
   }
 
   .lamp {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
   }
 
   .brand-name {
