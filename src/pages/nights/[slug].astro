@@ -150,6 +150,21 @@ const themeLine = episode.themes
       {episode.voiceFadesAt && <p class="voice-note">The voice fades at {episode.voiceFadesAt}. The rain carries on.</p>}
     </header>
 
+    {
+      episode.storyOpening?.trim() && (
+        <section class="story reading">
+          <h2>The story opening</h2>
+          {paragraphs(episode.storyOpening).map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      )
+    }
+
+    <nav class="night-turn" aria-label="Previous and next night">
+      {prev ? <a href={`/nights/${prev.slug}/`}>Previous night</a> : <span>Previous night</span>}
+      <a href={startPlaylist}>Play all from the start</a>
+      {next ? <a href={`/nights/${next.slug}/`}>Next night</a> : <span>Next night</span>}
+    </nav>
+
     <section class="story panel settle">
       <h2>Before you settle in</h2>
       <p>

@@ -1266,18 +1266,50 @@ html.lights-down .rain-hint {
 
 @media (max-width: 720px) {
   .site-header {
+    background: #1b1d27;
+    border-bottom: 1px solid rgba(212, 180, 122, 0.33);
     grid-template-areas:
-      "brand brand"
-      "tools tools"
+      "brand tools"
       "nav nav";
+    gap: 0 0.4rem;
+    padding: 0.2rem 0.7rem 0.15rem;
+  }
+
+  .page-home main,
+  main {
+    padding-top: 5.15rem;
+  }
+
+  .brand,
+  .lights,
+  .nav a {
+    min-height: 34px;
+  }
+
+  .lamp {
+    width: 20px;
+    height: 20px;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
   }
 
   .header-tools {
-    justify-content: flex-start;
+    justify-content: flex-end;
+  }
+
+  .rain-pair {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .rain-hint {
+    display: none;
   }
 
   .tool-label {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     white-space: nowrap;
   }
 
@@ -1749,6 +1781,24 @@ html.lights-down .rain-hint {
 
 .guide-links a {
   color: #4a3a2a;
+}
+
+.night-turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 1rem 0 0;
+}
+
+.night-turn a,
+.night-turn span {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.night-turn span {
+  color: var(--muted);
 }
 
 .hub-links {

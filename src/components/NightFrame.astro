@@ -4,15 +4,16 @@ interface Props {
   title: string;
   poster?: string;
   timerDefault?: "0" | "30" | "60" | "90" | "end";
+  hideOff?: boolean;
 }
-const { id, title, poster, timerDefault = "0" } = Astro.props;
+const { id, title, poster, timerDefault = "0", hideOff = false } = Astro.props;
 const chips = [
   { value: "0", label: "Off" },
   { value: "30", label: "30 min" },
   { value: "60", label: "60 min" },
   { value: "90", label: "90 min" },
   { value: "end", label: "Stop when the story ends" },
-];
+].filter((chip) => !(hideOff && chip.value === "0"));
 const watch = `https://www.youtube.com/watch?v=${id}`;
 ---
 
