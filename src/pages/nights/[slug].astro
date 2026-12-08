@@ -10,6 +10,7 @@ import {
   documentTitle,
   episodeById,
   episodes,
+  featuredEpisodes,
   neighbours,
   nightsInTown,
   themesFor,
@@ -19,7 +20,11 @@ import {
   isoDuration,
   keywordLine,
   kindLabel,
+  longListenFor,
   ogCard,
+  spokenLength,
+  startPlaylist,
+  storyName,
   paragraphs,
   pinCard,
   siteLinks,
@@ -51,6 +56,9 @@ const related = relatedEpisodes(episode);
 const description = episode.summary;
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const thumb = youtubeThumb(episode);
+const banner = heroImage(episode) ?? "/images/street/street-960.webp";
+const longListen = longListenFor(episode);
+const featured = featuredEpisodes().filter((item) => item.public !== false).slice(0, 3);
 const videoLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
@@ -119,7 +127,7 @@ const themeLine = episode.themes
   jsonLd={jsonLd}
 >
   <article class="wrap">
-    <NightScene image={thumb} />
+    <NightScene image={banner} />
     <p class="crumbs">
       <a href="/">Tonight</a> / <a href="/nights/">All nights</a>
       {town && (
@@ -130,13 +138,11 @@ const themeLine = episode.themes
       {" "}/ {kindLabel(episode)}
     </p>
     <header class="page-intro">
-      <p class="kicker">
-        {kindLabel(episode)}
-        {episode.place ? ` · ${episode.place}` : ""}
-        {episode.year ? ` · ${episode.year}` : ""}
-      </p>
-      <h1>{episode.title}</h1>
+      <p class="kicker">{kindLabel(episode)}</p>
+      <h1>{storyName(episode)}</h1>
+      {(episode.place || episode.year) && <p class="place-line">{[episode.place, episode.year].filter(Boolean).join(" · ")}</p>}
       <p class="keyword">{keywordLine(episode)}</p>
+      <p class="voice-note">Soft British AI voice · no music · {spokenLength(episode)}</p>
       <p class="voice-note">
         {formatDate(episode.published)}
         {themeLine ? ` · ${themeLine}` : ""}
@@ -156,10 +162,12 @@ const themeLine = episode.themes
       <NightFrame
         id={episode.youtubeId}
         title={episode.title}
+        poster={banner}
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
       />
       <p class="subscribe-row">
         <a class="btn btn-gold" href={subscribeHref()}>Subscribe on YouTube</a>
+        <span class="subscribe-note">New nights every Monday, Tuesday and Friday.</span>
       </p>
     </div>
     <p class="voice-links">
@@ -256,6 +264,26 @@ const themeLine = episode.themes
         </p>
       )
     }
+    <section class="end-cards" aria-label="Where to go next">
+      <a class="end-card" href={next ? `/nights/${next.slug}/` : prev ? `/nights/${prev.slug}/` : "/nights/"}>
+        <p class="kicker">{next ? "Next night" : "The night before"}</p>
+        <strong>{next ? storyName(next) : prev ? storyName(prev) : "All nights"}</strong>
+        <span>{next ? "The following night" : "This is the newest public night"}</span>
+      </a>
+      <a class="end-card" href="/start/">
+        <p class="kicker">Start here</p>
+        <strong>Three nights to begin with</strong>
+        <span>{featured.map((item) => storyName(item)).join(" · ")}</span>
+      </a>
+      <a class="end-card" href={longListen.href}>
+        <p class="kicker">Long listen</p>
+        <strong>{longListen.title}</strong>
+        <span>{longListen.detail}</span>
+      </a>
+    </section>
+    <p class="voice-note">
+      The playlist of nights is <a href={startPlaylist}>PLLYtElnQfH1Q</a>.
+    </p>
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
     <AwakeStrip />
   </article>

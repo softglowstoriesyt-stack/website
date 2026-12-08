@@ -124,7 +124,31 @@ export function spotifyHref(episode: Episode): string {
 }
 
 export function subscribeHref(): string {
-  return siteLinks.subscribe || `${siteLinks.youtube}?sub_confirmation=1`;
+  const channel = siteLinks.youtube.replace(/\/$/, "");
+  return `${channel}?sub_confirmation=1`;
+}
+
+export const startPlaylist = "https://www.youtube.com/playlist?list=PLLYtElnQfH1Q";
+
+export function recentNights(exceptSlug: string, count = 3): Episode[] {
+  return episodes
+    .filter((episode) => episode.kind === "night" && episode.public !== false && episode.slug !== exceptSlug)
+    .sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : (b.night ?? 0) - (a.night ?? 0)))
+    .slice(0, count);
+}
+
+export function longListenFor(episode: Episode): { href: string; title: string; detail: string } {
+  const compilations = episodes.filter((item) => item.kind === "compilation" && item.public !== false);
+  const themed = compilations.find((item) =>
+    item.themes.some((theme) => theme !== "compilation" && episode.themes.includes(theme)),
+  );
+  const pick = themed ?? compilations[0];
+  if (pick) {
+    return { href: `/nights/${pick.slug}/`, title: storyName(pick), detail: "A long night, one voice, no music" };
+  }
+  const playlist = playlists.find((item) => item.themes.some((theme) => episode.themes.includes(theme)));
+  if (playlist) return { href: playlist.url, title: playlist.label, detail: "A playlist of this theme" };
+  return { href: siteLinks.playAll, title: "All nights", detail: "The public playlist" };
 }
 
 export function keywordLine(episode: Episode): string {
@@ -136,6 +160,14 @@ export function keywordLine(episode: Episode): string {
         ? "a train"
         : "rain";
   return `Sleep story with ${withWhat} · soft British voice · no music · ${spokenLength(episode)}`;
+}
+
+/** The story name, without the YouTube suffix or a trailing town. */
+export function storyName(episode: Episode): string {
+  const head = episode.title.split("|")[0].trim();
+  const town = episode.place ? `, ${episode.place}` : "";
+  if (town && head.endsWith(town)) return head.slice(0, -town.length).trim();
+  return head;
 }
 
 export function documentTitle(episode: Episode): string {
@@ -335,6 +367,14 @@ export const themeHubs = [
   { slug: "inns", name: "Inns", blurb: "Taverns, coaching inns, and a fire banked for the night." },
   { slug: "christmas", name: "Christmas and winter", blurb: "Holly, snow, and December rain." },
 ] as const;
+
+export function townCount(): number {
+  return towns.filter((town) => nightsInTown(town.slug).length > 0).length;
+}
+
+export function themeCount(): number {
+  return themeHubs.filter((theme) => nightsForTheme(theme.slug).length > 0).length;
+}
 
 export function nightsForTheme(slug: string): Episode[] {
   return episodes.filter((episode) => {

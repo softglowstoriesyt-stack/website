@@ -714,102 +714,228 @@ function bindRain() {
   }
 }
 
-function bindParallax() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const nodes = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
-  if (!nodes.length) return;
-  let ticking = false;
-  const update = () => {
-    const y = window.scrollY;
-    for (const node of nodes) {
+const rainDrawers: Array<() => boolean> = [];
+let motionQueued = false;
+let motionLive = false;
+let scrollDirty = true;
+
+function paintMotion() {
+  const reduced =
+    document.documentElement.classList.contains("cinema-static") ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const y = window.scrollY;
+  document.documentElement.classList.toggle("header-solid", y > 36);
+  const root = document.querySelector<HTMLElement>("[data-cinema]");
+  if (root && !reduced) {
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
+    let progress = 0;
+    if (mobile) {
+      const card = document.getElementById("tonight");
+      const span = Math.max((card?.offsetTop || 0) - root.offsetTop, 1);
+      const scrolled = Math.min(Math.max(y - root.offsetTop, 0), span);
+      progress = scrolled / span;
+    } else {
+      const track = root.querySelector<HTMLElement>(".cinema-track");
+      const total = (track?.offsetHeight || 0) - window.innerHeight;
+      const scrolled = Math.min(Math.max(-(track?.getBoundingClientRect().top || 0), 0), Math.max(total, 0));
+      progress = total > 0 ? scrolled / total : 1;
+    }
+    root.style.setProperty("--p", progress.toFixed(3));
+  }
+  const viewHeight = window.innerHeight || 1;
+  document.querySelectorAll<HTMLElement>("[data-night-scene]").forEach((scene) => {
+    const rect = scene.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > viewHeight) return;
+    const progress = Math.min(1, Math.max(0, (120 - rect.top) / (rect.height || 1)));
+    scene.style.setProperty("--p", progress.toFixed(3));
+  });
+  if (!reduced) {
+    document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((node) => {
       const depth = Number(node.dataset.parallax || "0.04");
       node.style.transform = `translate3d(0, ${Math.round(y * depth)}px, 0)`;
-    }
-    ticking = false;
-  };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
+    });
+    document.querySelectorAll<HTMLElement>("[data-depth]").forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > viewHeight) return;
+      const center = (rect.top + rect.height / 2) / viewHeight;
+      const shift = Math.max(-12, Math.min(12, (0.5 - center) * 18));
+      node.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.035)`;
+    });
+  }
 }
 
-function bindHeader() {
-  const apply = () => {
-    document.documentElement.classList.toggle("header-solid", window.scrollY > 36);
-    document.querySelectorAll<HTMLElement>("[data-night-scene]").forEach((scene) => {
-      const rect = scene.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, (120 - rect.top) / (rect.height || 1)));
-      scene.style.setProperty("--p", progress.toFixed(3));
-    });
-  };
-  apply();
-  window.addEventListener("scroll", apply, { passive: true });
+function motionFrame() {
+  motionQueued = false;
+  if (scrollDirty) {
+    paintMotion();
+    scrollDirty = false;
+  }
+  let rainOn = false;
+  for (const draw of rainDrawers) {
+    if (draw()) rainOn = true;
+  }
+  if (rainOn) {
+    motionLive = true;
+    requestAnimationFrame(motionFrame);
+    return;
+  }
+  motionLive = false;
+}
+
+function requestMotion() {
+  scrollDirty = true;
+  if (motionQueued || motionLive) return;
+  motionQueued = true;
+  requestAnimationFrame(motionFrame);
+}
+
+function bindMotion() {
+  const hero = new Image();
+  hero.src = window.matchMedia("(min-width: 1100px)").matches
+    ? "/images/street/street-1280.avif"
+    : "/images/street/street-960.avif";
+  hero.decode?.().catch(() => undefined);
+  window.addEventListener("scroll", requestMotion, { passive: true });
   window.addEventListener("blur", () => {
     if (document.activeElement instanceof HTMLIFrameElement) silenceReadingRain();
+  });
+  requestMotion();
+}
+
+function bindPlayTonight() {
+  const button = document.querySelector<HTMLButtonElement>("[data-play-tonight]");
+  if (!button) return;
+  button.addEventListener("click", () => {
+    const tonight = document.getElementById("tonight");
+    tonight?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const iframe = tonight?.querySelector("iframe");
+    if (!iframe) return;
+    if (!iframe.id) iframe.id = "yt-tonight";
+    const command = () => {
+      iframe.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func: "playVideo", args: [], id: iframe.id, channel: "widget" }),
+        "*",
+      );
+    };
+    iframe.contentWindow?.postMessage(
+      JSON.stringify({ event: "listening", id: iframe.id, channel: "widget" }),
+      "*",
+    );
+    command();
+    window.setTimeout(command, 400);
+    silenceReadingRain();
+  });
+}
+
+function markReadyFrames() {
+  document.querySelectorAll<HTMLIFrameElement>("iframe").forEach((iframe) => {
+    const frame = iframe.closest(".embed-frame");
+    if (!frame) return;
+    const ready = () => frame.classList.add("is-ready");
+    if (iframe.dataset.readyBound === "1") return;
+    iframe.dataset.readyBound = "1";
+    iframe.addEventListener("load", ready);
+    window.setTimeout(ready, 1600);
+  });
+}
+
+function watchEmbedPlay() {
+  const frames = [...document.querySelectorAll<HTMLIFrameElement>("iframe")];
+  frames.forEach((iframe, index) => {
+    if (!iframe.src.includes("youtube")) return;
+    if (!iframe.id) iframe.id = `yt-${index}`;
+    const listen = () => {
+      iframe.contentWindow?.postMessage(
+        JSON.stringify({ event: "listening", id: iframe.id, channel: "widget" }),
+        "*",
+      );
+    };
+    iframe.addEventListener("load", listen);
+  });
+  window.addEventListener("message", (event) => {
+    const origin = String(event.origin);
+    if (!origin.endsWith("youtube.com") && !origin.endsWith("youtube-nocookie.com")) return;
+    let data: { event?: string; info?: number | { playerState?: number } } | null = null;
+    if (typeof event.data === "string") {
+      try {
+        data = JSON.parse(event.data) as typeof data;
+      } catch {
+        return;
+      }
+    } else if (event.data && typeof event.data === "object") {
+      data = event.data as typeof data;
+    }
+    if (!data) return;
+    const state = data.event === "onStateChange" ? data.info : data.info && typeof data.info === "object" ? data.info.playerState : undefined;
+    if (state === 1) silenceReadingRain();
   });
 }
 
 function bindCanvasRain() {
   if (document.documentElement.classList.contains("cinema-static")) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const mobile = window.matchMedia("(max-width: 720px)").matches;
+  const dpr = Math.min(mobile ? 1 : 1.5, Math.max(1, window.devicePixelRatio || 1));
+  const count = mobile ? 18 : 36;
   document.querySelectorAll<HTMLCanvasElement>("[data-rain-canvas]").forEach((canvas) => {
-    const context = canvas.getContext("2d");
+    const context = canvas.getContext("2d", { alpha: true });
     if (!context) return;
-    const drops = Array.from({ length: 90 }, (_, index) => ({
+    let width = 0;
+    let height = 0;
+    let visible = false;
+    const drops = Array.from({ length: count }, (_, index) => ({
       x: Math.random(),
       y: Math.random(),
-      z: index % 4 === 0 ? 1.6 : 0.7,
+      speed: index % 3 === 0 ? 1.15 : 0.62,
       splash: 0,
     }));
-    let running = false;
-    let last = 0;
-    const draw = (time: number) => {
-      if (!running) return;
-      if (time - last < 16) {
-        requestAnimationFrame(draw);
-        return;
-      }
-      last = time;
+    const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const width = Math.max(1, Math.round(rect.width));
-      const height = Math.max(1, Math.round(rect.height));
-      if (canvas.width !== width) canvas.width = width;
-      if (canvas.height !== height) canvas.height = height;
+      const nextWidth = Math.max(1, Math.round(rect.width * dpr));
+      const nextHeight = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+        canvas.width = nextWidth;
+        canvas.height = nextHeight;
+      }
+      width = nextWidth;
+      height = nextHeight;
+    };
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) requestMotion();
+    }).observe(canvas);
+    rainDrawers.push(() => {
+      if (!visible || width < 2) return false;
       context.clearRect(0, 0, width, height);
+      context.lineCap = "round";
       for (const drop of drops) {
-        drop.y += 0.004 * drop.z;
-        if (drop.y > 0.78) {
-          drop.splash = 6;
-          drop.y = Math.random() * 0.2;
+        drop.y += 0.011 * drop.speed;
+        if (drop.y > 0.84) {
+          drop.splash = 3;
+          drop.y = Math.random() * 0.12;
           drop.x = Math.random();
         }
-        context.strokeStyle = `rgba(241, 227, 200, ${0.15 + drop.z * 0.12})`;
-        context.lineWidth = drop.z;
+        const x = drop.x * width;
+        const y = drop.y * height;
+        context.strokeStyle = drop.speed > 1 ? "rgba(241,227,200,0.32)" : "rgba(241,227,200,0.16)";
+        context.lineWidth = drop.speed * dpr;
         context.beginPath();
-        context.moveTo(drop.x * width, drop.y * height);
-        context.lineTo(drop.x * width - drop.z, drop.y * height + 8 * drop.z);
+        context.moveTo(x, y);
+        context.lineTo(x - drop.speed * dpr, y + 9 * drop.speed * dpr);
         context.stroke();
         if (drop.splash > 0) {
-          context.globalAlpha = drop.splash / 8;
+          context.globalAlpha = drop.splash / 5;
           context.beginPath();
-          context.ellipse(drop.x * width, height * 0.78, 3 * drop.z, 1.2, 0, 0, Math.PI * 2);
+          context.ellipse(x, height * 0.82, 2.4 * drop.speed * dpr, dpr, 0, 0, Math.PI * 2);
           context.stroke();
           context.globalAlpha = 1;
           drop.splash -= 1;
         }
       }
-      requestAnimationFrame(draw);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      running = entry.isIntersecting;
-      if (running) requestAnimationFrame(draw);
+      return true;
     });
-    observer.observe(canvas);
   });
 }
 
@@ -932,63 +1058,6 @@ function bindCinema() {
     event.preventDefault();
     arrive();
   });
-  if (!root || reduced || document.documentElement.classList.contains("cinema-static")) return;
-  let ticking = false;
-  const update = () => {
-    const mobile = window.matchMedia("(max-width: 720px)").matches;
-    let progress = 0;
-    if (mobile) {
-      const card = document.getElementById("tonight");
-      const span = Math.max((card?.offsetTop || 0) - root.offsetTop, 1);
-      const scrolled = Math.min(Math.max(window.scrollY - root.offsetTop, 0), span);
-      progress = scrolled / span;
-    } else {
-      const track = root.querySelector<HTMLElement>(".cinema-track");
-      const total = (track?.offsetHeight || 0) - window.innerHeight;
-      const scrolled = Math.min(Math.max(-(track?.getBoundingClientRect().top || 0), 0), Math.max(total, 0));
-      progress = total > 0 ? scrolled / total : 1;
-    }
-    root.style.setProperty("--p", progress.toFixed(4));
-    ticking = false;
-  };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
-  update();
-}
-
-function bindDepth() {
-  if (document.documentElement.classList.contains("cinema-static")) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const nodes = [...document.querySelectorAll<HTMLElement>("[data-depth]")];
-  if (!nodes.length) return;
-  let ticking = false;
-  const update = () => {
-    const height = window.innerHeight || 1;
-    for (const node of nodes) {
-      const rect = node.getBoundingClientRect();
-      const center = (rect.top + rect.height / 2) / height;
-      const shift = Math.max(-12, Math.min(12, (0.5 - center) * 18));
-      node.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.035)`;
-    }
-    ticking = false;
-  };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
-  update();
 }
 
 function bindTimerToggle() {
@@ -1006,7 +1075,6 @@ function bindTimerToggle() {
 
 bindPreview();
 bindRain();
-bindParallax();
 bindCopy();
 bindLights();
 document.querySelectorAll<HTMLElement>("[data-youtube]").forEach(bindPlayer);
@@ -1017,6 +1085,8 @@ bindCadence();
 bindChooser();
 bindTimerToggle();
 bindCinema();
-bindDepth();
-bindHeader();
 bindCanvasRain();
+bindMotion();
+watchEmbedPlay();
+bindPlayTonight();
+markReadyFrames();

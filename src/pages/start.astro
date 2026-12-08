@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import NightCard from "../components/NightCard.astro";
-import { featuredEpisodes } from "../lib/episodes";
+import { featuredEpisodes, startPlaylist } from "../lib/episodes";
 
 const featured = featuredEpisodes();
 
@@ -52,7 +52,8 @@ const questions = [
     <p class="eyebrow">First visit</p>
     <h1>Start here</h1>
     <p>
-      A night is a quiet room. Rain or snow on the glass, a lamp, and one voice. There is no plot to follow.
+      The voice is AI. Arthur Keel is a soft British AI voice, chosen to stay steady, with no music under the rain.
+      A night is a quiet room. Rain or snow on the glass, a lamp, and that one voice. There is no plot to follow.
       Press play, then look away.
     </p>
     <p>
@@ -61,6 +62,9 @@ const questions = [
     <p>
       Or begin with <a href="/nights/lending-library/">the lending library</a>, the first room in the series.
       The whole shelf, sorted by town, is on <a href="/nights/#places">All nights</a>.
+    </p>
+    <p>
+      The nights sit together on <a href={startPlaylist}>this playlist</a>.
     </p>
     <h2>Three nights to begin with</h2>
     <ul class="grid">
