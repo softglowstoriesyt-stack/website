@@ -1,11 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
-import AwakeStrip from "../../components/AwakeStrip.astro";
 import NightFrame from "../../components/NightFrame.astro";
 import NightScene from "../../components/NightScene.astro";
 import ShareBar from "../../components/ShareBar.astro";
+import AwakeStrip from "../../components/AwakeStrip.astro";
 import NightCard from "../../components/NightCard.astro";
-import Signup from "../../components/Signup.astro";
 import SubscribeButton from "../../components/SubscribeButton.astro";
 import {
   chapterHref,
@@ -24,7 +23,6 @@ import {
   kindLabel,
   longListenFor,
   ogCard,
-  spokenLength,
   startPlaylist,
   storyName,
   paragraphs,
@@ -106,7 +104,14 @@ if (episode.spotifyUrl?.includes("/episode/")) {
 
 const about = paragraphs(episode.description).filter((paragraph) => paragraph !== episode.summary);
 const opening = storyParagraphs(episode);
-const shareLabel = "Share this story";
+
+/** First three sentences of the full story opening, for the short teaser above the player. */
+function openingExcerpt(text: string, count = 3): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  const sentences = flat.match(/[^.!?]+[.!?]+(?:["”’])?/g);
+  if (!sentences) return flat;
+  return sentences.slice(0, count).map((sentence) => sentence.trim()).join(" ");
+}
 const spotify = spotifyHref(episode);
 
 const town = townFor(episode);
@@ -139,11 +144,9 @@ const themeLine = episode.themes
       {" "}/ {kindLabel(episode)}
     </p>
     <header class="page-intro">
-      <p class="kicker">{kindLabel(episode)}</p>
       <h1>{storyName(episode)}</h1>
       {(episode.place || episode.year) && <p class="place-line">{[episode.place, episode.year].filter(Boolean).join(" · ")}</p>}
       <p class="keyword">{keywordLine(episode)}</p>
-      <p class="voice-note">Soft British AI voice · no music · {spokenLength(episode)}</p>
       <p class="voice-note">
         {formatDate(episode.published)}
         {themeLine ? ` · ${themeLine}` : ""}
@@ -155,7 +158,7 @@ const themeLine = episode.themes
       episode.storyOpening?.trim() && (
         <section class="story reading">
           <h2>The story opening</h2>
-          {paragraphs(episode.storyOpening).map((paragraph) => <p>{paragraph}</p>)}
+          <p>{openingExcerpt(episode.storyOpening)}</p>
         </section>
       )
     }
@@ -203,7 +206,6 @@ const themeLine = episode.themes
       storyImage={storyCard(episode)}
       pinImage={pinCard(episode)}
       commentsUrl={`${youtubeWatchUrl(episode.youtubeId)}#comments`}
-      nativeLabel={shareLabel}
     />
     {
       !episode.spotifyUrl?.includes("/episode/") && episode.kind !== "short" && (
@@ -301,9 +303,8 @@ const themeLine = episode.themes
         <span>{longListen.detail}</span>
       </a>
     </section>
-    <Signup />
     <p class="voice-note">
-      The playlist of nights is <a href={startPlaylist}>PLLYtElnQfH1Q</a>.
+      <a href={startPlaylist} rel="noopener noreferrer">All nights playlist</a>
     </p>
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
     <AwakeStrip />

@@ -1,29 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { CONTACT_EMAIL } from "../config";
-import { episodes, formatDate, longNightWeekdays, placeNames, siteLinks } from "../lib/episodes";
-
-const nights = episodes.filter((episode) => episode.kind === "night" && episode.public !== false);
-const dates = nights.map((episode) => episode.published).sort();
-const weekdays = longNightWeekdays();
-const weekdayLine = weekdays.map((row) => `${row.weekday} ${row.count}`).join(", ");
-const timed = nights.filter((episode) => episode.publishedAt);
-const clockOf = (value: string) => {
-  const match = value.match(/T(\d{2}:\d{2})(?::\d{2})?([+-]\d{2}:\d{2}|Z)/);
-  if (!match) return value;
-  const zone = match[2] === "Z" ? "UTC" : `UTC${match[2].replace(":00", "").replace("+0", "+").replace("-0", "-")}`;
-  return `${match[1]} (${zone})`;
-};
-const clocks = [...new Set(timed.map((episode) => clockOf(episode.publishedAt ?? "")))];
-const clockSentence =
-  timed.length === 0
-    ? "A clock time is not stored on the long nights."
-    : clocks.length === 1
-      ? `A clock time is stored on ${timed.length === 2 ? "two" : String(timed.length)} of them${timed.length === 2 ? ", both" : ""} ${clocks[0]}, dated ${timed.map((episode) => formatDate(episode.published)).join(" and ")}. The other long nights store a date only.`
-      : `A clock time is stored on ${timed.length} long nights. The others store a date only.`;
-const shorts = episodes.filter((episode) => episode.kind === "short").length;
-const compilations = episodes.filter((episode) => episode.kind === "compilation").length;
-const places = placeNames();
+import { siteLinks } from "../lib/episodes";
 
 const platforms = [
   { href: siteLinks.youtube, label: "YouTube" },
@@ -35,7 +13,7 @@ const platforms = [
   { href: siteLinks.pinterest, label: "Pinterest" },
 ].filter((row) => row.href);
 
-const description = "Facts about Soft Glow Stories: the series, the publish dates, the places, and where to find the nights.";
+const description = "Facts about Soft Glow Stories for writers: the series, where to find the nights, and pictures.";
 ---
 
 <Base title="Press" description={description}>
@@ -45,17 +23,15 @@ const description = "Facts about Soft Glow Stories: the series, the publish date
     <h1>Press</h1>
     <h2>The series</h2>
     <p>
-      Soft Glow Stories is calm, rainy-weather British sleep stories, read slowly in a soft AI-generated British
-      voice. There is no music.
+      Soft Glow Stories is a series of calm, rainy-weather sleep stories set in British towns in Victorian times.
+      Each night is one quiet room, such as a tea room, a bakehouse, a lighthouse or a night-mail carriage, where a
+      little ordinary work is finished before sleep. They are read slowly in a soft, AI-generated British voice, with
+      no music. There is no plot to follow: the voice fades after a while, and the rain or snow carries on.
     </p>
-    <h2>When nights go up</h2>
     <p>
-      The catalogue holds {nights.length} long nights, dated from {formatDate(dates[0])} to {formatDate(dates[dates.length - 1])}.
-      Counting the weekday of each publish date: {weekdayLine}. {clockSentence} The same file also holds {shorts} shorter
-      nights and {compilations === 1 ? "one compilation" : `${compilations} compilations`}.
+      New long nights are published on Monday, Tuesday and Friday. The full list of nights is on
+      <a href="/nights/">All nights</a>.
     </p>
-    <h2>Places</h2>
-    <p>The nights name these places: {places.join(", ")}.</p>
     <h2>Where the nights are</h2>
     <ul>
       {

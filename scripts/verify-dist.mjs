@@ -165,6 +165,11 @@ if (subscribeCount < 2) throw new Error("A night page should offer the subscribe
 if (!chester.includes('target="_blank"') || !chester.includes("noopener")) throw new Error("Subscribe button should open in a new tab");
 const about = readFileSync(join(dist, "about/index.html"), "utf8");
 if (!about.includes("Subscribe for the next quiet night")) throw new Error("About is missing the subscribe button");
-if (!home.includes("Subscribe for the next quiet night")) throw new Error("Footer subscribe button is missing from the homepage");
+if (!home.includes("data-signup")) throw new Error("Footer email signup form is missing from the homepage");
+if ((home.match(/<form[^>]*data-signup/g) || []).length !== 1) throw new Error("Homepage should have exactly one email signup form");
+const ryeForms = (rye.match(/<form[^>]*data-signup/g) || []).length;
+if (ryeForms !== 1) throw new Error(`A night page should have exactly one email signup form, found ${ryeForms}`);
+if (!rye.includes("All nights playlist")) throw new Error("Night page is missing the All nights playlist link");
+if (rye.includes(">PLLYtElnQfH1Q<")) throw new Error("Night page still shows the raw playlist id");
 
 console.log(`Dist ok: ${episodes.length} episode pages, Tonight is ${tonight.id}, draft kept out of the sitemap.`);

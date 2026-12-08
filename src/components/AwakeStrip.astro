@@ -1,24 +1,13 @@
 ---
-import NightFrame from "./NightFrame.astro";
-import { episodes, siteLinks } from "../lib/episodes";
+import { episodes } from "../lib/episodes";
 
 const nine = episodes.find((episode) => episode.id === "c9");
-const eight = episodes.find((episode) => episode.id === "c8");
-if (!nine || !eight) throw new Error("Long compilations are missing");
+if (!nine) throw new Error("Long compilation is missing");
 ---
 
-<section class="awake">
+<section class="awake awake-link">
   <h2>Woke in the night?</h2>
-  <p>Awake again? Press play and let it run.</p>
-  <div class="awake-grid">
-    <div>
-      <h3>Nine hours</h3>
-      <NightFrame id={nine.youtubeId} title={nine.title} timerDefault="end" />
-    </div>
-    <div>
-      <h3>Eight hours</h3>
-      <NightFrame id={eight.youtubeId} title={eight.title} timerDefault="end" />
-    </div>
-  </div>
-  <p class="voice-links"><a href={siteLinks.playAll}>Play all nights</a></p>
+  <p>
+    Awake again? Put on a long night: <a href={`/nights/${nine.slug}/`}>{nine.title}</a> ({nine.lengthLabel}).
+  </p>
 </section>

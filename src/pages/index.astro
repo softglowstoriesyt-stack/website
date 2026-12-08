@@ -17,7 +17,6 @@ import {
   siteLinks,
   spotifyHref,
   storyCard,
-  recentNights,
   startHereEpisodes,
   subscribeHref,
   tonightEpisode,
@@ -27,7 +26,6 @@ import {
 
 const tonight = tonightEpisode();
 const startHere = startHereEpisodes();
-const week = recentNights(tonight.slug, 3);
 const still = heroImage(tonight) || youtubeThumb(tonight);
 
 const description = "Rainy Victorian sleep stories. One soft British voice, and no music.";
@@ -93,12 +91,6 @@ const video: Record<string, unknown> = {
 const duration = isoDuration(tonight.durationSeconds);
 if (duration) video.duration = duration;
 
-const places = [
-  ["Durham", "Durham"],
-  ["Plymouth", "Plymouth"],
-  ["Whitby", "Whitby"],
-  ["York", "York"],
-];
 ---
 
 <Base title="Soft Glow Stories" documentTitle={brandTitle} description={description} image={image} imageAlt="Soft Glow Stories" jsonLd={[website, organization, podcast, video]}>
@@ -189,15 +181,6 @@ const places = [
       </ul>
     </section>
 
-    <section class="related" data-reveal>
-      <div class="section-head">
-        <h2>Other nights this week</h2>
-      </div>
-      <ul class="grid">
-        {week.map((episode) => <NightCard episode={episode} />)}
-      </ul>
-    </section>
-
     <section class="chooser" id="chooser" data-reveal>
       <h2>Which town tonight?</h2>
       <div class="timer-chips" role="group" aria-label="Mood">
@@ -224,7 +207,6 @@ const places = [
       storyImage={storyCard(tonight)}
       pinImage={pinCard(tonight)}
       commentsUrl={`${youtubeWatchUrl(tonight.youtubeId)}#comments`}
-      nativeLabel="Share tonight's story"
     />
     </div>
 
@@ -237,17 +219,6 @@ const places = [
       <a class="path" href="/nights/#sea"><strong>Sea</strong><span>Cabins, harbours, lighthouse lamps</span></a>
       <a class="path" href="/nights/#train"><strong>Train</strong><span>Night mail and a quiet berth</span></a>
       <a class="path" href="/nights/#places"><strong>By place</strong><span>The town, not the date</span></a>
-    </nav>
-
-    <nav class="paths" aria-label="Places">
-      {
-        places.map(([label, place]) => (
-          <a class="path" href={`/nights/?place=${encodeURIComponent(place)}#places`}>
-            <strong>{label}</strong>
-            <span>Nights in this town</span>
-          </a>
-        ))
-      }
     </nav>
 
     <p class="voice-note"><a href="/start/">New here? Start here.</a> <a href="/advent/">December doors</a></p>

@@ -2,7 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import notes from "../../data/notes.json";
 
-const description = "Short notes on listening to Soft Glow Stories. The first one is still a draft.";
+const published = notes.filter((note) => !note.draft);
+const description = "Short notes on listening to Soft Glow Stories.";
 ---
 
 <Base title="Sleep notes" description={description}>
@@ -13,18 +14,21 @@ const description = "Short notes on listening to Soft Glow Stories. The first on
       A small shelf of notes about how these nights are meant to be heard. Not reviews, and not a method.
       Just the practical things: the lamp, the volume, the timer.
     </p>
-    <ul class="chapters">
-      {
-        notes.map((note) => (
-          <li>
-            <time>{note.draft ? "Draft" : note.date}</time>
-            <span>
-              <a href={`/notes/${note.slug}/`}>{note.title}</a>
-              {note.draft ? " — not finished, and not listed for search." : ""}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      published.length > 0 ? (
+        <ul class="chapters">
+          {published.map((note) => (
+            <li>
+              <time>{note.date}</time>
+              <span>
+                <a href={`/notes/${note.slug}/`}>{note.title}</a>
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>The first note is still being written.</p>
+      )
+    }
   </div>
 </Base>

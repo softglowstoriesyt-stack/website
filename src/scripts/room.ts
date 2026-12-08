@@ -962,22 +962,61 @@ function bindReveal() {
   nodes.forEach((node) => observer.observe(node));
 }
 
+function legacyCopy(value: string): boolean {
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.left = "-999px";
+  document.body.append(field);
+  field.select();
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch {
+    copied = false;
+  }
+  field.remove();
+  return copied;
+}
+
+async function copyText(value: string): Promise<boolean> {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      // Fall through to the older copy method.
+    }
+  }
+  return legacyCopy(value);
+}
+
+function showCopyFallback(button: HTMLButtonElement) {
+  const fallback = button.closest(".share-block")?.querySelector<HTMLElement>("[data-copy-fallback]");
+  const field = fallback?.querySelector<HTMLInputElement>("[data-copy-field]");
+  if (!fallback || !field) return;
+  fallback.hidden = false;
+  field.focus();
+  field.select();
+}
+
 function bindCopy() {
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
     if (button.dataset.bound === "1") return;
     button.dataset.bound = "1";
     button.addEventListener("click", async () => {
       const value = button.dataset.copyValue || "";
-      try {
-        await navigator.clipboard.writeText(value);
-      } catch {
+      const previous = button.dataset.copyLabel ?? button.textContent ?? "Copy link";
+      button.dataset.copyLabel = previous;
+      if (await copyText(value)) {
+        button.textContent = "Copied";
+        window.setTimeout(() => {
+          button.textContent = previous;
+        }, 1600);
         return;
       }
-      const previous = button.textContent;
-      button.textContent = "Copied";
-      window.setTimeout(() => {
-        button.textContent = previous;
-      }, 1400);
+      showCopyFallback(button);
     });
   });
 }
