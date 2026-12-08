@@ -5,7 +5,6 @@ import NightCard from "../components/NightCard.astro";
 import NightFrame from "../components/NightFrame.astro";
 import ShareBar from "../components/ShareBar.astro";
 import {
-  documentTitle,
   episodes,
   heroImage,
   isoDuration,
@@ -31,7 +30,8 @@ const startHere = startHereEpisodes();
 const week = recentNights(tonight.slug, 3);
 const still = heroImage(tonight) || youtubeThumb(tonight);
 
-const description = tonight.metaDescription || tonight.summary;
+const description = "Rainy Victorian sleep stories. One soft British voice, and no music.";
+const brandTitle = "Soft Glow Stories | Cosy Sleep Stories for Adults";
 const image = youtubeThumb(tonight);
 const chooser = episodes
   .filter((episode) => episode.kind === "night" || episode.kind === "compilation")
@@ -101,7 +101,7 @@ const places = [
 ];
 ---
 
-<Base title={tonight.title} documentTitle={documentTitle(tonight)} description={description} image={image} imageAlt={tonight.title} jsonLd={[website, organization, podcast, video]}>
+<Base title="Soft Glow Stories" documentTitle={brandTitle} description={description} image={image} imageAlt="Soft Glow Stories" jsonLd={[website, organization, podcast, video]}>
   <div class="wrap">
     <p class="skip-cinema-row"><a class="skip skip-cinema" href="#tonight" data-skip-cinema>Skip to tonight</a></p>
     <div class="cinema" data-cinema style="--p: 0">
