@@ -53,7 +53,7 @@ interface Props {
 const { episode } = Astro.props;
 const fullNight = episodeById(episode.fullNightId);
 const related = relatedEpisodes(episode);
-const description = episode.summary;
+const description = episode.metaDescription || episode.summary;
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const thumb = youtubeThumb(episode);
 const banner = heroImage(episode) ?? "/images/street/street-960.webp";

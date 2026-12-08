@@ -1,4 +1,13 @@
 @font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
   font-family: "Libre Caslon Text";
   src: url("/fonts/libre-caslon-text-400.woff2") format("woff2");
   font-weight: 400;
@@ -25,13 +34,16 @@
 :root {
   --sky: #1b1d27;
   --sky-deep: #14151c;
-  --ink: #f4ecdf;
-  --muted: #cbbda8;
+  --ink: #f3ebdd;
+  --ink-soft: #e9dfc9;
+  --muted: #c4b49a;
   --gold: #e4b86a;
+  --gold-line: #c9a86a;
   --lamp: #d88e34;
   --gold-ink: #1c1408;
   --line: rgba(212, 180, 122, 0.33);
   --card: #23232e;
+  --display: "Cormorant Garamond", "Libre Caslon Text", Palatino, Georgia, serif;
   --serif: "Libre Caslon Text", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif;
   --measure: 68rem;
@@ -72,7 +84,7 @@ img {
 }
 
 a {
-  color: #f6efe2;
+  color: var(--ink-soft);
 }
 
 a:hover {
@@ -216,9 +228,11 @@ main {
 }
 
 .brand-name {
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  letter-spacing: 0.01em;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
 }
 
 .nav {
@@ -257,7 +271,7 @@ main {
 }
 
 .rain-hint {
-  color: #f6efe2;
+  color: var(--muted);
   font-size: 0.72rem;
   line-height: 1.2;
   white-space: nowrap;
@@ -279,23 +293,30 @@ main {
 
 .nav a {
   text-decoration: none;
-  color: #f6efe2;
+  color: var(--ink-soft);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   flex: none;
   white-space: nowrap;
-  font-size: 0.95rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: inset 0 -1px 0 transparent;
+  transition: color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.nav a:hover,
 .nav a[aria-current="page"] {
   color: var(--ink);
-  box-shadow: inset 0 -1px 0 var(--gold);
+  box-shadow: inset 0 -1px 0 var(--gold-line);
 }
 
 .lights {
   font: inherit;
-  color: var(--ink);
+  color: var(--ink-soft);
   background: transparent;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -330,7 +351,14 @@ main {
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
 h3 {
   font-family: var(--serif);
   font-weight: 400;
@@ -1628,16 +1656,17 @@ html.lights-down .rain-hint {
   z-index: 6;
   left: 50%;
   bottom: 12%;
-  width: min(44rem, calc(100% - 3rem));
+  width: min(56rem, calc(100% - 2rem));
   margin: 0;
   transform: translate3d(-50%, calc(var(--p) * -4vh), 0);
   opacity: calc(clamp(0, 1 - var(--p) * 1.7, 1));
   text-align: center;
-  font-family: var(--serif);
-  font-size: clamp(2.1rem, 5vw, 4.4rem);
-  line-height: 1.12;
-  color: #f4ecdf;
-  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.62);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.2vw, 3.7rem);
+  line-height: 1.05;
+  color: #f3ebdd;
+  text-shadow: 0 0 22px rgba(201, 168, 106, 0.28), 0 2px 16px rgba(20, 16, 12, 0.5);
   pointer-events: none;
 }
 

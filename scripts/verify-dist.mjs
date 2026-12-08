@@ -61,7 +61,7 @@ if (!advent.includes("data-advent-day=\"24\"")) throw new Error("Advent is missi
 if (!advent.includes("/nights/rye-tea-room/")) throw new Error("Advent did not open 1 December");
 
 const rye = readFileSync(join(dist, "nights/rye-tea-room/index.html"), "utf8");
-if (!rye.includes("Rain Sleep Story, Soft British Voice")) throw new Error("Night title pattern is missing");
+if (!rye.includes("The Rye Tea Room on a December Night | Rainy Sleep Story")) throw new Error("Rye title is not the script title");
 if (!rye.includes("PodcastEpisode")) throw new Error("Rye is missing PodcastEpisode schema");
 if (!rye.includes("BreadcrumbList")) throw new Error("Rye is missing breadcrumbs");
 if (!rye.includes("Comment on YouTube")) throw new Error("Comment link was not renamed");

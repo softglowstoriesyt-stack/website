@@ -29,7 +29,7 @@ const tonight = tonightEpisode();
 const week = recentNights(tonight.slug, 3);
 const still = heroImage(tonight) || youtubeThumb(tonight);
 
-const description = tonight.summary;
+const description = tonight.metaDescription || tonight.summary;
 const image = youtubeThumb(tonight);
 const chooser = episodes
   .filter((episode) => episode.kind === "night" || episode.kind === "compilation")
