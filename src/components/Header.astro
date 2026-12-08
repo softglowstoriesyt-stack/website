@@ -4,6 +4,7 @@ const items = [
   { href: "/", label: "Tonight" },
   { href: "/nights/", label: "Nights" },
   { href: "/start/", label: "Start here" },
+  { href: "/guides/", label: "Guides" },
   { href: "/notes/", label: "Notes" },
   { href: "/about/", label: "About" },
 ];
@@ -31,13 +32,13 @@ function current(href: string) {
       <span class="tool-label">Lights down</span>
     </button>
     <span class="rain-pair">
-      <button class="lights icon-btn" type="button" data-rain aria-pressed="false" aria-label="Soft rain, for reading, not with the story">
+      <button class="lights icon-btn" type="button" data-rain aria-pressed="false" aria-label="Soft rain while you read">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 4.5 5.2 9.2M12 3.5 10 9M17 4.5 15.2 9.2M8.5 12.5 6.8 17M13.5 12 11.6 17.2M18.2 12.5 16.6 16.8"></path>
         </svg>
         <span class="tool-label">Soft rain</span>
       </button>
-      <span class="rain-hint">for reading, not with the story</span>
+      <span class="rain-hint">Soft rain while you read</span>
     </span>
   </div>
   <nav class="nav" aria-label="Primary">

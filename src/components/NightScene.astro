@@ -1,0 +1,14 @@
+---
+interface Props {
+  image: string;
+}
+const { image } = Astro.props;
+---
+
+<div class="night-scene" data-night-scene>
+  <div class="ns-layer ns-sky" style={`background-image:url('${image}')`}></div>
+  <div class="ns-layer ns-far" style={`background-image:url('${image}')`}></div>
+  <div class="ns-layer ns-near" style={`background-image:url('${image}')`}></div>
+  <div class="ns-fog"></div>
+  <canvas class="ns-rain" data-rain-canvas aria-hidden="true"></canvas>
+</div>

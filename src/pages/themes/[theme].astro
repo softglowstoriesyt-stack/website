@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import NightCard from "../../components/NightCard.astro";
+import { nightsForTheme, themeHubs } from "../../lib/episodes";
+
+export function getStaticPaths() {
+  return themeHubs.map((theme) => ({
+    params: { theme: theme.slug },
+    props: { theme },
+  }));
+}
+
+interface Props {
+  theme: (typeof themeHubs)[number];
+}
+
+const { theme } = Astro.props;
+const nights = nightsForTheme(theme.slug);
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: theme.name, item: new URL(`/themes/${theme.slug}/`, Astro.site).href },
+  ],
+};
+---
+
+<Base title={theme.name} description={theme.blurb} jsonLd={crumbs}>
+  <div class="wrap page-intro">
+    <p class="crumbs"><a href="/">Tonight</a> / {theme.name}</p>
+    <h1>{theme.name}</h1>
+    <p class="lede">{theme.blurb}</p>
+    <ul class="grid">
+      {nights.map((episode) => <NightCard episode={episode} />)}
+    </ul>
+    <p class="voice-note">Listen only when it is safe to fall asleep.</p>
+  </div>
+</Base>

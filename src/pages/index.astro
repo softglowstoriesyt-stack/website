@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import AwakeStrip from "../components/AwakeStrip.astro";
-import LiteYouTube from "../components/LiteYouTube.astro";
+import NightFrame from "../components/NightFrame.astro";
 import ShareBar from "../components/ShareBar.astro";
 import {
   documentTitle,
@@ -41,6 +41,23 @@ const pageUrl = new URL(`/nights/${tonight.slug}/`, Astro.site).href;
 const pin = pinterestHref(pageUrl, new URL(pinCard(tonight), Astro.site).href, tonight.summary);
 const shareUrl = pageUrl;
 
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Soft Glow Stories",
+  url: "https://softglowstories.com/",
+  description: "Rainy Victorian sleep stories. Press play, lights down.",
+  inLanguage: "en-GB",
+};
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Soft Glow Stories",
+  url: "https://softglowstories.com/",
+  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.tiktok, siteLinks.instagram, siteLinks.pinterest].filter(Boolean),
+};
+
 const podcast = {
   "@context": "https://schema.org",
   "@type": "PodcastSeries",
@@ -61,8 +78,8 @@ const video: Record<string, unknown> = {
   name: tonight.title,
   description: tonight.summary,
   thumbnailUrl: image,
-  uploadDate: tonight.published,
-  embedUrl: `https://www.youtube-nocookie.com/embed/${tonight.youtubeId}`,
+  embedUrl: `https://www.youtube.com/embed/${tonight.youtubeId}`,
+  uploadDate: tonight.published.includes("T") ? tonight.published : `${tonight.published}T00:30:00+00:00`,
   contentUrl: youtubeWatchUrl(tonight.youtubeId),
   url: new URL(`/nights/${tonight.slug}/`, Astro.site).href,
   inLanguage: "en-GB",
@@ -79,9 +96,9 @@ const places = [
 ];
 ---
 
-<Base title={tonight.title} documentTitle={documentTitle(tonight)} description={description} image={image} imageAlt={tonight.title} jsonLd={[podcast, video]}>
+<Base title={tonight.title} documentTitle={documentTitle(tonight)} description={description} image={image} imageAlt={tonight.title} jsonLd={[website, organization, podcast, video]}>
   <div class="wrap">
-    <p class="skip-cinema-row"><a class="skip-cinema" href="#tonight" data-skip-cinema>Skip to tonight</a></p>
+    <p class="skip-cinema-row"><a class="skip skip-cinema" href="#tonight" data-skip-cinema>Skip to tonight</a></p>
     <div class="cinema" data-cinema style="--p: 0">
       <div class="cinema-track">
       <div class="cinema-sticky">
@@ -98,7 +115,24 @@ const places = [
           <div class="rain-layer"></div>
           <div class="rain-layer far"></div>
           <div class="rain-layer drift"></div>
-          <p class="cine-line">Rainy Victorian sleep stories. <span>Press play, lights down.</span></p>
+          <canvas class="hero-rain" data-rain-canvas aria-hidden="true"></canvas>
+          <p class="cine-line">
+            {
+              "Rainy Victorian sleep stories.".split(" ").map((word, wordIndex, words) => {
+                const start = words.slice(0, wordIndex).join(" ").length + (wordIndex === 0 ? 0 : 1);
+                return (
+                  <span class="word">
+                    {[...word].map((character, letterIndex) => (
+                      <span class="ch" style={`--i:${start + letterIndex}`}>
+                        {character}
+                      </span>
+                    ))}
+                  </span>
+                );
+              })
+            }
+            <span class="cine-sub">Press play, lights down.</span>
+          </p>
         </div>
       </div>
       </div>
@@ -110,7 +144,7 @@ const places = [
       </div>
       <div class="tonight-media">
         <div class="still-frame">
-          <LiteYouTube id={tonight.youtubeId} title={tonight.title} playLabel="Play tonight" poster={heroImage(tonight)} eager />
+          <NightFrame id={tonight.youtubeId} title={tonight.title} />
           <div class="rain-layer" aria-hidden="true"></div>
           <div class="rain-layer far" aria-hidden="true"></div>
           <div class="lamp-glow" aria-hidden="true"></div>

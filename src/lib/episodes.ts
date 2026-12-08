@@ -19,6 +19,8 @@ export type Episode = {
   fullNightId: string | null;
   /** YouTube publish date, YYYY-MM-DD. */
   published: string;
+  publishedAt?: string;
+  settle?: string | null;
   /** False hides a night from Tonight until it is public. */
   public?: boolean;
   featured?: boolean;
@@ -288,6 +290,76 @@ export function pinterestHref(pageUrl: string, mediaUrl: string, text: string): 
   url.searchParams.set("media", mediaUrl);
   url.searchParams.set("description", text);
   return url.href;
+}
+
+export const towns = [
+  { slug: "whitby", name: "Whitby", match: "whitby" },
+  { slug: "rye", name: "Rye", match: "rye" },
+  { slug: "chester", name: "Chester", match: "chester" },
+  { slug: "leeds", name: "Leeds", match: "leeds" },
+  { slug: "york", name: "York", match: "york" },
+  { slug: "bath", name: "Bath", match: "bath" },
+  { slug: "edinburgh", name: "Edinburgh", match: "edinburgh" },
+  { slug: "scarborough", name: "Scarborough", match: "scarborough" },
+  { slug: "durham", name: "Durham", match: "durham" },
+  { slug: "haworth", name: "Haworth", match: "haworth" },
+  { slug: "plymouth", name: "Plymouth", match: "plymouth" },
+  { slug: "winchester", name: "Winchester", match: "winchester" },
+  { slug: "harrogate", name: "Harrogate", match: "harrogate" },
+  { slug: "lincoln", name: "Lincoln", match: "lincoln" },
+  { slug: "grasmere", name: "Grasmere", match: "grasmere" },
+  { slug: "bristol", name: "Bristol", match: "bristol" },
+  { slug: "norwich", name: "Norwich", match: "norwich" },
+  { slug: "oxford", name: "Oxford", match: "oxford" },
+  { slug: "cambridge", name: "Cambridge", match: "cambridge" },
+  { slug: "dundee", name: "Dundee", match: "dundee" },
+  { slug: "berwick-upon-tweed", name: "Berwick-upon-Tweed", match: "berwick" },
+] as const;
+
+export function townFor(episode: Episode) {
+  const place = (episode.place ?? "").toLowerCase();
+  return towns.find((town) => place.includes(town.match));
+}
+
+export function nightsInTown(slug: string): Episode[] {
+  const town = towns.find((item) => item.slug === slug);
+  if (!town) return [];
+  return episodes.filter((episode) => episode.kind === "night" && episode.public !== false && (episode.place ?? "").toLowerCase().includes(town.match));
+}
+
+export const themeHubs = [
+  { slug: "rain", name: "Rain", blurb: "Tea rooms, mills, and rooms with the window shut against the rain." },
+  { slug: "sea", name: "Sea", blurb: "Harbours, cabins, and a lamp above the water." },
+  { slug: "train", name: "Train and mail", blurb: "Night mail, stations, and a quiet berth." },
+  { slug: "libraries", name: "Libraries and bookshops", blurb: "Shelves, bindings, and a lamp left on." },
+  { slug: "inns", name: "Inns", blurb: "Taverns, coaching inns, and a fire banked for the night." },
+  { slug: "christmas", name: "Christmas and winter", blurb: "Holly, snow, and December rain." },
+] as const;
+
+export function nightsForTheme(slug: string): Episode[] {
+  return episodes.filter((episode) => {
+    if (episode.kind !== "night" || episode.public === false) return false;
+    const haystack = `${episode.title} ${episode.place ?? ""}`;
+    if (slug === "rain") return episode.themes.includes("rain");
+    if (slug === "sea") return episode.themes.includes("sea");
+    if (slug === "train") return episode.themes.includes("train");
+    if (slug === "libraries") return episode.themes.includes("library");
+    if (slug === "inns") return /inn|tavern/i.test(haystack) || episode.themes.includes("village");
+    if (slug === "christmas") return /christmas|winter|snow/i.test(haystack) || episode.themes.includes("snow") || episode.themes.includes("christmas");
+    return false;
+  });
+}
+
+export function themesFor(episode: Episode) {
+  return themeHubs.filter((theme) => nightsForTheme(theme.slug).some((night) => night.slug === episode.slug));
+}
+
+export function neighbours(episode: Episode) {
+  const nights = episodes
+    .filter((item) => item.kind === "night" && item.public !== false)
+    .sort((a, b) => (a.night ?? 0) - (b.night ?? 0));
+  const index = nights.findIndex((item) => item.slug === episode.slug);
+  return { prev: index > 0 ? nights[index - 1] : undefined, next: index >= 0 ? nights[index + 1] : undefined };
 }
 
 export function kindLabel(episode: Episode): string {

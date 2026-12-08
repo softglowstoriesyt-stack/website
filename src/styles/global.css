@@ -23,14 +23,15 @@
 }
 
 :root {
-  --sky: #0b1220;
-  --sky-deep: #070c16;
+  --sky: #1b1d27;
+  --sky-deep: #14151c;
   --ink: #f4ecdf;
   --muted: #cbbda8;
   --gold: #e4b86a;
+  --lamp: #d88e34;
   --gold-ink: #1c1408;
-  --line: rgba(244, 236, 223, 0.16);
-  --card: rgba(14, 22, 38, 0.78);
+  --line: rgba(212, 180, 122, 0.33);
+  --card: #23232e;
   --serif: "Libre Caslon Text", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif;
   --measure: 68rem;
@@ -106,9 +107,8 @@ a:hover {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(228, 184, 106, 0.18), transparent 60%),
-    radial-gradient(ellipse 40% 30% at 90% 10%, rgba(88, 118, 168, 0.2), transparent 55%),
-    linear-gradient(180deg, #152238 0%, #0c1526 42%, #080e18 100%);
+    radial-gradient(ellipse 55% 40% at 50% 18%, rgba(216, 142, 52, 0.1), transparent 62%),
+    linear-gradient(180deg, #24222c 0%, #1b1d27 46%, #14151c 100%);
 }
 
 .starfield {
@@ -161,6 +161,11 @@ a:hover {
 }
 
 .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
@@ -168,7 +173,24 @@ a:hover {
     "nav nav";
   align-items: center;
   gap: 0.35rem 1rem;
-  padding: 1rem 0 0.5rem;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0.55rem max(1rem, calc((100% - var(--measure)) / 2)) 0.35rem;
+  background: transparent;
+}
+
+html.header-solid .site-header {
+  background: rgba(27, 29, 39, 0.94);
+  border-bottom: 1px solid rgba(212, 180, 122, 0.33);
+}
+
+main {
+  padding-top: 6.4rem;
+}
+
+.page-home main {
+  padding-top: 0;
 }
 
 .brand {
@@ -1231,26 +1253,29 @@ html.lights-down .rain-hint {
 }
 
 @media (max-width: 720px) {
+  .site-header {
+    grid-template-areas:
+      "brand brand"
+      "tools tools"
+      "nav nav";
+  }
+
+  .header-tools {
+    justify-content: flex-start;
+  }
+
   .tool-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    font-size: 0.78rem;
     white-space: nowrap;
-    border: 0;
   }
 
   .icon-btn {
     min-width: 44px;
-    justify-content: center;
     padding: 0.35rem 0.55rem;
   }
 
   .rain-hint {
-    max-width: 7.5rem;
+    max-width: 8rem;
   }
 
   .tonight {
@@ -1381,6 +1406,12 @@ html.lights-down .rain-hint {
     animation: none !important;
   }
 
+  .cine-line .ch {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
   html.can-reveal [data-reveal] {
     opacity: 1;
     transform: none;
@@ -1446,12 +1477,8 @@ html.lights-down .rain-hint {
 }
 
 .skip-cinema-row {
-  margin: 0.2rem 0 0.4rem;
-}
-
-.skip-cinema {
-  color: #f6efe2;
-  font-size: 0.92rem;
+  margin: 0;
+  height: 0;
 }
 
 .cinema-track {
@@ -1571,11 +1598,157 @@ html.lights-down .rain-hint {
   pointer-events: none;
 }
 
-.cine-line span {
+.cine-line .word {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.28em;
+}
+
+.cine-line .word:last-of-type {
+  margin-right: 0;
+}
+
+.cine-line .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.28em);
+  animation: letter-in 0.7s ease forwards;
+  animation-delay: calc(var(--i) * 32ms);
+}
+
+.cine-line .cine-sub {
   display: block;
   margin-top: 0.35rem;
   font-size: 0.58em;
   font-style: italic;
+}
+
+.hero-rain,
+.ns-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.night-scene {
+  position: relative;
+  height: 46vh;
+  min-height: 220px;
+  margin: 0 -1rem 1rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #1b1d27;
+}
+
+.ns-layer,
+.ns-fog {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center 40%;
+  pointer-events: none;
+}
+
+.ns-sky {
+  transform: scale(calc(1.05 + var(--p, 0) * 0.08));
+  filter: brightness(0.55);
+}
+
+.ns-far {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0 20%, #000 48%, transparent 78%);
+  mask-image: linear-gradient(180deg, transparent 0 20%, #000 48%, transparent 78%);
+  transform: scale(calc(1.08 + var(--p, 0) * 0.12));
+}
+
+.ns-near {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0 55%, #000 80%);
+  mask-image: linear-gradient(180deg, transparent 0 55%, #000 80%);
+  transform: scale(calc(1.12 + var(--p, 0) * 0.18));
+}
+
+.ns-fog {
+  background: radial-gradient(ellipse at 50% 70%, rgba(216, 142, 52, 0.16), transparent 55%);
+}
+
+.ns-title {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.8rem;
+  margin: 0;
+  z-index: 6;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: #f4ecdf;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.reading {
+  background: #f3ebdd;
+  color: #1e1a16;
+  border-color: transparent;
+}
+
+.reading h2,
+.reading p {
+  color: #1e1a16;
+}
+
+.reading .quiet,
+.reading .kicker {
+  color: #4a3a2a;
+}
+
+.guide {
+  margin-top: 1rem;
+  padding: 1.2rem 1.1rem 0.4rem;
+  border-radius: 1rem;
+}
+
+.guide-links {
+  padding-left: 1.1rem;
+}
+
+.guide-links a {
+  color: #4a3a2a;
+}
+
+.hub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  margin-top: 1rem;
+}
+
+.hub-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1b1d27;
+}
+
+.embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@keyframes letter-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .cine-rays {
@@ -1662,14 +1835,14 @@ html.can-reveal [data-reveal].is-in {
 
 @media (max-width: 720px) {
   .cinema-track {
-    height: 30vh;
+    height: 78vh;
     width: auto;
     margin-left: 0;
   }
 
   .cinema-sticky {
     position: relative;
-    height: 30vh;
+    height: 78vh;
   }
 
   .cine-far {
@@ -1690,9 +1863,9 @@ html.can-reveal [data-reveal].is-in {
   }
 
   .cine-line {
-    bottom: 0.3rem;
+    bottom: 1.1rem;
     width: calc(100% - 1.2rem);
-    font-size: 1.2rem;
+    font-size: clamp(1.65rem, 7.4vw, 2.15rem);
   }
 
   .cinema-card {

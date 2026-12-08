@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import NightCard from "../../components/NightCard.astro";
+import { nightsInTown, towns } from "../../lib/episodes";
+
+export function getStaticPaths() {
+  return towns.map((town) => ({
+    params: { town: town.slug },
+    props: { town },
+  }));
+}
+
+interface Props {
+  town: (typeof towns)[number];
+}
+
+const { town } = Astro.props;
+const nights = nightsInTown(town.slug);
+const description = `Nights set in ${town.name}. Rain or snow, one soft British voice, and no music.`;
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: town.name, item: new URL(`/places/${town.slug}/`, Astro.site).href },
+  ],
+};
+---
+
+<Base title={town.name} description={description} jsonLd={crumbs}>
+  <div class="wrap page-intro">
+    <p class="crumbs"><a href="/">Tonight</a> / {town.name}</p>
+    <h1>{town.name}</h1>
+    <p class="lede">{description}</p>
+    <ul class="grid">
+      {nights.map((episode) => <NightCard episode={episode} />)}
+    </ul>
+    {nights.length === 0 && <p class="empty">No public night is filed under this town yet.</p>}
+    <p class="voice-note">Listen only when it is safe to fall asleep.</p>
+  </div>
+</Base>

@@ -1,5 +1,160 @@
 [
   {
+    "youtubeId": "rzF9g-Resrw",
+    "kind": "night",
+    "night": 28,
+    "slug": "leeds-mill-watch",
+    "title": "Leeds at Midnight: The Watchman Among the Quiet Looms | Victorian Sleep Story",
+    "seoTitle": "Leeds at Midnight: The Watchman Among the Quiet Looms | Victorian Sleep Story",
+    "spotifyUrl": "",
+    "published": "2026-12-05",
+    "publishedAt": "2026-12-05T02:30:00+02:00",
+    "durationSeconds": 7200,
+    "lengthLabel": "2 h",
+    "themes": [
+      "rain"
+    ],
+    "place": "Leeds",
+    "year": 1886,
+    "summary": "Rain on a woollen mill on the river Aire in Leeds, one gold lantern on its rounds.",
+    "description": "West Yorkshire, 1886. Leeds, the Aire and the Town Hall are real; Aireside Mill, Josiah Moorhouse, Isaac Craven, Sarah Ann Hirst, Tom Bentley and the Walsh sisters are invented.\n\nThe voice fades at 01:12:51 and the rain carries on alone to the two-hour mark.",
+    "opening": "Rain on a woollen mill on the river Aire in Leeds, one gold lantern on its rounds.\n\nTonight December rain falls over Leeds, the looms are still, and the watchman walks his quiet rounds until morning.\n\nA gold lantern among the quiet looms, the boiler banked, tea and toast in the lodge, the Town Hall clock at midnight, and sleep in the chair by the stove. No plot, no danger, nothing to follow tonight.",
+    "settle": "Leeds, 1886. December rain on a woollen mill by the Aire. One gold lantern on its rounds among the quiet looms. Set the phone face down.",
+    "voiceFadesAt": "01:12:51",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "The Leeds Mill Watch"
+      },
+      {
+        "at": "5:48",
+        "title": "Aireside Mill and the Watchman's Lodge"
+      },
+      {
+        "at": "10:59",
+        "title": "The Engine Tenter Banks the Boiler"
+      },
+      {
+        "at": "18:48",
+        "title": "The First Round with the Lantern"
+      },
+      {
+        "at": "26:00",
+        "title": "Among the Quiet Looms"
+      },
+      {
+        "at": "34:49",
+        "title": "Tea and Toast in the Lodge"
+      },
+      {
+        "at": "41:05",
+        "title": "The Dye House and the Drying Room"
+      },
+      {
+        "at": "46:23",
+        "title": "Rain on the River Wall"
+      },
+      {
+        "at": "51:20",
+        "title": "The Town Hall Clock at Midnight"
+      },
+      {
+        "at": "59:06",
+        "title": "The Small Hours of the Watch"
+      },
+      {
+        "at": "1:05:32",
+        "title": "The Mill Goes to Sleep in the Rain"
+      },
+      {
+        "at": "01:12:51",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n28",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/leeds-mill-watch.jpg"
+  },
+  {
+    "youtubeId": "AgWMSoLG-cc",
+    "kind": "night",
+    "night": 29,
+    "slug": "chester-rows-tavern",
+    "title": "Christmas at the Tavern under the Rows, Chester | A Rainy Victorian Sleep Story",
+    "seoTitle": "Christmas at the Tavern under the Rows, Chester | A Rainy Victorian Sleep Story",
+    "spotifyUrl": "",
+    "published": "2026-12-08",
+    "publishedAt": "2026-12-08T02:30:00+02:00",
+    "durationSeconds": 7200,
+    "lengthLabel": "2 h",
+    "themes": [
+      "rain",
+      "christmas"
+    ],
+    "place": "Chester",
+    "year": 1887,
+    "summary": "Rain on an old tavern under the Rows in Chester at Christmas, holly on the beams, one gold lamp in the window.",
+    "description": "Cheshire, 1887. Chester, the Rows, Watergate Street, the Dee, Handbridge, the Roodee, Saighton, Tarvin and Hoole are real; The Watergate Bell, William and Jane Brereton, Owen Pritchard, Amos Tilston and the names Hughes, Lloyd, Bellis and Okell are invented.\n\nThe voice fades at 01:12:00 and the rain carries on alone to the two-hour mark.",
+    "opening": "Rain on an old tavern under the Rows in Chester at Christmas, holly on the beams, one gold lamp in the window.\n\nTonight Christmas-week rain falls over Chester, holly hangs on the beams, and the tavern under the Rows goes quietly to sleep.\n\nHolly over the settles, spiced ale for Christmas morning, pewter washed by the fire, a walk along the gallery in the rain, and sleep on the old stair. No plot, no danger, nothing to follow tonight.",
+    "settle": "Chester, 1887. Christmas-week rain on the tavern under the Rows. Holly on the beams, one gold lamp in the window. Set the phone face down.",
+    "voiceFadesAt": "01:12:00",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "A Chester Tavern at Christmas"
+      },
+      {
+        "at": "06:33",
+        "title": "The Watergate Bell Under the Rows"
+      },
+      {
+        "at": "12:50",
+        "title": "The Last Guests by the Fire"
+      },
+      {
+        "at": "20:08",
+        "title": "Holly Over the Settles"
+      },
+      {
+        "at": "26:26",
+        "title": "Spiced Ale for Christmas Morning"
+      },
+      {
+        "at": "33:00",
+        "title": "Washing the Pewter by the Fire"
+      },
+      {
+        "at": "39:36",
+        "title": "A Walk Along the Gallery in the Rain"
+      },
+      {
+        "at": "50:48",
+        "title": "Banking the Fire and Putting Out the Lamps"
+      },
+      {
+        "at": "57:22",
+        "title": "The Candle on the Old Stair"
+      },
+      {
+        "at": "01:02:18",
+        "title": "The Tavern Goes to Sleep in the Rain"
+      },
+      {
+        "at": "01:12:00",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n29",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/chester-rows-tavern.jpg"
+  },
+  {
     "youtubeId": "yLX3ItEvvVo",
     "kind": "night",
     "night": 27,
@@ -1418,7 +1573,7 @@
     "year": 1887,
     "summary": "Rain on a glove maker's window on Needle Row, Brindleford.",
     "description": "Rain on a glove maker's window on Needle Row, Brindleford.\n\nSet in an invented Somerset market town, Brindleford, November 1887.\n\nHester Calloway closes her glove shop on a wet evening: the last seam for Mrs Helm, Mr Dench's cuttings under a cloth, the tall window cleared, tea and the stair to the rooms above, then sleep while the rain keeps on. Nothing to solve, nothing to fix. The voice fades at 01:12:56 and the rain carries on alone to the two-hour mark.",
-    "opening": "Tonight the last seam is finished by lamplight, the tall window is cleared, and rain beads on the glass over Needle Row.",
+    "opening": null,
     "voiceFadesAt": "01:12:56",
     "chapters": [
       {
@@ -1484,7 +1639,7 @@
     "year": 1888,
     "summary": "Rain on a dyer's drying loft in Aldermere.",
     "description": "Rain on a dyer's drying loft in Aldermere.\n\nSet in an invented Norfolk river town, Aldermere, autumn 1888.\n\nSilas Quill, master dyer of Willow Reach, closes Quill & Son on a wet autumn evening: the copper covered, the ledger shut, cloth hung in quiet colours in the drying loft — indigo, madder, soft brown — tea in the loft chamber, then sleep under the slates while the rain keeps on. Nothing to solve, nothing to fix. The voice fades at 01:13:03 and the rain carries on alone to the two-hour mark.",
-    "opening": "Tonight long lengths of indigo and madder cloth hang still in the loft while the rain drums softly on the slates.",
+    "opening": null,
     "voiceFadesAt": "01:13:03",
     "chapters": [
       {
@@ -1550,7 +1705,7 @@
     "year": 1885,
     "summary": "Rain on a choir vestry after evensong in Thurlbridge.",
     "description": "Rain on a choir vestry after evensong in Thurlbridge.\n\nSet in an invented Gloucestershire market town, Thurlbridge, November 1885.\n\nElias Fennick, verger of Saint Swithun's, closes the church after a wet Sunday evensong: the candles snuffed, the hassocks set straight, the choir's robes hung and one torn surplice quietly mended, the music folders put away, a word with Miss Arkle the organist and Mr Tull the sexton, tea and seed cake by the vestry stove, then the narrow stair to his room over the porch. Nothing to solve, nothing to fix. The voice fades at 01:16:13 and the rain carries on alone to the two-hour mark.",
-    "opening": "Tonight the evensong candles are out, the choir robes hang in a quiet row, and the vestry stove ticks as it warms.",
+    "opening": null,
     "voiceFadesAt": "01:16:13",
     "chapters": [
       {
@@ -1612,7 +1767,7 @@
     "year": 1887,
     "summary": "Rain on a ship chandler's shop at Sallow Wharf, Kestlemouth.",
     "description": "Rain on a ship chandler's shop at Sallow Wharf, Kestlemouth.\n\nSet in an invented Devon river town, Kestlemouth, autumn 1887.\n\nEdwin Marrable closes his chandlery on a wet evening by the river: the last caller, Mr Pask the lighterman, the bolts and the shutters, the back room and its stove, rope and canvas for tomorrow's orders, tea, then the stairs and the room under the slates. Nothing to solve, nothing to fix. The voice fades at 1:15:15 and the rain carries on alone to the two-hour mark.",
-    "opening": "Tonight the shutters are bolted against the river damp, and the back room smells of tarred rope, canvas and tea.",
+    "opening": null,
     "voiceFadesAt": "1:15:15",
     "chapters": [
       {

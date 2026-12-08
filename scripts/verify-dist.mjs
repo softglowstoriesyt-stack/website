@@ -33,14 +33,15 @@ for (const episode of episodes) {
   const file = join(dist, "nights", episode.slug, "index.html");
   if (!existsSync(file)) throw new Error(`Missing page for ${episode.slug}`);
   const html = readFileSync(file, "utf8");
-  if (html.includes("<iframe")) throw new Error(`${episode.slug} includes an iframe before click`);
+  if (episode.kind !== "short" && !html.includes("<iframe")) throw new Error(`${episode.slug} is missing its embed`);
+  if (html.includes("autoplay=1")) throw new Error(`${episode.slug} autoplays`);
   if (!html.includes(episode.youtubeId)) throw new Error(`${episode.slug} lost its video id`);
   if (!html.includes("application/ld+json")) throw new Error(`${episode.slug} is missing JSON-LD`);
 }
 
 const videoSitemap = readFileSync(join(dist, "video-sitemap.xml"), "utf8");
 if (!videoSitemap.includes("<video:video>")) throw new Error("video sitemap has no videos");
-if (!videoSitemap.includes("yLX3ItEvvVo")) throw new Error("video sitemap is missing tonight");
+if (!videoSitemap.includes("AgWMSoLG-cc")) throw new Error("video sitemap is missing tonight");
 if ((videoSitemap.match(/<video:video>/g) || []).length !== episodes.length) {
   throw new Error("video sitemap count does not match the catalogue");
 }
@@ -86,7 +87,10 @@ if (home.includes("gc.zgo.at")) throw new Error("Analytics should stay off until
 if (home.includes("Stop before the end")) throw new Error("Old timer label is still on the homepage");
 if (!home.includes("Stop when the story ends")) throw new Error("Homepage timer was not renamed");
 if (!home.includes("PodcastSeries")) throw new Error("Homepage is missing PodcastSeries JSON-LD");
-if (home.includes("<iframe")) throw new Error("Homepage embed should wait for a click");
+if (!home.includes("\"@type\":\"WebSite\"") && !home.includes('"@type": "WebSite"')) throw new Error("Homepage is missing WebSite JSON-LD");
+if (!home.includes("<iframe")) throw new Error("Homepage embed should be in the HTML");
+if (home.includes("autoplay=1")) throw new Error("Homepage autoplays");
+if (tonight.youtubeId !== "AgWMSoLG-cc") throw new Error(`Tonight is ${tonight.id}, expected N29`);
 if (home.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into the production homepage");
 const builtJs = readFileSync(join(dist, "index.html"), "utf8");
 if (builtJs.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into production");
@@ -94,4 +98,4 @@ if (builtJs.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked i
 const draft = readFileSync(join(dist, "notes/a-lamp-and-the-rain/index.html"), "utf8");
 if (!draft.includes("noindex")) throw new Error("Draft note should be noindex");
 
-console.log(`Dist ok: ${episodes.length} episode pages, no eager iframes, draft kept out of the sitemap.`);
+console.log(`Dist ok: ${episodes.length} episode pages, Tonight is ${tonight.id}, draft kept out of the sitemap.`);
