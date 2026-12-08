@@ -70,9 +70,10 @@ if (!rye.includes("rel=\"canonical\"")) throw new Error("Night page is missing a
 if (!rye.includes("&amp;t=") && !rye.includes("&t=")) throw new Error("Chapters are missing YouTube timestamps");
 
 const banned = ["for adults", "grown-ups", "grown ups", "AI-free", "insomnia", "no ads", " adults"];
+const brandTitle = "Soft Glow Stories | Cosy Sleep Stories for Adults";
 const htmlFiles = [join(dist, "index.html"), join(dist, "about/index.html"), join(dist, "start/index.html")];
 for (const file of htmlFiles) {
-  const html = readFileSync(file, "utf8").toLowerCase();
+  const html = readFileSync(file, "utf8").replaceAll(brandTitle, "").toLowerCase();
   for (const phrase of banned) {
     if (html.includes(phrase.toLowerCase())) throw new Error(`${file} contains “${phrase}”`);
   }
@@ -81,6 +82,16 @@ for (const file of htmlFiles) {
 const nights = episodes.filter((episode) => episode.kind === "night" && episode.public !== false);
 const tonight = [...nights].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : (b.night ?? 0) - (a.night ?? 0)))[0];
 const home = readFileSync(join(dist, "index.html"), "utf8");
+if (!home.includes(`<title>${brandTitle}</title>`)) {
+  throw new Error("Homepage title should be the brand title");
+}
+if (!home.includes(`property="og:title" content="${brandTitle}"`)) {
+  throw new Error("Homepage og:title should match the brand title");
+}
+if (!home.includes(`name="twitter:title" content="${brandTitle}"`)) {
+  throw new Error("Homepage twitter:title should match the brand title");
+}
+if ((home.match(/<title>[^<]*Chester/) || []).length) throw new Error("Homepage title still names tonight's story");
 if (!home.includes(tonight.youtubeId)) throw new Error("Homepage is missing tonight's story");
 if (!home.includes("sub_confirmation=1")) throw new Error("Homepage is missing Subscribe on YouTube");
 if (!home.includes("Sleep story with")) throw new Error("Homepage is missing the keyword line");
