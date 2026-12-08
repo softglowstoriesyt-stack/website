@@ -1,6 +1,7 @@
 ---
 import BrandMark from "./BrandMark.astro";
 import Signup from "./Signup.astro";
+import SubscribeButton from "./SubscribeButton.astro";
 import { CONTACT_EMAIL } from "../config";
 import { siteLinks } from "../lib/episodes";
 
@@ -15,6 +16,7 @@ const house = [
   { href: "/", label: "Tonight" },
   { href: "/nights/", label: "All nights" },
   { href: "/start/", label: "Start here" },
+  { href: "/guides/", label: "Guides" },
   { href: "/about/", label: "About" },
   { href: "/notes/", label: "Sleep notes" },
   { href: "/advent/", label: "December" },
@@ -30,6 +32,9 @@ const house = [
       <BrandMark />
       <p class="footer-mark">Soft Glow Stories</p>
       <p class="footer-lead">Rainy Victorian sleep stories. One soft British voice, and no music.</p>
+      <p class="subscribe-row">
+        <SubscribeButton />
+      </p>
     </div>
     <div class="footer-cols">
       <nav aria-label="Listen">

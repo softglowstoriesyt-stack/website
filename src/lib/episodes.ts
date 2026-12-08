@@ -1,5 +1,6 @@
 import rawEpisodes from "../data/episodes.json";
 import links from "../data/links.json";
+import { START_HERE_SLUGS } from "../config";
 
 export type Chapter = { at: string; title: string };
 
@@ -68,6 +69,15 @@ export function tonightEpisode(): Episode {
     if (a.published !== b.published) return a.published < b.published ? 1 : -1;
     return (b.night ?? 0) - (a.night ?? 0);
   })[0];
+}
+
+/** The three nights named in START_HERE_SLUGS, in that order. */
+export function startHereEpisodes(): Episode[] {
+  return START_HERE_SLUGS.map((key) => {
+    const found = episodes.find((episode) => episode.slug === key || episode.id === key);
+    if (!found) throw new Error(`START_HERE slug missing: ${key}`);
+    return found;
+  });
 }
 
 export function featuredEpisodes(): Episode[] {

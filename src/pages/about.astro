@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import SubscribeButton from "../components/SubscribeButton.astro";
 import SuggestTown from "../components/SuggestTown.astro";
 import { CONTACT_EMAIL } from "../config";
 import { siteLinks } from "../lib/episodes";
@@ -42,6 +43,9 @@ const description =
       Lights down, in the header, dims the page and the picture. The timer can pause after 30, 60 or 90 minutes, or
       about 90 seconds before the end. The time the voice fades is written on each night. If you are new,
       <a href="/start/">start here</a>.
+    </p>
+    <p class="subscribe-row">
+      <SubscribeButton />
     </p>
     <p>
       The same nights are on <a href={siteLinks.youtube}>YouTube</a>, <a href={siteLinks.spotify}>Spotify</a>,
