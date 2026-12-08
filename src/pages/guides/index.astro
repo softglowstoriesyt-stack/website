@@ -1,18 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
-import NightFrame from "../../components/NightFrame.astro";
-import { themeCount, tonightEpisode, townCount } from "../../lib/episodes";
+import { guides } from "../../data/guides";
 
-const tonight = tonightEpisode();
-const links = [
-  { href: `/nights/${tonight.slug}/`, label: tonight.title },
-  { href: "/places/chester/", label: "Chester" },
-  { href: "/places/leeds/", label: "Leeds" },
-  { href: "/themes/rain/", label: "Rain" },
-  { href: "/themes/christmas/", label: "Christmas and winter" },
-  { href: "/nights/", label: "All nights" },
-];
-const description = "Guides for the nights. No article is published yet. The shelf below shows how a guide will read.";
+const description = "Three short guides for listening: rain, the last hour of the evening, and a sleep story when your mind is still busy.";
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -24,26 +14,20 @@ const crumbs = {
 ---
 
 <Base title="Guides" description={description} jsonLd={crumbs}>
-  <div class="wrap page-intro">
+  <div class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / Guides</p>
+    <p class="eyebrow">Listening</p>
     <h1>Guides</h1>
-    <p class="lede">No guide is published yet. This is the reading shelf a guide will use.</p>
-    <article class="reading guide">
-      <p class="kicker">A guide will sit here</p>
-      <h2>How a night is read</h2>
-      <p>
-        {townCount()} towns, {themeCount()} themes. A guide will name one room, then leave you with the night.
-      </p>
-      <p class="quiet">Press play, lights down.</p>
-      <NightFrame id={tonight.youtubeId} title={tonight.title} />
-      <ul class="guide-links">
-        {links.map((link) => (
+    <p>Three short pieces on rain, the last hour of the evening, and what to do with a story when your mind will not settle. Then a night, if you want one.</p>
+    <ul class="guide-index">
+      {
+        guides.map((guide) => (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+            <p>{guide.description}</p>
           </li>
-        ))}
-      </ul>
-    </article>
-    <p class="voice-note">Listen only when it is safe to fall asleep.</p>
+        ))
+      }
+    </ul>
   </div>
 </Base>

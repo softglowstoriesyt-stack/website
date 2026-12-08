@@ -6,6 +6,7 @@ import NightScene from "../../components/NightScene.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import NightCard from "../../components/NightCard.astro";
 import Signup from "../../components/Signup.astro";
+import SubscribeButton from "../../components/SubscribeButton.astro";
 import {
   chapterHref,
   documentTitle,
@@ -32,7 +33,6 @@ import {
   spotifyHref,
   storyCard,
   storyParagraphs,
-  subscribeHref,
   relatedEpisodes,
   themeLabels,
   youtubeThumb,
@@ -160,6 +160,10 @@ const themeLine = episode.themes
       )
     }
 
+    <p class="subscribe-row">
+      <SubscribeButton />
+    </p>
+
     <nav class="night-turn" aria-label="Previous and next night">
       {prev ? <a href={`/nights/${prev.slug}/`}>Previous night</a> : <span>Previous night</span>}
       <a href={startPlaylist}>Play all from the start</a>
@@ -182,7 +186,7 @@ const themeLine = episode.themes
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
       />
       <p class="subscribe-row">
-        <a class="btn btn-gold" href={subscribeHref()}>Subscribe on YouTube</a>
+        <SubscribeButton />
         <span class="subscribe-note">New nights every Monday, Tuesday and Friday.</span>
       </p>
     </div>

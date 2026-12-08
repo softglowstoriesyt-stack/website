@@ -1,0 +1,71 @@
+---
+import Base from "../../layouts/Base.astro";
+import SubscribeButton from "../../components/SubscribeButton.astro";
+import { guides } from "../../data/guides";
+import { episodeBySlug, storyName } from "../../lib/episodes";
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: (typeof guides)[number];
+}
+
+const { guide } = Astro.props;
+const nights = guide.nights.map((slug) => {
+  const episode = episodeBySlug(slug);
+  if (!episode) throw new Error(`Guide night missing: ${slug}`);
+  return episode;
+});
+const pageUrl = new URL(`/guides/${guide.slug}/`, Astro.site).href;
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: guide.title,
+  description: guide.description,
+  inLanguage: "en-GB",
+  datePublished: "2026-12-08",
+  dateModified: "2026-12-08",
+  mainEntityOfPage: pageUrl,
+  author: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  publisher: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+};
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Guides", item: new URL("/guides/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: guide.title, item: pageUrl },
+  ],
+};
+---
+
+<Base title={guide.title} description={guide.description} jsonLd={[article, crumbs]}>
+  <article class="wrap prose page-intro">
+    <p class="crumbs"><a href="/">Tonight</a> / <a href="/guides/">Guides</a></p>
+    <h1>{guide.title}</h1>
+    <div data-guide-body>
+      {guide.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p>
+        {guide.close}{" "}
+        {
+          nights.map((episode, index) => (
+            <>
+              {index > 0 ? (index === nights.length - 1 ? ", and " : ", ") : ""}
+              <a href={`/nights/${episode.slug}/`}>{storyName(episode)}</a>
+            </>
+          ))
+        }
+        .
+      </p>
+    </div>
+    <p class="subscribe-row">
+      <SubscribeButton />
+    </p>
+  </article>
+</Base>

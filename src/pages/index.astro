@@ -19,6 +19,7 @@ import {
   spotifyHref,
   storyCard,
   recentNights,
+  startHereEpisodes,
   subscribeHref,
   tonightEpisode,
   youtubeThumb,
@@ -26,6 +27,7 @@ import {
 } from "../lib/episodes";
 
 const tonight = tonightEpisode();
+const startHere = startHereEpisodes();
 const week = recentNights(tonight.slug, 3);
 const still = heroImage(tonight) || youtubeThumb(tonight);
 
@@ -177,6 +179,15 @@ const places = [
       </div>
         </article>
     </div>
+
+    <section class="related" id="start-here">
+      <div class="section-head">
+        <h2>New here? Start with these three nights</h2>
+      </div>
+      <ul class="grid">
+        {startHere.map((episode) => <NightCard episode={episode} />)}
+      </ul>
+    </section>
 
     <section class="related" data-reveal>
       <div class="section-head">

@@ -1834,6 +1834,27 @@ html.lights-down .rain-hint {
   color: #4a3a2a;
 }
 
+.guide-index {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+}
+
+.guide-index li {
+  margin: 0 0 1.3rem;
+}
+
+.guide-index a {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+
+.guide-index p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
 .night-turn {
   display: flex;
   flex-wrap: wrap;

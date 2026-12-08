@@ -115,4 +115,44 @@ function walkImages(dir) {
 }
 walkImages(imageRoot);
 
+const configSrc = readFileSync(join(root, "src/config.ts"), "utf8");
+const slugBlock = configSrc.match(/START_HERE_SLUGS\s*=\s*\[([\s\S]*?)\]/);
+if (!slugBlock) throw new Error("START_HERE_SLUGS is missing from config");
+const startKeys = [...slugBlock[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+if (startKeys.length < 1) throw new Error("START_HERE_SLUGS is empty");
+const startSection = home.split('id="start-here"')[1]?.split("</section>")[0] ?? "";
+if (!startSection) throw new Error("Homepage is missing the start-here section");
+let startPos = -1;
+for (const key of startKeys) {
+  const episode = episodes.find((item) => item.slug === key || item.id === key);
+  if (!episode) throw new Error(`START_HERE slug missing: ${key}`);
+  const at = startSection.indexOf(`/nights/${episode.slug}/`);
+  if (at < 0 || at < startPos) throw new Error(`Start here is missing ${episode.slug} in order`);
+  startPos = at;
+}
+
+const guidePaths = ["/guides/", "/guides/rain-sounds/", "/guides/wind-down/", "/guides/a-sleep-story/"];
+for (const path of guidePaths) {
+  if (!sitemap.includes(`https://softglowstories.com${path}`)) throw new Error(`sitemap missing ${path}`);
+  const file = join(dist, path, "index.html");
+  if (!existsSync(file)) throw new Error(`Missing ${path}`);
+}
+for (const path of guidePaths.slice(1)) {
+  const html = readFileSync(join(dist, path, "index.html"), "utf8");
+  if (!html.includes('rel="canonical"')) throw new Error(`${path} is missing a canonical URL`);
+  if (!html.includes('"@type":"Article"') && !html.includes('"@type": "Article"')) throw new Error(`${path} is missing Article schema`);
+  if (!html.includes("Subscribe for the next quiet night")) throw new Error(`${path} is missing the subscribe button`);
+  const body = html.split('data-guide-body')[1]?.split("</div>")[0] ?? "";
+  const words = body.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").split(/\s+/).filter(Boolean);
+  if (words.length < 600 || words.length > 800) throw new Error(`${path} is ${words.length} words, expected 600–800`);
+}
+
+const chester = readFileSync(join(dist, "nights/chester-rows-tavern/index.html"), "utf8");
+const subscribeCount = chester.split("Subscribe for the next quiet night").length - 1;
+if (subscribeCount < 2) throw new Error("A night page should offer the subscribe button twice");
+if (!chester.includes('target="_blank"') || !chester.includes("noopener")) throw new Error("Subscribe button should open in a new tab");
+const about = readFileSync(join(dist, "about/index.html"), "utf8");
+if (!about.includes("Subscribe for the next quiet night")) throw new Error("About is missing the subscribe button");
+if (!home.includes("Subscribe for the next quiet night")) throw new Error("Footer subscribe button is missing from the homepage");
+
 console.log(`Dist ok: ${episodes.length} episode pages, Tonight is ${tonight.id}, draft kept out of the sitemap.`);

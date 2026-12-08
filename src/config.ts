@@ -21,3 +21,6 @@ export const MAILERLITE_FORM_ACTION = "";
 export function signupEnabled(): boolean {
   return EMAIL_PROVIDER === "mailerlite" && MAILERLITE_FORM_ACTION.trim() !== "";
 }
+
+/** Home page “start with these three”. Episode id or slug, in display order. */
+export const START_HERE_SLUGS = ["york-coaching-inn", "exeter-bookshop", "plymouth-cabin"];
