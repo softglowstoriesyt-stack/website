@@ -5,6 +5,7 @@ import NightFrame from "../../components/NightFrame.astro";
 import NightScene from "../../components/NightScene.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import NightCard from "../../components/NightCard.astro";
+import Signup from "../../components/Signup.astro";
 import {
   chapterHref,
   documentTitle,
@@ -296,6 +297,7 @@ const themeLine = episode.themes
         <span>{longListen.detail}</span>
       </a>
     </section>
+    <Signup />
     <p class="voice-note">
       The playlist of nights is <a href={startPlaylist}>PLLYtElnQfH1Q</a>.
     </p>

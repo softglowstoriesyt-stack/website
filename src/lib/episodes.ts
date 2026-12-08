@@ -315,6 +315,19 @@ export function shelves(list: Episode[]): { place: string; episodes: Episode[] }
     .map(([place, items]) => ({ place, episodes: items }));
 }
 
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** Weekday counts for public long nights, from the stored publish dates. */
+export function longNightWeekdays(): { weekday: string; count: number }[] {
+  const counts = new Array(7).fill(0);
+  for (const episode of episodes) {
+    if (episode.kind !== "night" || episode.public === false) continue;
+    const [year, month, day] = episode.published.split("-").map(Number);
+    counts[new Date(Date.UTC(year, month - 1, day)).getUTCDay()] += 1;
+  }
+  return WEEKDAYS.map((weekday, index) => ({ weekday, count: counts[index] })).filter((row) => row.count > 0);
+}
+
 export function placeNames(): string[] {
   return [...new Set(episodes.filter((episode) => episode.kind !== "compilation" && episode.place).map((episode) => episode.place as string))].sort(
     (a, b) => a.localeCompare(b, "en-GB"),

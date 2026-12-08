@@ -10,3 +10,14 @@ export const ANALYTICS_PROVIDER = "" as "" | "goatcounter" | "cloudflare";
 
 /** GoatCounter site code, or the Cloudflare beacon token. Unused while the provider is empty. */
 export const ANALYTICS_TOKEN = "";
+
+/**
+ * New-night notes. The form is omitted until both of these are set.
+ * MAILERLITE_FORM_ACTION is the embedded form's POST address.
+ */
+export const EMAIL_PROVIDER = "mailerlite" as "" | "mailerlite";
+export const MAILERLITE_FORM_ACTION = "";
+
+export function signupEnabled(): boolean {
+  return EMAIL_PROVIDER === "mailerlite" && MAILERLITE_FORM_ACTION.trim() !== "";
+}
