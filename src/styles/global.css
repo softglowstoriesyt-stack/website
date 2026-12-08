@@ -1508,7 +1508,6 @@ html.lights-down .rain-hint {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  will-change: transform;
 }
 
 .cine-plate {
