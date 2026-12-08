@@ -5,7 +5,7 @@
     "night": 28,
     "slug": "leeds-mill-watch",
     "title": "Leeds at Midnight: The Watchman Among the Quiet Looms | Victorian Sleep Story",
-    "seoTitle": "Leeds at Midnight: The Watchman Among the Quiet Looms | Victorian Sleep Story",
+    "seoTitle": "Leeds at Midnight: The Watchman Among the Quiet Looms",
     "spotifyUrl": "",
     "published": "2026-12-05",
     "publishedAt": "2026-12-05T02:30:00+02:00",
@@ -76,7 +76,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/leeds-mill-watch.webp"
+    "still": "/images/stills/leeds-mill-watch.webp",
+    "storyOpening": "The rain had come in over the Pennines in the middle of the afternoon, out of the west, where the moors rise high and brown and lonely between Yorkshire and Lancashire, and it had come down the long valley of the Aire as though it were following the river home. It fell on the stone villages along the valley, on the mills and the chapels and the rows of dark cottages climbing the hillsides, on the old ruined abbey at Kirkstall, standing roofless and grey and peaceful in its meadow by the river, with the rooks gone quiet in the trees around it. It fell on the canal, the long straight water of the Leeds and Liverpool Canal running beside the river, with its locks and its towpath and its barges tied up for the night under their tarpaulins. And then, at last, it came down over Leeds.\n\nLeeds was a big town, and a busy one, and in the week it was one of the noisiest places in England. Six days a week its mills roared and clattered from six in the morning until six at night, and its hundreds of tall chimneys sent up their smoke into the sky, and its streets were full of carts and drays and trams and people, all hurrying. But it was Saturday night now, and the mills had stopped at noon, and would not start again until Monday morning. The chimneys were cooling. The engines were still. And over the whole great town there had come a kind of hush, a deep quiet that was not like the quiet of the country, but was the quiet of a great deal of noise that had stopped, all together, and was resting.",
+    "metaDescription": "Leeds at midnight, a night watchman among the quiet looms: a rainy Victorian sleep story in one soft British voice, with rain on the long mill roofs."
   },
   {
     "youtubeId": "AgWMSoLG-cc",
@@ -84,7 +86,7 @@
     "night": 29,
     "slug": "chester-rows-tavern",
     "title": "Christmas at the Tavern under the Rows, Chester | A Rainy Victorian Sleep Story",
-    "seoTitle": "Christmas at the Tavern under the Rows, Chester | A Rainy Victorian Sleep Story",
+    "seoTitle": "Christmas at the Tavern under the Rows, Chester | Sleep Story",
     "spotifyUrl": "",
     "published": "2026-12-08",
     "publishedAt": "2026-12-08T02:30:00+02:00",
@@ -152,7 +154,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/chester-rows-tavern.webp"
+    "still": "/images/stills/chester-rows-tavern.webp",
+    "storyOpening": "The rain had come up the estuary of the Dee from the sea in the early evening, out of the north-west, soft and grey and steady, over the wide wet sands and the marshes where the curlews call, and over the low green fields of the Wirral, and the Welsh hills beyond the river had disappeared behind it one by one, until there was nothing to the west but a soft grey dark. Then it came on up the river to the city, and found it all lit up for Christmas, and settled down over it for the night.\n\nChester is a very old city, older than almost any in England. The Romans built it, long ago, on a low red sandstone hill in a bend of the river, and put a wall around it, and the wall is still there. It goes right round the old city in a great ring nearly two miles long, made of red stone gone dark with age, with a paved walk along the top of it where people go strolling on fine evenings, and old towers at its corners, and gates where the roads come in. Inside the wall, the four main streets of the city still run as the Romans laid them, north and south and east and west, and meet in the middle at a place called the Cross, where there is an old stone cross on steps and the church of Saint Peter on the corner.\n\nAnd along those four streets, on both sides, stand the Rows.",
+    "metaDescription": "Christmas at the tavern under the Rows in Chester: a rainy Victorian sleep story in one soft British voice, with holly on the beams and rain outside."
   },
   {
     "youtubeId": "yLX3ItEvvVo",
@@ -160,7 +164,7 @@
     "night": 27,
     "slug": "rye-tea-room",
     "title": "The Rye Tea Room on a December Night",
-    "seoTitle": "The Rye Tea Room on a December Night | A Rainy Victorian Sleep Story",
+    "seoTitle": "The Rye Tea Room on a December Night | Rainy Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/4gSi5HDyVIYwOVabg0SEiI",
     "published": "2026-12-02",
     "durationSeconds": 7201,
@@ -225,7 +229,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": true,
-    "still": "/images/stills/rye-tea-room.webp"
+    "still": "/images/stills/rye-tea-room.webp",
+    "storyOpening": "The rain had come in from the sea in the early afternoon, low and grey and soft, and it had crossed the wide flat marsh without hurrying, the way weather does in that country, where there is nothing to stop it for miles. It had come over the shingle at Camber and the long pale dunes, and over the sheep standing in the wet fields of Romney Marsh with their backs to the wind, and over the dykes and the ditches and the little bridges, and over the lonely churches of the marsh villages, each one standing by itself in the fields with its squat tower and its few dark trees. It came over the river Rother, winding slow and brown and full between its green banks toward the harbour, and over the fishing boats lying at the quay along the Strand with their brown sails furled and their masts swaying very gently. And then it came up the hill, and over the town.\n\nFor Rye stands on a hill, all by itself, rising out of the flat green marsh like an island, which is what it once was, long ago, when the sea came right up to its walls. Now the sea had gone back a mile or two and left the marshes behind it, but the town still had the look of an island town.",
+    "metaDescription": "The Rye tea room on a December night: a rainy Victorian sleep story in one soft British voice, with rain on the red roofs and one gold lamp in the window."
   },
   {
     "youtubeId": "98k2zBYgIws",
@@ -233,7 +239,7 @@
     "night": 26,
     "slug": "durham-bakehouse",
     "title": "Durham at Christmas: The Baker Who Kept the Ovens Warm",
-    "seoTitle": "Durham at Christmas: The Baker Who Kept the Ovens Warm | Victorian Sleep Story",
+    "seoTitle": "Durham at Christmas: The Baker Who Kept the Ovens Warm",
     "spotifyUrl": "https://open.spotify.com/episode/0ZrpTDVl7C5jD4uf45mCMH",
     "published": "2026-12-01",
     "durationSeconds": 7801,
@@ -294,7 +300,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/durham-bakehouse.webp"
+    "still": "/images/stills/durham-bakehouse.webp",
+    "storyOpening": "The rain had come in from the west a little after three in the afternoon, when the light was already going, and it had settled over the city as though it meant to stay the whole night through. It was a soft rain and a steady one. It came down over the moors and the low green hills of the county, over the pit villages with their long grey rows of cottages and their winding wheels standing still for Christmas, over the farms and the hedges and the bare dark woods, and it came down at last over Durham, where the river Wear makes its great slow loop around a high rock, and the cathedral and the castle stand together on the top of it.\n\nIt fell on the cathedral first, because the cathedral was the highest thing for miles. It fell on the great central tower and on the two western towers, on the long roof of the nave and on the round stone windows, and it ran down the old carved stone in small dark threads and dripped from the gutters and the gargoyles into the green below. The cathedral had stood on its rock for very nearly eight hundred years, and it had seen a great many rainy Christmas Eves, and it stood in this one as it stood in all the others, broad and grey and patient, with a faint gold light behind some of its windows where the vergers were setting out the candles for the morning.\n\nIt fell on the castle beside it, on the round keep and the old walls and the great hall where the young gentlemen of the university ate their dinners, though most of them had gone home for Christmas now and the hall was dark.",
+    "metaDescription": "Durham at Christmas, the baker who kept the ovens warm: a rainy Victorian sleep story in one soft British voice, with rain on the cathedral towers."
   },
   {
     "youtubeId": "craTruyo31w",
@@ -302,7 +310,7 @@
     "night": 25,
     "slug": "haworth-snowed-in",
     "title": "Haworth, Snowed In: Christmas at a Village Inn by the Fire",
-    "seoTitle": "Haworth, Snowed In: Christmas at a Village Inn by the Fire | A Snowy Victorian Sleep Story",
+    "seoTitle": "Haworth, Snowed In: Christmas at a Village Inn | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-28",
     "durationSeconds": 7801,
@@ -360,7 +368,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/haworth-snowed-in.webp"
+    "still": "/images/stills/haworth-snowed-in.webp",
+    "storyOpening": "The snow had begun a little after two in the afternoon, so softly that nobody could have said when. First there was one flake, drifting down past the church tower like a small white feather, and then another, and then a few more, and then the whole grey sky above the moor was full of them, turning and settling and turning again without any hurry at all. There was no wind to speak of. The flakes came straight down, slow and large and quiet, as though the clouds were being gently unpicked and let fall in pieces over the Yorkshire hills.\n\nThey fell on the high moor first, on the long brown back of the heather and the dark stone walls that run over it like old stitching. They fell on the sheep standing close together in the lee of the walls, with their thick wool already white along the shoulders. They fell on the bracken and the bog cotton and the lonely gate posts, and on the narrow road that climbs over the top from Keighley, that grey ribbon winding between the heather, which grew fainter and fainter under the white until it was only a soft pale line, and then not even that.\n\nThey fell on the valley of the Worth, where the little river ran dark and quick between its stones, and the mill chimneys stood with their smoke going straight up into the snow. They fell on Oxenhope and on the sleeping fields, and on the small railway that wound along the valley floor, with its one red lamp at the station, and its one engine put to bed for the holiday.",
+    "metaDescription": "Haworth, snowed in: Christmas at a village inn by the fire. A snowy Victorian sleep story in one soft British voice, with snow falling on the cobbles."
   },
   {
     "youtubeId": "B2sqmTYQoIw",
@@ -368,7 +378,7 @@
     "night": 24,
     "slug": "edinburgh-mail-at-berwick",
     "title": "Christmas Eve on the Edinburgh Mail at Berwick",
-    "seoTitle": "Christmas Eve on the Edinburgh Mail at Berwick | Victorian Sleep Story",
+    "seoTitle": "Christmas Eve on the Edinburgh Mail at Berwick | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-25",
     "durationSeconds": 7201,
@@ -426,7 +436,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": true,
-    "still": "/images/stills/edinburgh-mail-at-berwick.webp"
+    "still": "/images/stills/edinburgh-mail-at-berwick.webp",
+    "storyOpening": "The rain had come in from the North Sea a little after noon, soft and grey and unhurried, and it had kept on all the afternoon without once changing its mind. It came in over the long pale beaches of Northumberland, where the sand lay flat and wet and shining and the small waves slid up and slid back again, and it came in over the Farne Islands and the low shape of Holy Island, where the tide had gone out across the causeway and left the mud gleaming like a sheet of pewter. It came over the fields of the border country, ploughed brown and green, with their stone walls and their lonely thorn trees, and it came over the long blue line of the Cheviot Hills in the west, where the sheep stood with their backs to the weather and the burns ran loud and brown between the heather.\n\nIt fell on the town of Berwick-upon-Tweed, standing at the very mouth of the river Tweed, where England leans against Scotland and has done for a thousand years. It fell on the great grey Elizabethan walls that go round the town in a thick green-topped ring, and on the old cannon that sat on the bastions with their muzzles to the sea, wet and black and quite at rest. It fell on the Pier, that long stone arm reaching out into the grey water, and on the small lighthouse at the end of it, and on the fishing boats drawn up along the quay with their nets heaped on the stones.",
+    "metaDescription": "Christmas Eve on the Edinburgh Mail at Berwick: a rainy Victorian sleep story in one soft British voice, with rain on the station roof and platform lamps."
   },
   {
     "youtubeId": "YgfBvbOAwFw",
@@ -434,7 +446,7 @@
     "night": 23,
     "slug": "winchester-library",
     "title": "The Librarian Who Stayed Late in Winchester",
-    "seoTitle": "The Librarian Who Stayed Late in Winchester | A Rainy Victorian Sleep Story",
+    "seoTitle": "The Librarian Who Stayed Late in Winchester | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-24",
     "durationSeconds": 7801,
@@ -484,7 +496,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/winchester-library.webp"
+    "still": "/images/stills/winchester-library.webp",
+    "storyOpening": "The rain had come up the valley of the Itchen a little after three in the afternoon, soft and grey and patient, and it had not changed its mind since. It came over the long green swell of the downs to the south and the west, where the sheep stood with their backs to it and the chalk tracks ran pale and wet between the hedges, and it came down the valley with the river, over the water meadows, where the grass lay flat and silver and the little channels ran full and slow. It fell on the old stone bridge at the bottom of the town, and on the great mill beside it. It fell on the Buttercross, that tall carved spire of stone where the market women had sold their butter and eggs for five hundred years, and it ran down the little stone saints and gathered in the steps, and made them shine.\n\nIt fell on the long narrow length of the High Street itself, on the shop awnings, rolled up for the night, and the iron lamp brackets and the painted signs that creaked a little on their hooks. It fell on the old Westgate, with its grey arch and its heavy stones, and on the roofs that went climbing up the hill behind, red tile and grey slate and the odd green patch of moss, all of them dark and gleaming now. It fell on the brown water of the river, and on St Giles Hill above the town, where the bare trees stood in a long dark line against a sky the colour of a dove's wing, and the lamps of the houses came on one at a time below them like small gold coins set out along a shelf.",
+    "metaDescription": "The librarian who stayed late in Winchester: a rainy Victorian sleep story in one soft British voice, with rain on the tall windows by the Cathedral Close."
   },
   {
     "youtubeId": "EBYLDaHQ_m8",
@@ -492,7 +506,7 @@
     "night": 22,
     "slug": "plymouth-cabin",
     "title": "A Rainy Night at Anchor in Plymouth",
-    "seoTitle": "A Rainy Night at Anchor in Plymouth | Victorian Sleep Story",
+    "seoTitle": "Ship's Cabin at Anchor off Plymouth | Rainy Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-21",
     "durationSeconds": 7801,
@@ -542,7 +556,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/plymouth-cabin.webp"
+    "still": "/images/stills/plymouth-cabin.webp",
+    "storyOpening": "The rain had come in from the south-west a little after noon, soft and grey and steady, and it had not changed its mind since. It came in over the open Channel where the long swells rolled in from the ocean, and it came in past the Eddystone, where the new tall lighthouse stood far out on its rock with its lamp not yet lit, and it came on over the Sound in a fine slanting curtain that hid the far shore and then showed it again and then hid it once more. It fell on the long grey line of the breakwater that lay across the mouth of the Sound like a stone wall laid down in the sea, and on the small lighthouse at its western end. It fell on Drake's Island, green and round in the middle of the water, and on the dark woods of Mount Edgcumbe across on the Cornish side, where the trees stood close together and dripped. It fell on the Hoe, the wide green slope above the town, and on the old red-and-white tower that had been carried ashore from the Eddystone stone by stone and set up again on the grass, so that it stood now looking out to sea from a hill instead of from a rock, which seemed to suit it very well.\n\nIt fell on the grey walls of the Citadel and on the slate roofs of the town that climbed away from the water in crowded steps, and on the tower of St Andrew's, and on the narrow streets behind the Barbican where the houses leaned towards one another as if to share a secret.",
+    "metaDescription": "A ship's cabin at anchor off Plymouth: a rainy Victorian sleep story in one soft British voice, with rain on the stern windows and one gold lamp."
   },
   {
     "youtubeId": "TRUITuiTjyM",
@@ -550,7 +566,7 @@
     "night": 21,
     "slug": "grasmere-cottage",
     "title": "A Rainy Night by the Fire in a Grasmere Cottage",
-    "seoTitle": "A Rainy Night by the Fire in a Grasmere Cottage | A Rainy Victorian Sleep Story",
+    "seoTitle": "The Cottage Parlour in Grasmere | Rainy Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/059zWABSqlAL2gxm52D8zy",
     "published": "2026-11-18",
     "durationSeconds": 7801,
@@ -600,7 +616,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/grasmere-cottage.webp"
+    "still": "/images/stills/grasmere-cottage.webp",
+    "storyOpening": "The rain had come over Dunmail Raise in the early afternoon, grey and quiet, out of the north, and it had not changed since. It lay over the whole of Grasmere. It lay over the lake, which was the colour of old pewter under the low cloud, with the rain making a fine continual whispering across the whole wide surface of it, so that the water seemed to be moving very slightly all over though in truth it was not going anywhere at all. It fell on Helm Crag and on Silver How, whose rocky tops were lost in the cloud, and on the dark flanks of the fells where the bracken had gone brown and the sheep stood with their backs to the weather, thick with their Herdwick wool. It fell on St Oswald's church in the village, on the square tower and the dark yews of the churchyard and the wet stones of the path between the graves, and on the River Rothay running full and loud between its banks, brown with rain from the hills, talking to itself over the stones as it went down towards the lake. It fell on Town End and on the Ambleside road and on every slate roof of the little clustered village, and it made no hurry about any of it.\n\nBy four o'clock the light was going. The sky over the valley was even and without a break, the colour of a wet stone wall, and the green of the fields had gone dark and heavy with water. The few lamps of the village came on one after another along the Ambleside road and about the church, each a small gold point in the wet, each throwing its light down onto the shining road in a soft round pool.",
+    "metaDescription": "A small cottage parlour in Grasmere: a rainy Victorian sleep story in one soft British voice, with rain on the slate and one gold lamp by the settle."
   },
   {
     "youtubeId": "8ky6OkgxR1w",
@@ -608,7 +626,7 @@
     "night": 20,
     "slug": "lincoln-clockmaker",
     "title": "A Rainy Night at the Clockmaker's Bench in Lincoln",
-    "seoTitle": "A Rainy Night at the Clockmaker's Bench in Lincoln | Victorian Sleep Story",
+    "seoTitle": "Clockmaker's Workshop on Steep Hill, Lincoln | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/7lduZ0Gm8U6z0BwvmY8KKT",
     "published": "2026-11-16",
     "durationSeconds": 7801,
@@ -657,7 +675,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/lincoln-clockmaker.webp"
+    "still": "/images/stills/lincoln-clockmaker.webp",
+    "storyOpening": "The rain had come in from the west a little after noon, soft and grey and without hurry, and it had settled over Lincoln as if it meant to stay for the evening. It fell on the River Witham where the river ran dark between its banks below the lower town, and on Brayford Pool, where the water lay wide and still and the rain made a fine continual whispering across the whole of it. It fell on the roofs of the warehouses and the little houses of the lower streets, and on the long wet stones of the Strait, and on the tall stone arch of the Stonebow, where the Guildhall sat above the road with its windows dark and its flags hanging soft and heavy in the wet. It fell on Bailgate up above, and on the close about the Cathedral, and on the great towers themselves, which stood lost in the low cloud so that from the lower town you could not see the tops of them at all, only the pale wet bulk of the stone rising up into the grey.\n\nBy four o'clock the light was going. The sky over the city was the colour of old pewter, even and without a break, and the stone of the buildings had gone from its daytime honey to a darker, quieter brown. The lamplighters came along the lower streets with their poles and their little flames, and one by one the gas lamps came on, each throwing a round of soft gold down onto the wet cobbles.",
+    "metaDescription": "A clockmaker's workshop on Steep Hill in Lincoln: a rainy Victorian sleep story in one soft British voice, with rain on the panes and one gold lamp."
   },
   {
     "youtubeId": "-AM7-ot-mSQ",
@@ -665,7 +685,7 @@
     "night": 19,
     "slug": "harrogate-tea-room",
     "title": "Fall Asleep to Harrogate Tea Room",
-    "seoTitle": "Fall Asleep to Harrogate Tea Room | A Rainy Victorian Sleep Story | Soft British Voice & No Music",
+    "seoTitle": "The Tea Room off Montpellier Hill, Harrogate | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/5iCaTs0Y4CXfXtYwP94bEw",
     "published": "2026-11-12",
     "durationSeconds": 7794,
@@ -714,7 +734,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/harrogate-tea-room.webp"
+    "still": "/images/stills/harrogate-tea-room.webp",
+    "storyOpening": "The rain had begun a little after two o'clock, soft and fine and grey, drifting in over the town from the west, from the long brown moors beyond Pateley Bridge and the dales, and it had settled over Harrogate as if it had come to stay for the evening. It fell on the wide green of the Stray, where the grass was dark and heavy with it and the paths ran pale between the trees. It fell on the tall stone hotels along the hill, on their many chimneys and their long rows of windows, and on the little domed roof of the Royal Pump Room down at the bottom of the slope, where the water came up out of the ground smelling faintly of the old sulphur springs. It fell on Parliament Street and on the shops with their striped blinds rolled up, and on the cabs waiting at the kerb with their lamps already lit, and on the bare trees of the Valley Gardens, whose last brown leaves had come down a week ago and lay now in soft wet drifts along the edges of the walks.\n\nBy four o'clock the light was going. The sky over the town was the colour of a pewter plate, low and even and without a single break in it, and the stone of the buildings had gone from its daytime honey to a darker, quieter brown, the colour of strong tea. The lamplighter came along the hill with his pole over his shoulder and his small flame bobbing at the end of it, and one by one the gas lamps came on, each in its own little glass house on top of its iron post, each throwing a round of gold down onto the wet pavement.",
+    "metaDescription": "A quiet tea room off Montpellier Hill in Harrogate: a rainy Victorian sleep story in one soft British voice, with rain on the glass and one gold lamp."
   },
   {
     "youtubeId": "zgrV-BFDSo4",
@@ -722,7 +744,7 @@
     "night": 18,
     "slug": "bristol-harbour",
     "title": "A Rainy Night on Watch by Bristol's Floating Harbour",
-    "seoTitle": "A Rainy Night on Watch by Bristol's Floating Harbour | Victorian Sleep Story",
+    "seoTitle": "The Night-Watch Lodge by the Harbour, Bristol | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/4YhtbBTFQCWYbrPYW8D5gR",
     "published": "2026-11-10",
     "durationSeconds": 7421,
@@ -772,7 +794,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/bristol-harbour.webp"
+    "still": "/images/stills/bristol-harbour.webp",
+    "storyOpening": "The rain had come up the Avon in the early afternoon, grey and quiet, out of the west, and it had not changed since. It lay over the whole of Bristol. It lay over the steep roofs of Redcliffe and the long slate roofs of the warehouses, over the churches and the chapels and the little crowded courts, and over the tall spire of St Mary Redcliffe, which stood pale and patient above the water with its point lost in the low cloud. It fell on the hills of Clifton and on the green slopes above Hotwells, and it fell on the harbour itself, on the long still water that ran through the middle of the city between its quays, and it made no hurry about any of it. By four o'clock the light was already going. By half past four the lamplighters were out with their poles and their little flames, and the gas lamps along the quays came on one after another, each one a small gold globe in the wet, each one throwing its light down onto the cobbles in a wide soft ring.\n\nMr Samuel Prowse came down Prince Street a little before six, with his collar turned up and his hat pulled low, and a covered can of supper tucked under one arm. He was a broad, slow man of fifty or so, with a grey beard trimmed short and a face that the weather had worked on for a long time, and he walked as a man walks who has walked the same way every evening for many years and sees no reason to change it. His boots were good boots, oiled that morning by the fire at home, and the rain ran off them and did not come in.",
+    "metaDescription": "A night-watch lodge by the Floating Harbour in Bristol: a rainy Victorian sleep story in one soft British voice, with rain on the wet cobbles outside."
   },
   {
     "youtubeId": "ARwh2XHWZcM",
@@ -780,7 +804,7 @@
     "night": 17,
     "slug": "norwich-bindery",
     "title": "Fall Asleep to The Norwich Bindery",
-    "seoTitle": "Fall Asleep to The Norwich Bindery | A Rainy Victorian Sleep Story | Soft British Voice & No Music",
+    "seoTitle": "Bookbinder's Workshop off Elm Hill, Norwich | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/5dGeJ3CvPZETT5U6jns4iQ",
     "published": "2026-11-09",
     "durationSeconds": 7421,
@@ -830,7 +854,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/norwich-bindery.webp"
+    "still": "/images/stills/norwich-bindery.webp",
+    "storyOpening": "The rain had been falling over Norwich since the middle of the afternoon. It had come in quietly from the west, soft and grey, and it had not changed since. It lay over the whole of the city, over the roofs and the towers and the long wet streets, and it ran down into the River Wensum without any hurry at all. By four o'clock the light had begun to go. By half past four the lamplighters were out with their long poles, and the gas lamps came on one by one along the streets, earlier than usual, each one a small gold flower in the wet.\n\nMr Hale came down from Tombland with his collar turned up and his hat pulled low. The pavement there was broad and dark and shining. A carrier's cart went by slowly, the horse with its head down, the driver wrapped to the chin in sacking. Water ran in the gutter beside the kerb, quick and clear, carrying a single yellow leaf. Above the rooftops the cathedral spire stood pale in the dusk, its tip lost in the low cloud. He knew it was there. He had walked under it nearly every evening for twenty years.\n\nAt the corner he turned down into Elm Hill. Here the street narrowed and fell away before him towards the river, and the cobbles began. They were old cobbles, round and uneven, and the rain had polished every one of them so that the whole street shone like the back of a wet animal. He set his feet carefully. The cobbles of Elm Hill had never been in a hurry, and neither was he. The houses leaned together on either side, their upper storeys standing out a little over the street, their old timbers dark with the wet.",
+    "metaDescription": "A bookbinder's workshop off Elm Hill in Norwich: a rainy Victorian sleep story in one soft British voice, with rain on the cobbles and one gold lamp."
   },
   {
     "youtubeId": "N7NznF3N9p8",
@@ -838,7 +864,7 @@
     "night": 16,
     "slug": "dundee-lighthouse",
     "title": "The Dundee Lighthouse Keeper Who Trims the Lamp",
-    "seoTitle": "The Dundee Lighthouse Keeper Who Trims the Lamp | Victorian Sleep Story",
+    "seoTitle": "The Lighthouse at the Mouth of the Tay, Dundee | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/6rpHDevtHwlN8F1Eg3Mr9W",
     "published": "2026-11-05",
     "durationSeconds": 7421,
@@ -888,7 +914,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/dundee-lighthouse.webp"
+    "still": "/images/stills/dundee-lighthouse.webp",
+    "storyOpening": "The rain had been falling since late afternoon. Seen from the Law, it lay across the whole of Dundee, soft and steady, darkening the slate roofs and the long sheds along the waterfront. Mr Alasdair Reid stood for a moment on the upper road and watched it. The far mill chimneys of Dundee stood black against the low cloud, their tops lost in the weather. Smoke from the lower stacks drifted sideways and mixed with the rain until it was hard to tell one from the other. Below them the harbour lights were already fewer. Water ran in thin lines between the cobbles of the waterfront. A cart stood empty near the ferry pier, its shafts wet and shining. The ferry itself was tied and quiet, its ropes dark against the stone. On its rock Broughty Castle showed only one small window lit. The rest of the building was a darker shape against the darker sky. The fishermen’s cottages along the shore had closed their doors. Smoke rose from a few of the chimneys and was taken at once by the wind. Harbour-road lamps burned at intervals, their light lying in shallow pools on the wet stones. Townsfolk were going indoors. A woman crossed the road with a basket held close against her coat. A man stood in a doorway and looked out, then stepped back and shut the door. A dog settled somewhere by a hearth and did not bark. The smell of coal smoke hung low over the wet slates. Somewhere a shutter was fastened. Somewhere a child was called softly inside, and a door closed gently after.\n\nHe walked on past the last of the warehouses. Their doors were barred. Rain ran from the edges of the roofs in steady lines.",
+    "metaDescription": "A lighthouse at the mouth of the Tay below Dundee: a rainy Victorian sleep story in one soft British voice, with rain on the wet stone outside."
   },
   {
     "youtubeId": "hyxFoiaRdo4",
@@ -896,7 +924,7 @@
     "night": 15,
     "slug": "exeter-bookshop",
     "title": "A Rainy Night at the Bookshop by Exeter Cathedral",
-    "seoTitle": "A Rainy Night at the Bookshop by Exeter Cathedral | A Rainy Victorian Sleep Story",
+    "seoTitle": "The Bookshop by the Cathedral Close, Exeter | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/0Efda8WtXqrilrY7XrhqAv",
     "published": "2026-11-04",
     "durationSeconds": 7421,
@@ -962,7 +990,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": true,
-    "still": "/images/stills/exeter-bookshop.webp"
+    "still": "/images/stills/exeter-bookshop.webp",
+    "storyOpening": "Rain had been falling on Exeter since dusk, soft and steady, and now it was settling over the cathedral roofs for the night.\n\nIt was not a hard rain. It was the kind that comes in from the west over the Exe without any hurry and decides to stay until morning. It found the river first, the dark wet reaches under the bridges, and then it found the quay, and then it found the rooftops, the long rows of slate and the pale chimneys of the streets that climb toward the Cathedral, and then it found the streets, and the streets of Exeter were paved with stone that held the water in shallow sheets of grey and gold. Every lamp that still burned threw a long soft shape across the wet flags. Every closed shop front held a little of that light in its glass, broken into quiet pieces by the rain.\n\nNear the centre of the city the Cathedral stood dark and solid under its own towers, its west front wet, its niches holding small pools, its pigeons asleep somewhere under the stone with their heads tucked away. Beyond it the Close lay quiet under the rain, the grass dark, the paths shining, the iron gates holding their own beads of water along every bar. The rain ran along the gutters of the Close walls and dripped from the iron brackets where the day lamps had hung. Beyond the Close the High Street climbed and fell in soft wet stone, the shop fronts rising on either side, their windows mostly dark now, a few still gold where a late draper or chemist kept a lamp for another hour of work.",
+    "metaDescription": "A small bookshop near the cathedral close in Exeter: a rainy Victorian sleep story in one soft British voice, with rain on the cobbles outside."
   },
   {
     "youtubeId": "M4EjGAAjTLs",
@@ -970,7 +1000,7 @@
     "night": 14,
     "slug": "scarborough-bakehouse",
     "title": "Fall Asleep to Scarborough Bakehouse",
-    "seoTitle": "Fall Asleep to Scarborough Bakehouse | A Rainy Victorian Sleep Story | Soft British Voice & No Music",
+    "seoTitle": "The Bakehouse above Scarborough Harbour | Rainy Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/3WfNUByUJvEhNhxaYmUPjB",
     "published": "2026-11-02",
     "durationSeconds": 7201,
@@ -1035,7 +1065,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/scarborough-bakehouse.webp"
+    "still": "/images/stills/scarborough-bakehouse.webp",
+    "storyOpening": "Rain had been falling on Scarborough since the lamps were lit, soft and steady, and now it was settling over the old town and the harbour for the night.\n\nIt was not a hard rain. It came in from the sea without any hurry, the way the sea itself comes in on a calm night, a little at a time, and it seemed to have decided to stay until morning. It found the Castle headland first, the long dark shoulder of grass and old stone high above the town, and it laid itself over the broken walls and the wet turf and the path that winds up to the gate. Then it came down the slope towards the town, past the church of St Mary on its hill, over the quiet graves and the wet yew and the square tower, and then down again, roof by roof, into the narrow streets of the old town that tumble towards the harbour.\n\nThe streets of the old town were steep and close, and the rain ran down them in thin bright channels. It ran between the cobbles and along the gutters and under the doorsteps, and it gathered at the corners in small dark pools that held the lamplight like spilled honey. Every lamp that still burned threw a soft round shape onto the wet stones. Every shop window that was shuttered for the night held a faint gleam in the edge of its glass, and the gleam trembled whenever the rain came a little heavier and then grew still again when it eased.\n\nDown at Sandside the rain found the harbour.",
+    "metaDescription": "A bakehouse on Quay Street above the harbour at Scarborough: a rainy Victorian sleep story in one soft British voice, with warm oven light in the window."
   },
   {
     "youtubeId": "11CluMXY9II",
@@ -1043,7 +1075,7 @@
     "night": 13,
     "slug": "cambridge-tavern",
     "title": "A Rainy Night at the Red Boar Tavern in Cambridge",
-    "seoTitle": "A Rainy Night at the Red Boar Tavern in Cambridge | A Rainy Victorian Sleep Story",
+    "seoTitle": "The Tavern off Trumpington Street, Cambridge | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/4QrnxinPnEzys1LQgwIojH",
     "published": "2026-10-29",
     "durationSeconds": 7461,
@@ -1108,7 +1140,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/cambridge-tavern.webp"
+    "still": "/images/stills/cambridge-tavern.webp",
+    "storyOpening": "Rain had been falling on Cambridge since dusk, soft and steady, and now it was settling over Trumpington Street for the night.\n\nIt was not a hard rain. It was the kind that comes in over the fen country without any hurry and decides to stay until morning. It found the meadows first, the flat wet fields beyond the town, and then it found the river, the slow Cam moving dark under the bridges, and then it found the colleges, the long pale walls and the dark courts and the towers, and then it found the streets, and the streets of Cambridge were paved with stone that held the water in shallow sheets of grey and gold. Every lamp that still burned along Trumpington Street threw a long soft shape across the wet flags. Every closed shop front held a little of that light in its glass, broken into quiet pieces by the rain.\n\nNear Market Hill the rain found the stalls already taken down for the night, the empty spaces between the posts shining with water, and the great bulk of Great St Mary's standing dark and solid under the wet sky. Further along, King's Parade held its own quiet line of lamps, each circle full of slanting silver threads. Between the lamps the pavement fell into soft brown dark, and the dark was full of the sound of water finding its way between the stones, downhill, towards the river, as it had done on every wet night since the street was laid. A single bicycle leaned against a railing outside a closed bookshop, its wheels beaded with rain.",
+    "metaDescription": "A tavern just off Trumpington Street in Cambridge: a rainy Victorian sleep story in one soft British voice, with rain on the cobbles and one gold lamp."
   },
   {
     "youtubeId": "YURxcYRcmqE",
@@ -1116,7 +1150,7 @@
     "night": 12,
     "slug": "edinburgh-night-mail",
     "title": "A Rainy Night on the Night Mail at Edinburgh Waverley",
-    "seoTitle": "A Rainy Night on the Night Mail at Edinburgh Waverley | Victorian Sleep Story",
+    "seoTitle": "Night Mail Sorting Carriage at Edinburgh | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/0lkT2PAm8Dg8mtsT2F1CdM",
     "published": "2026-10-28",
     "durationSeconds": 7581,
@@ -1182,7 +1216,9 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/edinburgh-night-mail.webp"
+    "still": "/images/stills/edinburgh-night-mail.webp",
+    "storyOpening": "Rain had been falling on Edinburgh since dusk, soft and steady, and now it was settling over the Old Town roofs for the night.\n\nIt was not a hard rain. It was the kind that comes in from the Firth without any hurry and decides to stay until morning. It found the Castle Rock first, the dark wet stone rising above the city, and then it found the closes and the wynds, the steep black stairs and the tall lands of the High Street, and then it found the New Town, the long pale crescents and the quiet gardens, and then it found the streets, and the streets of Edinburgh were paved with stone that held the water in shallow sheets of grey and gold. Every lamp that still burned threw a long soft shape across the wet flags. Every closed shop front held a little of that light in its glass, broken into quiet pieces by the rain.\n\nThe Castle stood dark and solid on its rock, its walls wet, its ledges holding small pools, its pigeons asleep somewhere under the stone with their heads tucked away. Beyond it the Old Town climbed and fell in steep wet layers, and the rain fell into the closes and was taken down the gutters towards the Cowgate, as it had always been taken. You could smell the Firth when the wind turned that way, though tonight there was almost no wind at all. You could smell coal smoke from a thousand chimneys, pressed down by the wet air so that it hung low and soft over the roofs.",
+    "metaDescription": "The night mail sorting carriage at Edinburgh Waverley: a rainy Victorian sleep story in one soft British voice, with rain on the windows."
   },
   {
     "youtubeId": "Jo2RBNMht84",
@@ -1190,7 +1226,7 @@
     "night": 11,
     "slug": "whitby-lighthouse",
     "title": "Fall Asleep to The Whitby Lighthouse",
-    "seoTitle": "Fall Asleep to The Whitby Lighthouse | A Rainy Victorian Sleep Story | Soft British Voice & No Music",
+    "seoTitle": "The Lighthouse on the Pier at Whitby | Rainy Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-10-26",
     "durationSeconds": 7201,
@@ -1256,7 +1292,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/whitby-lighthouse.webp"
+    "still": "/images/stills/whitby-lighthouse.webp",
+    "storyOpening": "Rain had been falling on Whitby since dusk, soft and steady, and now it was settling over the harbour for the night.\n\nIt was not a hard rain. It was the kind that comes in from the North Sea without any hurry and decides to stay until morning. It found the cliffs first, the dark wet faces of the East Cliff and the West Cliff, and then it found the Abbey ruins on the hill, and then it found the rooftops of the old town, the long rows of slate and the pale chimneys above the yards, and then it found the harbour, and the harbour of Whitby was paved with stone that held the water in shallow sheets of grey and gold. Every lamp that still burned along the quays threw a long soft shape across the wet flags. Every closed shop front held a little of that light in its glass, broken into quiet pieces by the rain.\n\nNear the mouth of the River Esk the two piers reached out into the dark water, solid and patient under the weather, their stones dark and shining. The rain ran along the gutters of the pier walls and dripped from the iron brackets where the day lamps had hung. Beyond them the North Sea moved in long slow rolls, black and soft under the low cloud, taking the rain as it had taken rain for a thousand years. You could smell the salt when the wind turned that way, though tonight there was almost no wind at all. You could smell coal smoke from the houses stacked up the hillside, pressed down by the wet air so that it hung low and soft over the slips.",
+    "metaDescription": "A lighthouse on the pier at Whitby: a rainy Victorian sleep story in one soft British voice, with rain on the wet stone and one gold lamp in the window."
   },
   {
     "youtubeId": "mmyKG8BcfS0",
@@ -1264,7 +1302,7 @@
     "night": 10,
     "slug": "oxford-bookshop",
     "title": "A Rainy Night at the Counter in an Oxford Bookshop",
-    "seoTitle": "A Rainy Night at the Counter in an Oxford Bookshop | Victorian Sleep Story",
+    "seoTitle": "The Bookshop by the Covered Market, Oxford | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-10-22",
     "durationSeconds": 10801,
@@ -1330,7 +1368,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/oxford-bookshop.webp"
+    "still": "/images/stills/oxford-bookshop.webp",
+    "storyOpening": "Rain had been falling on Oxford since dusk, soft and steady, and now it was settling over the stone lanes for the night.\n\nIt was not a hard rain. It was the kind that comes in from the west over the meadows without any hurry and decides to stay until morning. It found the river first, the dark wet reaches of the Isis under the bridges, and then it found the meadows, and then it found the rooftops, the long rows of slate and the pale chimneys of the colleges, and then it found the streets, and the streets of Oxford were paved with stone that held the water in shallow sheets of grey and gold. Every lamp that still burned threw a long soft shape across the wet flags. Every closed shop front held a little of that light in its glass, broken into quiet pieces by the rain.\n\nNear the centre of the city the Covered Market stood dark and solid under its own roof, its gates shut for the night, its stalls put away, its butchers and fruiterers and clothiers gone home to their own fires. The rain ran along the gutters of its outer walls and dripped from the iron brackets where the day lamps had hung. Beyond it the High Street climbed and fell in soft wet stone, the college walls rising on either side like long quiet cliffs, their windows mostly dark now, a few still gold where a late scholar kept a lamp for another hour of reading. You could smell the river when the wind turned that way, though tonight there was almost no wind at all. You could smell coal smoke from a hundred chimneys, pressed down by the wet air so that it hung low and soft over the lanes.",
+    "metaDescription": "A small bookshop near the covered market in Oxford: a rainy Victorian sleep story in one soft British voice, with rain on the cobbles outside."
   },
   {
     "youtubeId": "th5gi17K7S8",
@@ -1338,7 +1378,7 @@
     "night": 9,
     "slug": "bath-night-mail",
     "title": "Fall Asleep to The Bath Night Mail",
-    "seoTitle": "Fall Asleep to The Bath Night Mail | A Rainy Victorian Sleep Story | Soft British Voice & No Music",
+    "seoTitle": "The Night Mail Sorting Carriage to Bath | Rainy Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-10-21",
     "durationSeconds": 10801,
@@ -1404,7 +1444,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/bath-night-mail.webp"
+    "still": "/images/stills/bath-night-mail.webp",
+    "storyOpening": "Rain had been falling on Bath since dusk, soft and steady, and now it was settling over the stone streets for the night.\n\nIt was not a hard rain. It was the kind that comes in from the west over the Mendips without any hurry and decides to stay until morning. It found the hills first, the dark wet slopes above the city, and then it found the rooftops, the long rows of slate and the pale chimneys of the crescents, and then it found the streets, and the streets of Bath were paved with stone that held the water in shallow sheets of grey and gold. Every lamp that still burned threw a long soft shape across the wet flags. Every closed shop front held a little of that light in its glass, broken into quiet pieces by the rain.\n\nThe Abbey stood dark and solid near the heart of the city, its towers wet, its ledges holding small pools, its pigeons asleep somewhere under the stone with their heads tucked away. Beyond it the river moved under the bridges, full and dark with the November rain, and the rain fell into it and was taken, and the Avon went on as it always had. You could smell the river when the wind turned that way, though tonight there was almost no wind at all. You could smell coal smoke from a hundred chimneys, pressed down by the wet air so that it hung low and soft over the streets.",
+    "metaDescription": "The night mail sorting carriage to Bath: a rainy Victorian sleep story in one soft British voice, with rain on the windows and lamps on the letters."
   },
   {
     "youtubeId": "pcn94723kXY",
@@ -1412,7 +1454,7 @@
     "night": 8,
     "slug": "york-coaching-inn",
     "title": "Fall Asleep to The York Coaching Inn",
-    "seoTitle": "Fall Asleep to The York Coaching Inn | A Rainy Victorian Sleep Story | Soft British Voice & No Music",
+    "seoTitle": "The Coaching Inn inside Micklegate Bar, York | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-10-19",
     "durationSeconds": 10801,
@@ -1477,7 +1519,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/york-coaching-inn.webp"
+    "still": "/images/stills/york-coaching-inn.webp",
+    "storyOpening": "Rain had been falling on York since late afternoon, soft and steady, and now it was settling over Micklegate for the night.\n\nIt was not a hard rain. It was the kind that arrives over the Vale of York without any fuss and decides to stay until morning. It came in from the west, over the dark fields and the low wet hedges, and it found the city walls first, the old stones of Micklegate Bar rising at the end of the street like a gateway into another century. The rain ran down the faces of the stone, into the grooves of the carving, along the ledges where pigeons slept with their heads tucked under their wings. Then it found the roofs inside the walls, slate and tile and the long dark lead of the Minster far off, and then it found the streets, and the streets of York were cobbled, so the rain had a great many small places to go.\n\nMicklegate ran down from the Bar towards the river, a broad old street of inns and shops and tall houses, and tonight it shone. Every cobble held a little pool. Every window that still had a lamp behind it threw a long gold shape across the wet stones, broken into pieces by the rain. The shops were shut. The shutters were drawn. A single cart stood empty against a wall, its shafts tilted up, the rain drumming gently on the canvas that covered its load. Somewhere a dog barked once, and then thought better of it, and was quiet.\n\nFurther down Micklegate, past the closed draper's and the dark window of the chemist, the rain found a row of tall houses with their steps swept clean and their iron railings beaded with water.",
+    "metaDescription": "A coaching inn just inside Micklegate Bar in York: a rainy Victorian sleep story in one soft British voice, on a wet November night."
   },
   {
     "youtubeId": "D9r5AdoTppg",
@@ -1485,7 +1529,7 @@
     "night": 7,
     "slug": "essex-tide-mill",
     "title": "A Rainy Night by the Range in an Essex Mill Kitchen",
-    "seoTitle": "A Rainy Night by the Range in an Essex Mill Kitchen | A Rainy Victorian Sleep Story",
+    "seoTitle": "The Tide Mill Kitchen on the Hythe, Ebbsworth | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-10-14",
     "durationSeconds": 7201,
@@ -1552,7 +1596,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/essex-tide-mill.webp"
+    "still": "/images/stills/essex-tide-mill.webp",
+    "storyOpening": "Rain had come up the estuary with the evening tide, and now it was falling softly on the little town of Ebbsworth.\n\nIt was not a hard rain. It was the kind that arrives late in the afternoon and decides, without any fuss, to stay the night. It came in from the grey mouth of the river, over the mud banks and the reed beds and the long low line of the sea wall, and it settled over the town the way a cloth settles over a basket of bread. The roofs took it first. Slate and old red tile, chimney pots and the lead of the church tower, the long roof of the corn exchange and the crooked little roofs of the cottages along the quay. Then the streets took it, and the streets of Ebbsworth were cobbled, so the rain had a great many small places to go.\n\nThe market had finished hours before. The stalls in the square had been folded and carried away, and the square was empty now except for the pump, the stone trough beside it, and a single cabbage leaf that someone had dropped and no one had wanted. The rain found the cabbage leaf and darkened it. The rain found the trough and dimpled the water in it, a thousand tiny rings opening and closing, opening and closing, never in any hurry. The lamps had been lit at five by the lamplighter, who had gone round with his pole and his little flame and his collar turned up, and now the lamps stood at their corners, each one holding a small circle of gold in the wet air, each circle full of slanting silver threads.\n\nDown from the square ran Sluice Street.",
+    "metaDescription": "A tide mill kitchen on the Hythe in Ebbsworth: a rainy Victorian sleep story in one soft British voice, with rain on the evening tide."
   },
   {
     "youtubeId": "9pOqV2toeZc",
@@ -1816,7 +1862,7 @@
     "night": 2,
     "slug": "lending-library",
     "title": "Fall Asleep to The Lending Library",
-    "seoTitle": "Fall Asleep to The Lending Library | A Rainy Victorian Sleep Story | Soft British Voice & No Music",
+    "seoTitle": "The Lending Library on Bell Lane, Saltwick-on-Stour",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-10-02",
     "durationSeconds": 7201,
@@ -1874,7 +1920,9 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/lending-library.webp"
+    "still": "/images/stills/lending-library.webp",
+    "storyOpening": "The rain had already decided the hour in Saltwick-on-Stour.\n\nIt came down Bell Lane without hurry. It filled the ruts between the cobbles. It found the windows of the parish lending library and stayed. The sound was steady. It did not lift itself up to be noticed. It did not fade in order to be missed. It was the rain of a late Thursday, and the town let it be.\n\nInside, a lamp stood on the counter. The chimney was faintly clouded. The flame was the colour of weak tea. It made a pool on the blotter. It made a pool on the wood. Past that pool the nearest spines took a little gold, and then the aisles went soft. The lamp did not try to do more. The room did not ask it to.\n\nMiss Ada Halley sat on the stool behind the counter. Her hands were in her lap. She had not begun the evening’s work. The work would keep. Rain moved on the panes. The flame held. She let her shoulders settle. Nothing in the day required her to stand just yet.\n\nThe air held the dry sweetness of old paper. A thread of heat came from the stove. Rain put a faint mineral scent on the frames. She knew these smells. They meant the library had reached its last hour and was not in trouble. She sat with them. Her eyes went to the glass, then to the flame, then to the quiet between.\n\nA cart passed in the lane. The wheels sounded slow, and then they were gone. After that the lane was only rain. The sign above the door read LENDING LIBRARY. The letters had softened at their edges, as paint does when it has been rained on for years.",
+    "metaDescription": "The lending library on Bell Lane in Saltwick-on-Stour: a rainy Victorian sleep story in one soft British voice, with rain on the windows."
   },
   {
     "youtubeId": "90yr1kCb8Qk",

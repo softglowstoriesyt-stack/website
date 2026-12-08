@@ -34,6 +34,8 @@ export type Episode = {
   opening: string | null;
   /** Script opening, 150–300 words. Empty until the real script is supplied. */
   storyOpening?: string | null;
+  /** Exact document title when a script supplies one. */
+  metaDescription?: string;
   /** Text-free still. The YouTube thumbnail is only for sharing. */
   still?: string | null;
   voiceFadesAt: string | null;
@@ -173,6 +175,7 @@ export function storyName(episode: Episode): string {
 }
 
 export function documentTitle(episode: Episode): string {
+  if (episode.seoTitle && episode.seoTitle !== episode.title) return episode.seoTitle;
   return `${episode.title} | Rain Sleep Story, Soft British Voice`;
 }
 
