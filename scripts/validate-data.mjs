@@ -67,4 +67,28 @@ try {
   console.warn(`Tonight warning: could not read the public channel RSS (${error.message}).`);
 }
 
+const lockPath = new URL("../src/data/slug-lock.json", import.meta.url);
+const lock = JSON.parse(readFileSync(lockPath, "utf8"));
+for (const episode of episodes) {
+  const locked = lock[episode.id];
+  if (!locked) throw new Error(`Slug lock is missing ${episode.id}. Published slugs stay put.`);
+  if (locked !== episode.slug) {
+    throw new Error(`Slug for ${episode.id} changed from ${locked} to ${episode.slug}. Published slugs stay put.`);
+  }
+}
+
+const nightSlugs = episodes.filter((episode) => episode.kind === "night").map((episode) => episode.slug);
+if (new Set(nightSlugs).size !== nightSlugs.length) throw new Error("Two nights share a slug");
+
+async function oembedPublic(id) {
+  const url = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}&format=json`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Video ${id} is not public (oEmbed ${response.status})`);
+}
+
+const videoIds = [...videos];
+for (let index = 0; index < videoIds.length; index += 6) {
+  await Promise.all(videoIds.slice(index, index + 6).map((id) => oembedPublic(id)));
+}
+
 console.log(`Catalogue ok: ${episodes.length} episodes, nights ${Math.min(...nights)}–${Math.max(...nights)}. Tonight is ${newest?.id}.`);

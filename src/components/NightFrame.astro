@@ -2,9 +2,10 @@
 interface Props {
   id: string;
   title: string;
+  poster?: string;
   timerDefault?: "0" | "30" | "60" | "90" | "end";
 }
-const { id, title, timerDefault = "0" } = Astro.props;
+const { id, title, poster, timerDefault = "0" } = Astro.props;
 const chips = [
   { value: "0", label: "Off" },
   { value: "30", label: "30 min" },
@@ -17,8 +18,9 @@ const watch = `https://www.youtube.com/watch?v=${id}`;
 
 <div class="listen">
   <div class="embed-frame" data-youtube={id}>
+    {poster && <img class="embed-poster" src={poster} alt="" width="1280" height="720" decoding="async" />}
     <iframe
-      src={`https://www.youtube-nocookie.com/embed/${id}`}
+      src={`https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1`}
       title={title}
       loading="lazy"
       allow="encrypted-media; picture-in-picture"

@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NightFrame from "../../components/NightFrame.astro";
-import { themeHubs, tonightEpisode, towns } from "../../lib/episodes";
+import { themeCount, tonightEpisode, townCount } from "../../lib/episodes";
 
 const tonight = tonightEpisode();
 const links = [
@@ -32,7 +32,7 @@ const crumbs = {
       <p class="kicker">A guide will sit here</p>
       <h2>How a night is read</h2>
       <p>
-        {towns.length} towns are on the map, and {themeHubs.length} themes. A guide will name one room, then leave you with the night.
+        {townCount()} towns, {themeCount()} themes. A guide will name one room, then leave you with the night.
       </p>
       <p class="quiet">Press play, lights down.</p>
       <NightFrame id={tonight.youtubeId} title={tonight.title} />

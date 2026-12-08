@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import AwakeStrip from "../components/AwakeStrip.astro";
+import NightCard from "../components/NightCard.astro";
 import NightFrame from "../components/NightFrame.astro";
 import ShareBar from "../components/ShareBar.astro";
 import {
@@ -17,6 +18,7 @@ import {
   siteLinks,
   spotifyHref,
   storyCard,
+  recentNights,
   subscribeHref,
   tonightEpisode,
   youtubeThumb,
@@ -24,6 +26,7 @@ import {
 } from "../lib/episodes";
 
 const tonight = tonightEpisode();
+const week = recentNights(tonight.slug, 3);
 const still = heroImage(tonight) || youtubeThumb(tonight);
 
 const description = tonight.summary;
@@ -104,7 +107,7 @@ const places = [
       <div class="cinema-sticky">
         <div class="cinema-stage" data-cinema-stage aria-hidden="true">
           <div class="cine-plate cine-far">
-            <img class="cine-still" src={still} alt="" width="1280" height="720" />
+            <img class="cine-still" src={still} alt="" width="1280" height="720" fetchpriority="high" decoding="sync" />
             <span class="cine-signglow"></span>
           </div>
           <div class="cine-plate cine-mid"></div>
@@ -134,6 +137,10 @@ const places = [
             <span class="cine-sub">Press play, lights down.</span>
           </p>
         </div>
+        <div class="cine-actions">
+          <button class="btn btn-gold" type="button" data-play-tonight>Play tonight's story</button>
+          <a class="cine-start" href="/start/">New here? Start here</a>
+        </div>
       </div>
       </div>
         <article id="tonight" class="panel tonight cinema-card" tabindex="-1" data-preview-root>
@@ -144,13 +151,14 @@ const places = [
       </div>
       <div class="tonight-media">
         <div class="still-frame">
-          <NightFrame id={tonight.youtubeId} title={tonight.title} />
+          <NightFrame id={tonight.youtubeId} title={tonight.title} poster={still} />
           <div class="rain-layer" aria-hidden="true"></div>
           <div class="rain-layer far" aria-hidden="true"></div>
           <div class="lamp-glow" aria-hidden="true"></div>
         </div>
         <p class="subscribe-row">
           <a class="btn btn-gold" href={subscribeHref()}>Subscribe on YouTube</a>
+          <span class="subscribe-note">New nights every Monday, Tuesday and Friday.</span>
         </p>
         <div class="preview-row">
           <button type="button" data-preview="30">Listen for 30 seconds</button>
@@ -170,14 +178,13 @@ const places = [
         </article>
     </div>
 
-    <section class="settle-cta" data-reveal>
-      <p class="kicker">When you are ready</p>
-      <h2>{tonight.title}</h2>
-      <p>One soft British voice, rain, and no music. The picture can stay where it is.</p>
-      <p class="settle-actions">
-        <a class="btn btn-gold" href="#tonight">Play tonight's story</a>
-        <a class="btn btn-gold" href={subscribeHref()}>Subscribe on YouTube</a>
-      </p>
+    <section class="related" data-reveal>
+      <div class="section-head">
+        <h2>Other nights this week</h2>
+      </div>
+      <ul class="grid">
+        {week.map((episode) => <NightCard episode={episode} />)}
+      </ul>
     </section>
 
     <section class="chooser" id="chooser" data-reveal>

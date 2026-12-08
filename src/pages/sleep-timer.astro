@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import NightFrame from "../components/NightFrame.astro";
-import { episodes, tonightEpisode } from "../lib/episodes";
+import { episodes, heroImage, tonightEpisode } from "../lib/episodes";
 
 const tonight = tonightEpisode();
 const compilations = episodes.filter((episode) => episode.kind === "compilation");
@@ -25,7 +25,7 @@ const crumbs = {
       On an iPhone it pauses, without a fade. The timer loads only after you choose a length.
     </p>
     <div class="panel listen-panel">
-      <NightFrame id={tonight.youtubeId} title={tonight.title} />
+      <NightFrame id={tonight.youtubeId} title={tonight.title} poster={heroImage(tonight)} />
     </div>
     <p class="voice-links">
       <a href={`/nights/${tonight.slug}/`}>Tonight</a>

@@ -76,7 +76,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/leeds-mill-watch.jpg"
+    "still": "/images/stills/leeds-mill-watch.webp"
   },
   {
     "youtubeId": "AgWMSoLG-cc",
@@ -152,7 +152,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/chester-rows-tavern.jpg"
+    "still": "/images/stills/chester-rows-tavern.webp"
   },
   {
     "youtubeId": "yLX3ItEvvVo",
@@ -225,7 +225,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": true,
-    "still": "/images/stills/rye-tea-room.jpg"
+    "still": "/images/stills/rye-tea-room.webp"
   },
   {
     "youtubeId": "98k2zBYgIws",
@@ -294,7 +294,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/durham-bakehouse.jpg"
+    "still": "/images/stills/durham-bakehouse.webp"
   },
   {
     "youtubeId": "craTruyo31w",
@@ -360,7 +360,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/haworth-snowed-in.jpg"
+    "still": "/images/stills/haworth-snowed-in.webp"
   },
   {
     "youtubeId": "B2sqmTYQoIw",
@@ -426,7 +426,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": true,
-    "still": "/images/stills/edinburgh-mail-at-berwick.jpg"
+    "still": "/images/stills/edinburgh-mail-at-berwick.webp"
   },
   {
     "youtubeId": "YgfBvbOAwFw",
@@ -484,7 +484,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/winchester-library.jpg"
+    "still": "/images/stills/winchester-library.webp"
   },
   {
     "youtubeId": "EBYLDaHQ_m8",
@@ -542,7 +542,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/plymouth-cabin.jpg"
+    "still": "/images/stills/plymouth-cabin.webp"
   },
   {
     "youtubeId": "TRUITuiTjyM",
@@ -600,7 +600,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/grasmere-cottage.jpg"
+    "still": "/images/stills/grasmere-cottage.webp"
   },
   {
     "youtubeId": "8ky6OkgxR1w",
@@ -657,7 +657,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/lincoln-clockmaker.jpg"
+    "still": "/images/stills/lincoln-clockmaker.webp"
   },
   {
     "youtubeId": "-AM7-ot-mSQ",
@@ -714,7 +714,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/harrogate-tea-room.jpg"
+    "still": "/images/stills/harrogate-tea-room.webp"
   },
   {
     "youtubeId": "zgrV-BFDSo4",
@@ -772,7 +772,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/bristol-harbour.jpg"
+    "still": "/images/stills/bristol-harbour.webp"
   },
   {
     "youtubeId": "ARwh2XHWZcM",
@@ -830,7 +830,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/norwich-bindery.jpg"
+    "still": "/images/stills/norwich-bindery.webp"
   },
   {
     "youtubeId": "N7NznF3N9p8",
@@ -888,7 +888,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/dundee-lighthouse.jpg"
+    "still": "/images/stills/dundee-lighthouse.webp"
   },
   {
     "youtubeId": "hyxFoiaRdo4",
@@ -962,7 +962,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": true,
-    "still": "/images/stills/exeter-bookshop.jpg"
+    "still": "/images/stills/exeter-bookshop.webp"
   },
   {
     "youtubeId": "M4EjGAAjTLs",
@@ -1035,7 +1035,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/scarborough-bakehouse.jpg"
+    "still": "/images/stills/scarborough-bakehouse.webp"
   },
   {
     "youtubeId": "11CluMXY9II",
@@ -1108,7 +1108,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/cambridge-tavern.jpg"
+    "still": "/images/stills/cambridge-tavern.webp"
   },
   {
     "youtubeId": "YURxcYRcmqE",
@@ -1182,7 +1182,7 @@
     "spotifyNote": "episode",
     "public": true,
     "featured": false,
-    "still": "/images/stills/edinburgh-night-mail.jpg"
+    "still": "/images/stills/edinburgh-night-mail.webp"
   },
   {
     "youtubeId": "Jo2RBNMht84",
@@ -1256,7 +1256,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/whitby-lighthouse.jpg"
+    "still": "/images/stills/whitby-lighthouse.webp"
   },
   {
     "youtubeId": "mmyKG8BcfS0",
@@ -1330,7 +1330,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/oxford-bookshop.jpg"
+    "still": "/images/stills/oxford-bookshop.webp"
   },
   {
     "youtubeId": "th5gi17K7S8",
@@ -1404,7 +1404,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/bath-night-mail.jpg"
+    "still": "/images/stills/bath-night-mail.webp"
   },
   {
     "youtubeId": "pcn94723kXY",
@@ -1477,7 +1477,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/york-coaching-inn.jpg"
+    "still": "/images/stills/york-coaching-inn.webp"
   },
   {
     "youtubeId": "D9r5AdoTppg",
@@ -1552,7 +1552,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/essex-tide-mill.jpg"
+    "still": "/images/stills/essex-tide-mill.webp"
   },
   {
     "youtubeId": "9pOqV2toeZc",
@@ -1618,7 +1618,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/glove-makers-window.jpg"
+    "still": "/images/stills/glove-makers-window.webp"
   },
   {
     "youtubeId": "Oznn-hMvpaQ",
@@ -1684,7 +1684,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/dyers-loft.jpg"
+    "still": "/images/stills/dyers-loft.webp"
   },
   {
     "youtubeId": "hYJWea2kXfs",
@@ -1746,7 +1746,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/gloucestershire-choir-vestry.jpg"
+    "still": "/images/stills/gloucestershire-choir-vestry.webp"
   },
   {
     "youtubeId": "I_vyi3voJR8",
@@ -1808,7 +1808,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/chandlers-back-room.jpg"
+    "still": "/images/stills/chandlers-back-room.webp"
   },
   {
     "youtubeId": "T9hFUi4TANc",
@@ -1874,7 +1874,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/lending-library.jpg"
+    "still": "/images/stills/lending-library.webp"
   },
   {
     "youtubeId": "90yr1kCb8Qk",
@@ -1921,7 +1921,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/rainy-victorian-rooms.jpg"
+    "still": "/images/stills/rainy-victorian-rooms.webp"
   },
   {
     "youtubeId": "9TcrtcSHO-s",
@@ -1969,7 +1969,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/nine-hours.jpg"
+    "still": "/images/stills/nine-hours.webp"
   },
   {
     "youtubeId": "-djUdS1BpTU",
@@ -1998,7 +1998,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-rye-christmas.jpg"
+    "still": "/images/stills/short-rye-christmas.webp"
   },
   {
     "youtubeId": "5jKdLotzrY8",
@@ -2027,7 +2027,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-durham-christmas.jpg"
+    "still": "/images/stills/short-durham-christmas.webp"
   },
   {
     "youtubeId": "3CSn8fkH62E",
@@ -2056,7 +2056,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-haworth-snow.jpg"
+    "still": "/images/stills/short-haworth-snow.webp"
   },
   {
     "youtubeId": "WVuT_GVTGVE",
@@ -2086,7 +2086,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-berwick.jpg"
+    "still": "/images/stills/short-berwick.webp"
   },
   {
     "youtubeId": "hVWSi69zPHI",
@@ -2116,7 +2116,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-winchester.jpg"
+    "still": "/images/stills/short-winchester.webp"
   },
   {
     "youtubeId": "GHHr9dxKRkM",
@@ -2145,7 +2145,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-harrogate.jpg"
+    "still": "/images/stills/short-harrogate.webp"
   },
   {
     "youtubeId": "AFs7CD3V-PQ",
@@ -2175,7 +2175,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-plymouth.jpg"
+    "still": "/images/stills/short-plymouth.webp"
   },
   {
     "youtubeId": "JYCmk-irYSU",
@@ -2205,7 +2205,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-bristol.jpg"
+    "still": "/images/stills/short-bristol.webp"
   },
   {
     "youtubeId": "MIy1iPGlgXs",
@@ -2234,7 +2234,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-norwich.jpg"
+    "still": "/images/stills/short-norwich.webp"
   },
   {
     "youtubeId": "aT2q6ImxBlA",
@@ -2263,67 +2263,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-scarborough.jpg"
-  },
-  {
-    "youtubeId": "S7J_8sHzIqQ",
-    "kind": "short",
-    "night": null,
-    "slug": "short-whitby-keeper",
-    "title": "Whitby Rain Sleep Story, the Keeper",
-    "seoTitle": "Whitby Rain Sleep Story, the Keeper",
-    "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
-    "published": "2026-10-30",
-    "durationSeconds": null,
-    "lengthLabel": "Short",
-    "themes": [
-      "rain",
-      "sea",
-      "short"
-    ],
-    "place": "Whitby",
-    "year": null,
-    "summary": "A quiet Whitby night, and a keeper who sleeps while the light speaks for him.",
-    "description": "A quiet Whitby night, and a keeper who sleeps while the light speaks for him.",
-    "opening": null,
-    "voiceFadesAt": null,
-    "chapters": [],
-    "id": "s03",
-    "fullNightId": "n11",
-    "spotifyNote": "show",
-    "public": true,
-    "featured": false,
-    "still": "/images/stills/short-whitby-keeper.jpg"
-  },
-  {
-    "youtubeId": "Qfg9qaTBiJ4",
-    "kind": "short",
-    "night": null,
-    "slug": "short-whitby-lantern-room",
-    "title": "Whitby Rain Sleep Story, the Lantern Room",
-    "seoTitle": "Whitby Rain Sleep Story, the Lantern Room",
-    "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
-    "published": "2026-10-29",
-    "durationSeconds": null,
-    "lengthLabel": "Short",
-    "themes": [
-      "rain",
-      "sea",
-      "short"
-    ],
-    "place": "Whitby",
-    "year": null,
-    "summary": "Up the stairs to the round room where the great light lives, rain on the glass.",
-    "description": "Up the stairs to the round room where the great light lives, rain on the glass.",
-    "opening": null,
-    "voiceFadesAt": null,
-    "chapters": [],
-    "id": "s02",
-    "fullNightId": "n11",
-    "spotifyNote": "show",
-    "public": true,
-    "featured": false,
-    "still": "/images/stills/short-whitby-lantern-room.jpg"
+    "still": "/images/stills/short-scarborough.webp"
   },
   {
     "youtubeId": "X4d8v2viMxk",
@@ -2353,6 +2293,6 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-whitby.jpg"
+    "still": "/images/stills/short-whitby.webp"
   }
 ]

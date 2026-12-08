@@ -1,5 +1,5 @@
-import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { join, extname } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const dist = join(root, "dist");
@@ -97,5 +97,22 @@ if (builtJs.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked i
 
 const draft = readFileSync(join(dist, "notes/a-lamp-and-the-rain/index.html"), "utf8");
 if (!draft.includes("noindex")) throw new Error("Draft note should be noindex");
+
+const imageRoot = join(root, "public", "images");
+const videoExt = new Set([".mp4", ".webm", ".mov", ".mkv"]);
+const imageExt = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"]);
+function walkImages(dir) {
+  for (const name of readdirSync(dir)) {
+    const file = join(dir, name);
+    if (statSync(file).isDirectory()) {
+      walkImages(file);
+      continue;
+    }
+    const ext = extname(name).toLowerCase();
+    if (videoExt.has(ext)) throw new Error(`Video in the repo: ${file}`);
+    if (imageExt.has(ext) && statSync(file).size > 200 * 1024) throw new Error(`${file} is over 200 KB`);
+  }
+}
+walkImages(imageRoot);
 
 console.log(`Dist ok: ${episodes.length} episode pages, Tonight is ${tonight.id}, draft kept out of the sitemap.`);

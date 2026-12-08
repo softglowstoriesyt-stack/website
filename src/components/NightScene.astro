@@ -9,6 +9,7 @@ const { image } = Astro.props;
   <div class="ns-layer ns-sky" style={`background-image:url('${image}')`}></div>
   <div class="ns-layer ns-far" style={`background-image:url('${image}')`}></div>
   <div class="ns-layer ns-near" style={`background-image:url('${image}')`}></div>
-  <div class="ns-fog"></div>
+  <img class="ns-fog-img" src="/images/fog.webp" alt="" width="960" height="540" decoding="async" />
+  <div class="ns-glow" aria-hidden="true"></div>
   <canvas class="ns-rain" data-rain-canvas aria-hidden="true"></canvas>
 </div>

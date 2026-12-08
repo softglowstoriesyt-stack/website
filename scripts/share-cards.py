@@ -173,6 +173,24 @@ def draw_story(still: Image.Image | None, title: str) -> Image.Image:
     return canvas
 
 
+def save_jpeg(image: Image.Image, path: Path, quality: int) -> None:
+    current = quality
+    while True:
+        image.save(path, "JPEG", quality=current, optimize=True, progressive=True)
+        if path.stat().st_size <= 200 * 1024 or current <= 42:
+            return
+        current -= 6
+
+
+def save_webp(image: Image.Image, path: Path) -> None:
+    quality = 72
+    while True:
+        image.save(path, "WEBP", quality=quality, method=6)
+        if path.stat().st_size <= 200 * 1024 or quality <= 42:
+            return
+        quality -= 8
+
+
 def main() -> None:
     from concurrent.futures import ThreadPoolExecutor
 
@@ -185,14 +203,17 @@ def main() -> None:
     def build(episode: dict) -> str:
         still = load_still(episode)
         slug = episode["slug"]
-        draw_og(still, episode["title"]).save(OUT / f"{slug}-og.jpg", "JPEG", quality=82, optimize=True, progressive=True)
-        draw_pin(still, episode["title"], episode.get("summary") or "").save(
-            OUT / f"{slug}-pin.jpg", "JPEG", quality=82, optimize=True, progressive=True
-        )
-        draw_story(still, episode["title"]).save(OUT / f"{slug}-story.jpg", "JPEG", quality=78, optimize=True, progressive=True)
+        save_jpeg(draw_og(still, episode["title"]), OUT / f"{slug}-og.jpg", 74)
+        save_jpeg(draw_pin(still, episode["title"], episode.get("summary") or ""), OUT / f"{slug}-pin.jpg", 74)
+        save_jpeg(draw_story(still, episode["title"]), OUT / f"{slug}-story.jpg", 70)
         if still:
-            text_free(still).save(stills / f"{slug}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
-            episode["still"] = f"/images/stills/{slug}.jpg"
+            plate = text_free(still)
+            webp = stills / f"{slug}.webp"
+            save_webp(plate, webp)
+            jpg = stills / f"{slug}.jpg"
+            if jpg.exists():
+                jpg.unlink()
+            episode["still"] = f"/images/stills/{slug}.webp"
         return slug
 
     with ThreadPoolExecutor(max_workers=8) as pool:
