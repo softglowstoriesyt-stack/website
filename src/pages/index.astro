@@ -93,9 +93,12 @@ const places = [
           <div class="cine-plate cine-mid"></div>
           <div class="cine-plate cine-near-left"></div>
           <div class="cine-plate cine-near-right"></div>
+          <div class="cine-rays" aria-hidden="true"></div>
           <div class="cine-mist"></div>
           <div class="rain-layer"></div>
           <div class="rain-layer far"></div>
+          <div class="rain-layer drift"></div>
+          <p class="cine-line">Rainy Victorian sleep stories. <span>Press play, lights down.</span></p>
         </div>
       </div>
       </div>
@@ -133,7 +136,17 @@ const places = [
         </article>
     </div>
 
-    <section class="chooser" id="chooser">
+    <section class="settle-cta" data-reveal>
+      <p class="kicker">When you are ready</p>
+      <h2>{tonight.title}</h2>
+      <p>One soft British voice, rain, and no music. The picture can stay where it is.</p>
+      <p class="settle-actions">
+        <a class="btn btn-gold" href="#tonight">Play tonight's story</a>
+        <a class="btn btn-gold" href={subscribeHref()}>Subscribe on YouTube</a>
+      </p>
+    </section>
+
+    <section class="chooser" id="chooser" data-reveal>
       <h2>Which town tonight?</h2>
       <div class="timer-chips" role="group" aria-label="Mood">
         {
@@ -149,6 +162,7 @@ const places = [
       <script id="chooser-data" type="application/json" set:html={JSON.stringify(chooser)}></script>
     </section>
 
+    <div data-reveal>
     <ShareBar
       title={tonight.title}
       url={shareUrl}
@@ -160,8 +174,11 @@ const places = [
       commentsUrl={`${youtubeWatchUrl(tonight.youtubeId)}#comments`}
       nativeLabel="Share tonight's story"
     />
+    </div>
 
+    <div data-reveal>
     <AwakeStrip />
+    </div>
 
     <nav class="paths" aria-label="Browse">
       <a class="path" href="/nights/#rain"><strong>Rain</strong><span>Tea rooms, libraries, bakehouses</span></a>

@@ -796,6 +796,11 @@ h1 {
   .awake-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .footer-top {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
 }
 
 .listen-tools label {
@@ -869,10 +874,59 @@ h1 {
 }
 
 .site-footer {
-  padding: 1.5rem 0 2.5rem;
-  color: var(--muted);
+  padding: 2.4rem 0 2.6rem;
+  color: #f6efe2;
   border-top: 1px solid var(--line);
-  margin-top: 2rem;
+  margin-top: 2.5rem;
+}
+
+.footer-top {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.footer-mark {
+  margin: 0.7rem 0 0.35rem;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--ink);
+}
+
+.footer-lead {
+  margin: 0;
+  max-width: 28rem;
+  color: #f3eadc;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 2rem;
+}
+
+.footer-cols p {
+  margin: 0 0 0.35rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-cols a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #f6efe2;
+  text-decoration: none;
+}
+
+.footer-cols a:hover {
+  color: var(--gold);
+}
+
+.footer-end {
+  margin: 1.2rem 0 0;
+  letter-spacing: 0.04em;
 }
 
 .footer-row {
@@ -1057,6 +1111,12 @@ html.lights-down .rain-hint {
   background-image: url("/images/rain-far.svg");
   background-size: 280px 440px;
   animation-duration: 14s;
+}
+
+.rain-layer.drift {
+  opacity: 0.18;
+  background-size: 140px 220px;
+  animation-duration: 7s;
 }
 
 .lamp-glow {
@@ -1316,8 +1376,15 @@ html.lights-down .rain-hint {
   .rain-layer,
   .lamp-glow,
   .starfield,
-  .cine-mist {
+  .cine-mist,
+  .cine-rays {
     animation: none !important;
+  }
+
+  html.can-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .cinema-track,
@@ -1486,6 +1553,42 @@ html.lights-down .rain-hint {
   background: radial-gradient(ellipse at center, rgba(228, 184, 106, 0.28), transparent 72%);
 }
 
+.cine-line {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 12%;
+  width: min(44rem, calc(100% - 3rem));
+  margin: 0;
+  transform: translate3d(-50%, calc(var(--p) * -4vh), 0);
+  opacity: calc(clamp(0, 1 - var(--p) * 1.7, 1));
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 5vw, 4.4rem);
+  line-height: 1.12;
+  color: #f4ecdf;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.62);
+  pointer-events: none;
+}
+
+.cine-line span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.58em;
+  font-style: italic;
+}
+
+.cine-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(104deg, transparent 46%, rgba(228, 184, 106, 0.09) 50%, transparent 55%),
+    linear-gradient(78deg, transparent 62%, rgba(244, 236, 223, 0.05) 66%, transparent 71%);
+  mix-blend-mode: screen;
+}
+
 .cine-mist {
   z-index: 4;
   inset: 0;
@@ -1512,6 +1615,49 @@ html.lights-down .rain-hint {
 
 .cinema-card:focus {
   outline: none;
+}
+
+.cinema-card .play,
+.cinema-card .btn-gold,
+.settle-cta .btn-gold {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px rgba(228, 184, 106, 0.4),
+    0 10px 28px rgba(228, 184, 106, 0.2);
+  transition: box-shadow 0.45s ease, background 0.45s ease;
+}
+
+.settle-cta {
+  margin-top: 2.2rem;
+  padding: 1.4rem 1.2rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: rgba(14, 22, 38, 0.72);
+}
+
+.settle-cta h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.settle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+
+html.can-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+html.can-reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
 }
 
 @media (max-width: 720px) {
@@ -1541,6 +1687,12 @@ html.lights-down .rain-hint {
 
   .cinema-stage {
     opacity: calc(1 - var(--p) * 0.8);
+  }
+
+  .cine-line {
+    bottom: 0.3rem;
+    width: calc(100% - 1.2rem);
+    font-size: 1.2rem;
   }
 
   .cinema-card {
@@ -1589,6 +1741,19 @@ html.cinema-static .cinema-card .still-frame .lamp-glow {
 @media (prefers-reduced-motion: no-preference) {
   html:not(.cinema-static) .cine-mist {
     animation: mist-drift 18s ease-in-out infinite alternate;
+  }
+
+  html:not(.cinema-static) .cine-rays {
+    animation: ray-drift 24s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ray-drift {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0.8;
   }
 }
 

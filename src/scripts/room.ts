@@ -569,6 +569,29 @@ function bindParallax() {
   );
 }
 
+function bindReveal() {
+  const nodes = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
+  if (!nodes.length) return;
+  const reduced =
+    document.documentElement.classList.contains("cinema-static") ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) {
+    nodes.forEach((node) => node.classList.add("is-in"));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+  );
+  nodes.forEach((node) => observer.observe(node));
+}
+
 function bindCopy() {
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
     if (button.dataset.bound === "1") return;
@@ -745,6 +768,7 @@ bindLights();
 document.querySelectorAll<HTMLElement>("[data-youtube]").forEach(bindPlayer);
 bindCatalogue();
 bindShare();
+bindReveal();
 bindCadence();
 bindChooser();
 bindTimerToggle();

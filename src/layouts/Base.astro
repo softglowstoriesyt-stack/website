@@ -64,6 +64,7 @@ const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
         var save = navigator.connection && navigator.connection.saveData;
         var low = navigator.deviceMemory && navigator.deviceMemory <= 2;
         if (reduce || save || low) document.documentElement.classList.add("cinema-static");
+        else document.documentElement.classList.add("can-reveal");
       } catch (e) {}
     </script>
     {ld && <script type="application/ld+json" set:html={ld} />}
