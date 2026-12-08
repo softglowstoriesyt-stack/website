@@ -43,9 +43,16 @@ function current(href: string) {
   <nav class="nav" aria-label="Primary">
     {
       items.map((item) => (
+        <>
         <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
           {item.label}
         </a>
+        {item.href === "/nights/" && (
+          <a class="nav-advent" data-advent-nav href="/advent/" aria-current={current("/advent/") ? "page" : undefined}>
+            Advent
+          </a>
+        )}
+        </>
       ))
     }
   </nav>

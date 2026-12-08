@@ -134,6 +134,18 @@ if (duration) video.duration = duration;
         <div class="cine-actions">
           <button class="btn btn-gold" type="button" data-play-tonight>Play tonight's story</button>
           <a class="cine-start" href="/start/">New here? Start here</a>
+          <a class="advent-promo" data-advent-promo href="/advent/">The advent calendar</a>
+          <script is:inline>
+            (function () {
+              var link = document.querySelector("[data-advent-promo]");
+              if (!link) return;
+              var day = Number(document.documentElement.getAttribute("data-december-day") || "0");
+              if (day >= 1 && day <= 24) {
+                link.textContent = "Advent · Door " + day + " tonight";
+                link.setAttribute("href", "/advent/#door-" + day);
+              }
+            })();
+          </script>
         </div>
       </div>
       </div>
