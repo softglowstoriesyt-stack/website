@@ -287,6 +287,7 @@ main {
   display: flex;
   flex-wrap: nowrap;
   gap: 0.1rem 0.85rem;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1330,6 +1331,16 @@ html.lights-down .rain-hint {
     padding-top: 5.15rem;
   }
 
+  .nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    row-gap: 0;
+  }
+
+  .cine-line {
+    font-size: clamp(1.55rem, 7.2vw, 2.1rem);
+  }
+
   .brand,
   .lights,
   .nav a {
@@ -1486,6 +1497,7 @@ html.lights-down .rain-hint {
 .recommend-text {
   color: var(--muted);
   max-width: 40rem;
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1733,6 +1745,7 @@ html.lights-down .rain-hint {
   min-height: 220px;
   margin: 0 -1rem 1rem;
   overflow: hidden;
+  overflow: clip;
   border-radius: 1rem;
   background: #1b1d27;
 }

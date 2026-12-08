@@ -9,6 +9,7 @@ const cname = readFileSync(join(dist, "CNAME"), "utf8").trim();
 if (cname !== "softglowstories.com") {
   throw new Error(`CNAME is ${JSON.stringify(cname)}, expected softglowstories.com`);
 }
+if (!existsSync(join(dist, ".nojekyll"))) throw new Error("dist is missing .nojekyll");
 
 const robots = readFileSync(join(dist, "robots.txt"), "utf8");
 if (!robots.includes("Sitemap: https://softglowstories.com/sitemap-index.xml")) {
