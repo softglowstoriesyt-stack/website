@@ -423,7 +423,7 @@ function bindLights() {
     if (!document.documentElement.classList.contains("lights-down")) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
-    if (target.closest("[data-lights]") || target.closest(".listen") || target.closest("iframe")) return;
+    if (target.closest("[data-lights]") || target.closest("[data-rain]") || target.closest(".listen") || target.closest("iframe")) return;
     setDown(false);
   });
 }
@@ -649,6 +649,11 @@ function bindRain() {
     }
   })();
   button.setAttribute("aria-pressed", saved ? "true" : "false");
+  if (saved) {
+    button.setAttribute("aria-label", "Turn the soft rain off");
+    const savedText = button.querySelector(".tool-label");
+    if (savedText) savedText.textContent = "Rain off";
+  }
 
   const stop = () => {
     try {
@@ -693,6 +698,10 @@ function bindRain() {
 
   const setOn = (on: boolean) => {
     button.setAttribute("aria-pressed", on ? "true" : "false");
+    const rainLabel = on ? "Rain off" : "Soft rain";
+    button.setAttribute("aria-label", on ? "Turn the soft rain off" : "Soft rain while you read");
+    const rainText = button.querySelector(".tool-label");
+    if (rainText) rainText.textContent = rainLabel;
     try {
       localStorage.setItem(key, on ? "on" : "off");
     } catch {
