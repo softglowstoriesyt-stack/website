@@ -16,7 +16,10 @@ export const ANALYTICS_TOKEN = "";
  * MAILERLITE_FORM_ACTION is the embedded form's POST address.
  */
 export const EMAIL_PROVIDER = "mailerlite" as "" | "mailerlite";
-export const MAILERLITE_FORM_ACTION = "";
+export const MAILERLITE_FORM_ACTION =
+  "https://assets.mailerlite.com/jsonp/2856062/forms/206309390293140876/subscribe";
+/** Google reCAPTCHA v2 checkbox used by this MailerLite form. */
+export const MAILERLITE_RECAPTCHA_SITE_KEY = "6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD";
 
 export function signupEnabled(): boolean {
   return EMAIL_PROVIDER === "mailerlite" && MAILERLITE_FORM_ACTION.trim() !== "";

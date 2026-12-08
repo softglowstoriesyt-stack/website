@@ -2022,6 +2022,31 @@ html.js .embed-frame:not(.is-ready) iframe {
   padding: 0.6rem 1rem;
 }
 
+.signup-captcha {
+  margin-top: 0.85rem;
+}
+
+.signup-captcha[hidden] {
+  display: none;
+}
+
+.signup-status {
+  margin: 0.8rem 0 0;
+  max-width: 36rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.signup-status.is-error {
+  color: var(--gold);
+}
+
+.signup.is-done .signup-row,
+.signup.is-done .signup-captcha {
+  display: none;
+}
+
 .signup-consent {
   margin: 0.7rem 0 0;
   max-width: 36rem;
