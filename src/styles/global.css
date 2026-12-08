@@ -467,6 +467,24 @@ h1 {
   font-weight: 650;
 }
 
+.miss-lamp {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.8rem;
+}
+
+.miss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.miss .btn:not(.btn-gold) {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
 .btn-gold:hover {
   color: var(--gold-ink);
   background: #f0cb86;

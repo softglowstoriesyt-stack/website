@@ -3,7 +3,7 @@ import "../styles/global.css";
 import Sky from "../components/Sky.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { siteLinks } from "../lib/episodes";
+import { ANALYTICS_PROVIDER, ANALYTICS_TOKEN } from "../config";
 
 interface Props {
   title: string;
@@ -25,7 +25,9 @@ const imageHeight = youtubeStill ? "720" : "630";
 const fullTitle = documentTitle ?? (title === "Soft Glow Stories" ? "Soft Glow Stories · Rainy Victorian sleep stories" : `${title} · Soft Glow Stories`);
 const metaDescription = description.trim() || "Rainy Victorian sleep stories. One soft British voice, and no music.";
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
-const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
+const analyticsProvider = ANALYTICS_PROVIDER;
+const analyticsToken = ANALYTICS_TOKEN.trim();
+const analyticsOn = analyticsProvider !== "" && analyticsToken !== "";
 ---
 
 <!doctype html>
@@ -58,13 +60,14 @@ const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     {Astro.url.pathname === "/" && (
       <>
         <link rel="preload" as="image" href="/images/street/street-960.avif" type="image/avif" media="(max-width: 1099px)" fetchpriority="high" />
         <link rel="preload" as="image" href="/images/street/street-1280.avif" type="image/avif" media="(min-width: 1100px)" fetchpriority="high" />
       </>
     )}
-    <link rel="apple-touch-icon" href="/images/mark.jpg" />
     <link rel="preload" href="/fonts/libre-caslon-text-400.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       try {
@@ -78,12 +81,22 @@ const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
     </script>
     {ld && <script type="application/ld+json" set:html={ld} />}
     {
-      goatcounter && (
+      analyticsOn && analyticsProvider === "goatcounter" && (
         <script
           is:inline
           async
-          data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}
+          data-goatcounter={`https://${analyticsToken}.goatcounter.com/count`}
           src="https://gc.zgo.at/count.js"
+        />
+      )
+    }
+    {
+      analyticsOn && analyticsProvider === "cloudflare" && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
         />
       )
     }
