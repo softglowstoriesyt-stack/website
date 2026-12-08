@@ -1,5 +1,5 @@
 ---
-import LiteYouTube from "./LiteYouTube.astro";
+import NightFrame from "./NightFrame.astro";
 import { episodes, siteLinks } from "../lib/episodes";
 
 const nine = episodes.find((episode) => episode.id === "c9");
@@ -13,11 +13,11 @@ if (!nine || !eight) throw new Error("Long compilations are missing");
   <div class="awake-grid">
     <div>
       <h3>Nine hours</h3>
-      <LiteYouTube id={nine.youtubeId} title={nine.seoTitle} playLabel="Play" timerDefault="end" />
+      <NightFrame id={nine.youtubeId} title={nine.title} timerDefault="end" />
     </div>
     <div>
       <h3>Eight hours</h3>
-      <LiteYouTube id={eight.youtubeId} title={eight.seoTitle} playLabel="Play" timerDefault="end" />
+      <NightFrame id={eight.youtubeId} title={eight.title} timerDefault="end" />
     </div>
   </div>
   <p class="voice-links"><a href={siteLinks.playAll}>Play all nights</a></p>

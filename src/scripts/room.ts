@@ -74,8 +74,177 @@ function fadeThenPause(player: Player, fadeMs = 30_000) {
   }, every);
 }
 
+function silenceReadingRain() {
+  const button = document.querySelector<HTMLButtonElement>("[data-rain]");
+  if (button?.getAttribute("aria-pressed") === "true") button.click();
+}
+
+function bindExistingFrame(embed: HTMLElement, iframe: HTMLIFrameElement) {
+  if (embed.dataset.ready === "1") return;
+  embed.dataset.ready = "1";
+  const root = embed.closest<HTMLElement>(".listen") ?? embed;
+  const status = root.querySelector<HTMLElement>("[data-timer-status]");
+  let timerId = 0;
+  let endWatch = 0;
+  let player: Player | undefined;
+  let starting: Promise<void> | null = null;
+
+  const choice = () =>
+    root.querySelector<HTMLButtonElement>("[data-timer-value][aria-pressed='true']")?.dataset.timerValue || "0";
+
+  const clearTimer = () => {
+    if (timerId) window.clearTimeout(timerId);
+    if (endWatch) window.clearInterval(endWatch);
+    timerId = 0;
+    endWatch = 0;
+  };
+
+  const writeStatus = () => {
+    if (!status) return;
+    const mode = choice();
+    if (mode === "0") {
+      status.textContent = "";
+      return;
+    }
+    if (mode === "end") {
+      status.textContent = iosLike()
+        ? "Pauses when the story ends."
+        : "Eases down, then pauses, when the story ends.";
+      return;
+    }
+    status.textContent = iosLike()
+      ? `Pauses after ${mode} minutes.`
+      : `Eases down, then pauses, after ${mode} minutes.`;
+  };
+
+  const watchEnd = () => {
+    endWatch = window.setInterval(() => {
+      if (!player) return;
+      let duration = 0;
+      let current = 0;
+      try {
+        duration = player.getDuration();
+        current = player.getCurrentTime();
+      } catch {
+        return;
+      }
+      if (!duration || duration < 5) return;
+      const pauseAt = Math.max(0, duration - 90);
+      if (current >= pauseAt) {
+        window.clearInterval(endWatch);
+        endWatch = 0;
+        try {
+          player.pauseVideo();
+        } catch {
+          /* already stopped */
+        }
+        return;
+      }
+      const fadeAt = Math.max(0, pauseAt - 30);
+      if (!iosLike() && current >= fadeAt) {
+        const span = Math.max(1, pauseAt - fadeAt);
+        const volume = Math.round(100 * (1 - (current - fadeAt) / span));
+        try {
+          player.unMute();
+          player.setVolume(Math.max(0, volume));
+        } catch {
+          /* pause still happens */
+        }
+      }
+    }, 1000);
+  };
+
+  const schedule = () => {
+    clearTimer();
+    const previewSeconds = Number(embed.dataset.previewSeconds || 0);
+    if (previewSeconds && player) {
+      if (status) status.textContent = "Thirty seconds, then it pauses.";
+      const fadeMs = iosLike() ? 0 : 4_000;
+      timerId = window.setTimeout(() => {
+        if (!player) return;
+        if (iosLike()) player.pauseVideo();
+        else fadeThenPause(player, 4_000);
+      }, Math.max(0, previewSeconds * 1000 - fadeMs));
+      return;
+    }
+    writeStatus();
+    if (!player) return;
+    const mode = choice();
+    if (mode === "0") return;
+    if (mode === "end") {
+      watchEnd();
+      return;
+    }
+    const minutes = Number(mode);
+    if (!minutes) return;
+    const fadeMs = iosLike() ? 0 : 30_000;
+    timerId = window.setTimeout(() => {
+      if (!player) return;
+      if (iosLike()) player.pauseVideo();
+      else fadeThenPause(player, 30_000);
+    }, waitMs(minutes, fadeMs));
+  };
+
+  const ensurePlayer = () => {
+    if (player) return Promise.resolve();
+    if (starting) return starting;
+    starting = (async () => {
+      silenceReadingRain();
+      const src = new URL(iframe.src, location.href);
+      if (src.searchParams.get("enablejsapi") !== "1") {
+        src.searchParams.set("enablejsapi", "1");
+        iframe.src = src.toString();
+      }
+      await loadApi();
+      await new Promise<void>((resolve) => {
+        player = new window.YT!.Player(iframe, {
+          events: {
+            onReady: (event: PlayerEvent) => {
+              player = event.target;
+              (embed as HTMLElement & { __sgsPlayer?: Player }).__sgsPlayer = event.target;
+              resolve();
+            },
+          },
+        });
+      });
+    })();
+    return starting;
+  };
+
+  root.querySelectorAll<HTMLButtonElement>("[data-timer-value]").forEach((chip) => {
+    chip.addEventListener("click", async () => {
+      root.querySelectorAll<HTMLButtonElement>("[data-timer-value]").forEach((other) => {
+        other.setAttribute("aria-pressed", other === chip ? "true" : "false");
+      });
+      if (choice() !== "0") await ensurePlayer();
+      schedule();
+    });
+  });
+  embed.addEventListener("sgs-preview", async () => {
+    await ensurePlayer();
+    try {
+      player?.seekTo(0, true);
+      player?.setVolume(100);
+      player?.playVideo();
+    } catch {
+      /* ready handler still schedules */
+    }
+    schedule();
+  });
+  writeStatus();
+}
+
+function waitMs(minutes: number, fadeMs: number) {
+  return Math.max(0, minutes * 60_000 - fadeMs);
+}
+
 function bindPlayer(embed: HTMLElement) {
   if (embed.dataset.ready === "1") return;
+  const existing = embed.querySelector("iframe");
+  if (existing) {
+    bindExistingFrame(embed, existing);
+    return;
+  }
   const button = embed.querySelector("button");
   if (!button) return;
   embed.dataset.ready = "1";
@@ -445,7 +614,7 @@ function bindPreview() {
         embed.dispatchEvent(new Event("sgs-reschedule"));
         return;
       }
-      embed.querySelector<HTMLButtonElement>("button.play")?.click();
+      embed.dispatchEvent(new Event("sgs-preview"));
     });
   });
   document.querySelectorAll<HTMLButtonElement>("[data-keep-listening]").forEach((button) => {
@@ -567,6 +736,81 @@ function bindParallax() {
     },
     { passive: true },
   );
+}
+
+function bindHeader() {
+  const apply = () => {
+    document.documentElement.classList.toggle("header-solid", window.scrollY > 36);
+    document.querySelectorAll<HTMLElement>("[data-night-scene]").forEach((scene) => {
+      const rect = scene.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (120 - rect.top) / (rect.height || 1)));
+      scene.style.setProperty("--p", progress.toFixed(3));
+    });
+  };
+  apply();
+  window.addEventListener("scroll", apply, { passive: true });
+  window.addEventListener("blur", () => {
+    if (document.activeElement instanceof HTMLIFrameElement) silenceReadingRain();
+  });
+}
+
+function bindCanvasRain() {
+  if (document.documentElement.classList.contains("cinema-static")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll<HTMLCanvasElement>("[data-rain-canvas]").forEach((canvas) => {
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    const drops = Array.from({ length: 90 }, (_, index) => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: index % 4 === 0 ? 1.6 : 0.7,
+      splash: 0,
+    }));
+    let running = false;
+    let last = 0;
+    const draw = (time: number) => {
+      if (!running) return;
+      if (time - last < 16) {
+        requestAnimationFrame(draw);
+        return;
+      }
+      last = time;
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width));
+      const height = Math.max(1, Math.round(rect.height));
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      context.clearRect(0, 0, width, height);
+      for (const drop of drops) {
+        drop.y += 0.004 * drop.z;
+        if (drop.y > 0.78) {
+          drop.splash = 6;
+          drop.y = Math.random() * 0.2;
+          drop.x = Math.random();
+        }
+        context.strokeStyle = `rgba(241, 227, 200, ${0.15 + drop.z * 0.12})`;
+        context.lineWidth = drop.z;
+        context.beginPath();
+        context.moveTo(drop.x * width, drop.y * height);
+        context.lineTo(drop.x * width - drop.z, drop.y * height + 8 * drop.z);
+        context.stroke();
+        if (drop.splash > 0) {
+          context.globalAlpha = drop.splash / 8;
+          context.beginPath();
+          context.ellipse(drop.x * width, height * 0.78, 3 * drop.z, 1.2, 0, 0, Math.PI * 2);
+          context.stroke();
+          context.globalAlpha = 1;
+          drop.splash -= 1;
+        }
+      }
+      requestAnimationFrame(draw);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      running = entry.isIntersecting;
+      if (running) requestAnimationFrame(draw);
+    });
+    observer.observe(canvas);
+  });
 }
 
 function bindReveal() {
@@ -774,3 +1018,5 @@ bindChooser();
 bindTimerToggle();
 bindCinema();
 bindDepth();
+bindHeader();
+bindCanvasRain();

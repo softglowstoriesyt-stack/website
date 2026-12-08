@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AwakeStrip from "../../components/AwakeStrip.astro";
-import LiteYouTube from "../../components/LiteYouTube.astro";
+import NightFrame from "../../components/NightFrame.astro";
+import NightScene from "../../components/NightScene.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import NightCard from "../../components/NightCard.astro";
 import {
@@ -9,6 +10,10 @@ import {
   documentTitle,
   episodeById,
   episodes,
+  neighbours,
+  nightsInTown,
+  themesFor,
+  townFor,
   formatDate,
   heroImage,
   isoDuration,
@@ -53,12 +58,13 @@ const videoLd: Record<string, unknown> = {
   description: episode.summary,
   thumbnailUrl: thumb,
   uploadDate: episode.published,
-  embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeId}`,
+  embedUrl: `https://www.youtube.com/embed/${episode.youtubeId}`,
   contentUrl: youtubeWatchUrl(episode.youtubeId),
   url: pageUrl,
   inLanguage: "en-GB",
   publisher: { "@type": "Organization", name: "Soft Glow Stories" },
 };
+videoLd.uploadDate = episode.publishedAt ?? `${episode.published}T00:30:00+00:00`;
 const duration = isoDuration(episode.durationSeconds);
 if (duration) videoLd.duration = duration;
 
@@ -94,6 +100,10 @@ const opening = storyParagraphs(episode);
 const shareLabel = "Share this story";
 const spotify = spotifyHref(episode);
 
+const town = townFor(episode);
+const themeLinks = themesFor(episode);
+const { prev, next } = neighbours(episode);
+const fromTown = nightsInTown(town?.slug ?? "").filter((item) => item.slug !== episode.slug).slice(0, 3);
 const themeLine = episode.themes
   .filter((theme) => theme !== "short")
   .map((theme) => themeLabels[theme] ?? theme)
@@ -109,7 +119,16 @@ const themeLine = episode.themes
   jsonLd={jsonLd}
 >
   <article class="wrap">
-    <p class="crumbs"><a href="/">Tonight</a> / <a href="/nights/">All nights</a> / {kindLabel(episode)}</p>
+    <NightScene image={thumb} />
+    <p class="crumbs">
+      <a href="/">Tonight</a> / <a href="/nights/">All nights</a>
+      {town && (
+        <>
+          {" "}/ <a href={`/places/${town.slug}/`}>{town.name}</a>
+        </>
+      )}
+      {" "}/ {kindLabel(episode)}
+    </p>
     <header class="page-intro">
       <p class="kicker">
         {kindLabel(episode)}
@@ -127,16 +146,16 @@ const themeLine = episode.themes
 
     <section class="story panel settle">
       <h2>Before you settle in</h2>
-      <p>Set the phone face down. Keep the volume low, so the voice stays quiet. A lamp is enough. You do not need to watch.</p>
+      <p>
+        {episode.settle ||
+          `${episode.place ?? "This room"}${episode.year ? `, ${episode.year}` : ""}. ${episode.summary} Set the phone face down. A lamp is enough.`}
+      </p>
     </section>
 
     <div class="panel listen-panel">
-      <LiteYouTube
+      <NightFrame
         id={episode.youtubeId}
         title={episode.title}
-        playLabel="Play"
-        poster={heroImage(episode)}
-        depth
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
       />
       <p class="subscribe-row">
@@ -174,7 +193,7 @@ const themeLine = episode.themes
 
     {
       opening.length > 0 && (
-        <section class="story panel">
+        <section class="story reading">
           <h2>The night begins</h2>
           {opening.map((paragraph) => <p class="opening">{paragraph}</p>)}
         </section>
@@ -219,6 +238,25 @@ const themeLine = episode.themes
       )
     }
 
+    <nav class="hub-links" aria-label="More of this night">
+      {themeLinks.map((theme) => <a href={`/themes/${theme.slug}/`}>{theme.name}</a>)}
+      {prev && <a href={`/nights/${prev.slug}/`}>Previous night</a>}
+      {next && <a href={`/nights/${next.slug}/`}>Next night</a>}
+    </nav>
+    {
+      fromTown.length > 0 && town && (
+        <p class="voice-note">
+          More from {town.name}:{" "}
+          {fromTown.map((item, index) => (
+            <>
+              {index > 0 ? ", " : ""}
+              <a href={`/nights/${item.slug}/`}>{item.title}</a>
+            </>
+          ))}
+        </p>
+      )
+    }
+    <p class="voice-note">Listen only when it is safe to fall asleep.</p>
     <AwakeStrip />
   </article>
 </Base>

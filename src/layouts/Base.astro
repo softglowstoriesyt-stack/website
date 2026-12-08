@@ -36,8 +36,8 @@ const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical.href} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#0b1220" />
+    {noindex ? <meta name="robots" content="noindex, follow, max-image-preview:large" /> : <meta name="robots" content="max-image-preview:large" />}
+    <meta name="theme-color" content="#1B1D27" />
     <meta property="og:site_name" content="Soft Glow Stories" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
@@ -79,7 +79,7 @@ const goatcounter = siteLinks.analytics?.goatcounter?.trim() ?? "";
       )
     }
   </head>
-  <body>
+  <body class={Astro.url.pathname === "/" ? "page-home" : undefined}>
     <a class="skip" href="#content">Skip to the story</a>
     <Sky />
     <div class="shell">

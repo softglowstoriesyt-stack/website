@@ -10,7 +10,7 @@ const layerB = [
 
 function shadow(points: number[][]) {
   return points
-    .map(([x, y], index) => `${x}vw ${y}vh 0 ${index % 4 === 0 ? "1.5px" : "1px"} rgba(244, 236, 223, 0.95)`)
+    .map(([x, y], index) => `${x}vw ${y}vh 0 ${index % 5 === 0 ? "1.5px" : "1px"} rgba(241, 227, 200, 0.85)`)
     .join(", ");
 }
 ---

@@ -39,8 +39,32 @@ for (const episode of episodes) {
   }
 }
 
-for (let night = 2; night <= 27; night += 1) {
+for (let night = 2; night <= 29; night += 1) {
   if (!nights.has(night)) throw new Error(`Missing night ${night}`);
 }
 
-console.log(`Catalogue ok: ${episodes.length} episodes, nights ${Math.min(...nights)}–${Math.max(...nights)}.`);
+const publicNights = episodes.filter((episode) => episode.kind === "night" && episode.public !== false);
+const newest = [...publicNights].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : (b.night ?? 0) - (a.night ?? 0)))[0];
+if (newest?.youtubeId !== "AgWMSoLG-cc") {
+  console.warn(`Tonight warning: newest public long night in the catalogue is ${newest?.id} ${newest?.title}, expected N29 Chester.`);
+}
+
+try {
+  const rss = await fetch("https://www.youtube.com/feeds/videos.xml?channel_id=UC57F4xOqI6JLolRMlJl4HAA");
+  if (rss.ok) {
+    const xml = await rss.text();
+    const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((match) => {
+      const id = match[1].match(/<yt:videoId>(.*?)<\/yt:videoId>/)?.[1] ?? "";
+      const title = match[1].match(/<title>(.*?)<\/title>/)?.[1] ?? "";
+      return { id, title };
+    });
+    const long = entries.find((entry) => /Victorian Sleep Story/i.test(entry.title) && !/hours|compilation/i.test(entry.title));
+    if (long && !videos.has(long.id)) {
+      console.warn(`Tonight warning: public long night ${long.id} is not in the catalogue (${long.title}).`);
+    }
+  }
+} catch (error) {
+  console.warn(`Tonight warning: could not read the public channel RSS (${error.message}).`);
+}
+
+console.log(`Catalogue ok: ${episodes.length} episodes, nights ${Math.min(...nights)}–${Math.max(...nights)}. Tonight is ${newest?.id}.`);

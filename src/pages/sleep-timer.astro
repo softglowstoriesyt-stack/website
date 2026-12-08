@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import NightFrame from "../components/NightFrame.astro";
+import { episodes, tonightEpisode } from "../lib/episodes";
+
+const tonight = tonightEpisode();
+const compilations = episodes.filter((episode) => episode.kind === "compilation");
+const description = "A timer for the night. Choose 30, 60 or 90 minutes, or stop when the story ends.";
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Sleep timer", item: new URL("/sleep-timer/", Astro.site).href },
+  ],
+};
+---
+
+<Base title="Sleep timer" description={description} jsonLd={crumbs}>
+  <div class="wrap page-intro">
+    <p class="crumbs"><a href="/">Tonight</a> / Sleep timer</p>
+    <h1>Sleep timer</h1>
+    <p class="lede">
+      Choose a length beside the player. Where the browser allows it, the sound eases down, then the story pauses.
+      On an iPhone it pauses, without a fade. The timer loads only after you choose a length.
+    </p>
+    <div class="panel listen-panel">
+      <NightFrame id={tonight.youtubeId} title={tonight.title} />
+    </div>
+    <p class="voice-links">
+      <a href={`/nights/${tonight.slug}/`}>Tonight</a>
+      {compilations.map((episode) => <a href={`/nights/${episode.slug}/`}>{episode.title}</a>)}
+    </p>
+    <p class="voice-note">Listen only when it is safe to fall asleep.</p>
+  </div>
+</Base>

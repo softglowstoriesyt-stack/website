@@ -1,0 +1,45 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  timerDefault?: "0" | "30" | "60" | "90" | "end";
+}
+const { id, title, timerDefault = "0" } = Astro.props;
+const chips = [
+  { value: "0", label: "Off" },
+  { value: "30", label: "30 min" },
+  { value: "60", label: "60 min" },
+  { value: "90", label: "90 min" },
+  { value: "end", label: "Stop when the story ends" },
+];
+const watch = `https://www.youtube.com/watch?v=${id}`;
+---
+
+<div class="listen">
+  <div class="embed-frame" data-youtube={id}>
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${id}`}
+      title={title}
+      loading="lazy"
+      allow="encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+  <p class="voice-links">
+    <a href={watch}>Watch on YouTube</a>
+  </p>
+  <div class="listen-tools">
+    <button type="button" class="timer-toggle" data-timer-toggle aria-expanded="false">Sleep timer</button>
+    <div class="timer-panel" data-timer-panel>
+      <div class="timer-chips" role="group" aria-label="Timer">
+        {
+          chips.map((chip) => (
+            <button type="button" data-timer-value={chip.value} aria-pressed={chip.value === timerDefault ? "true" : "false"}>
+              {chip.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <p class="timer-status" data-timer-status role="status"></p>
+  </div>
+</div>
