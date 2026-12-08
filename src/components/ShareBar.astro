@@ -8,10 +8,9 @@ interface Props {
   storyImage: string;
   pinImage?: string;
   commentsUrl: string;
-  nativeLabel: string;
 }
 
-const { title, url, card, media, thumb, storyImage, pinImage, commentsUrl, nativeLabel } = Astro.props;
+const { title, url, card, media, thumb, storyImage, pinImage, commentsUrl } = Astro.props;
 const text = `A calm bedtime story I listened to tonight: ${title}`;
 const message = `${text} ${url}`;
 const encodedText = encodeURIComponent(text);
@@ -25,7 +24,7 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
 ---
 
 <section class="share-block">
-  <h2>Share</h2>
+  <h2>Share this story</h2>
   <div class="share-row">
     <a href={x} rel="noopener noreferrer">X</a>
     <a href={facebook} rel="noopener noreferrer">Facebook</a>
@@ -34,44 +33,18 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
     <a href={email}>Email</a>
     <button type="button" data-copy data-copy-value={url}>Copy link</button>
   </div>
-  <div class="send-block">
-    <button
-      type="button"
-      class="btn btn-gold"
-      data-send
-      data-share-title={title}
-      data-share-text={text}
-      data-share-url={url}
-    >
-      {nativeLabel}
-    </button>
-    <p class="share-note" data-share-note hidden>Link copied</p>
-  </div>
   <div class="share-frame">
     <img src={thumb} width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
   </div>
   <p class="voice-links">
     <a href={storyImage} download>Save image for stories</a>
     {pinImage && <a href={pinImage} download>Pin this night</a>}
+    <a href={commentsUrl} rel="noopener noreferrer">Comment on YouTube</a>
   </p>
-  <div class="recommend">
-    <h2>Recommend to a friend</h2>
-    <p class="recommend-text">{message}</p>
-    <div class="send-block">
-      <button
-        type="button"
-        class="btn btn-gold"
-        data-send
-        data-share-title={title}
-        data-share-text={text}
-        data-share-url={url}
-      >
-        Send to a friend
-      </button>
-      <p class="share-note" data-share-note hidden>Link copied</p>
-    </div>
-    <p class="voice-links">
-      <a href={commentsUrl} rel="noopener noreferrer">Comment on YouTube</a>
-    </p>
+  <div class="copy-fallback" data-copy-fallback hidden>
+    <label>
+      Copy this link
+      <input type="text" readonly value={url} data-copy-field />
+    </label>
   </div>
 </section>
