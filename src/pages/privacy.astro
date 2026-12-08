@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../config";
+
+const description = "What Soft Glow Stories stores, and what it does not.";
+---
+
+<Base title="Privacy" description={description}>
+  <div class="wrap prose page-intro">
+    <p class="crumbs"><a href="/">Tonight</a> / Privacy</p>
+    <h1>Privacy</h1>
+    <p>This site is run by Soft Glow Stories. It is a set of pages for the stories. That is all it is.</p>
+    <h2>Cookies and ads</h2>
+    <p>The site itself sets no cookies, and it carries no advertising trackers.</p>
+    <h2>The videos</h2>
+    <p>
+      Each player is embedded from
+      <a href="https://www.youtube-nocookie.com">youtube-nocookie.com</a>.
+      YouTube may set its own storage only after you press play.
+      Their rules are in
+      <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.
+    </p>
+    <h2>Visitor counts</h2>
+    <p>
+      If a counter is switched on later, it will be cookieless and aggregate: a count of visits, with no personal
+      data and no tracking from site to site. Nothing of that kind is sent today.
+    </p>
+    <h2>Accounts and email</h2>
+    <p>
+      There is no account, and the site does not collect an email address. An optional note about new nights may
+      come later. If it does, it will ask for consent on its own, and this page will say so.
+    </p>
+    <p>
+      Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
+  </div>
+</Base>

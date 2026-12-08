@@ -1,4 +1,5 @@
 ---
+import { CONTACT_EMAIL } from "../config";
 import { siteLinks } from "../lib/episodes";
 
 const listen = [
@@ -16,6 +17,7 @@ const house = [
   { href: "/notes/", label: "Sleep notes" },
   { href: "/advent/", label: "December" },
   { href: "/sleep-timer/", label: "Sleep timer" },
+  { href: "/privacy/", label: "Privacy" },
 ];
 ---
 
@@ -50,6 +52,11 @@ const house = [
     AI-narrated by Arthur Keel. Press play, lights down.
   </p>
   <p class="fine">These stories are for relaxation and enjoyment, not medical advice.</p>
+  <p class="fine">
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/privacy/">Privacy</a>
+  </p>
   <p class="footer-end">softglowstories.com</p>
 </footer>
 

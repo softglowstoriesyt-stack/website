@@ -81,7 +81,7 @@ const video: Record<string, unknown> = {
   name: tonight.title,
   description: tonight.summary,
   thumbnailUrl: image,
-  embedUrl: `https://www.youtube.com/embed/${tonight.youtubeId}`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${tonight.youtubeId}`,
   uploadDate: tonight.published.includes("T") ? tonight.published : `${tonight.published}T00:30:00+00:00`,
   contentUrl: youtubeWatchUrl(tonight.youtubeId),
   url: new URL(`/nights/${tonight.slug}/`, Astro.site).href,

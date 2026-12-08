@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import SuggestTown from "../components/SuggestTown.astro";
+import { CONTACT_EMAIL } from "../config";
 import { siteLinks } from "../lib/episodes";
 
 const description =
@@ -45,6 +46,10 @@ const description =
     <p>
       The same nights are on <a href={siteLinks.youtube}>YouTube</a>, <a href={siteLinks.spotify}>Spotify</a>,
       <a href={siteLinks.apple}>Apple Podcasts</a> and <a href={siteLinks.amazon}>Amazon Music</a>.
+    </p>
+    <h2>Write</h2>
+    <p>
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </p>
     <SuggestTown />
   </div>
