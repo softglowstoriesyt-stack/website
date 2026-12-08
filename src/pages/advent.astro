@@ -1,22 +1,27 @@
 ---
 import Base from "../layouts/Base.astro";
-import { episodes, type Episode } from "../lib/episodes";
+import adventDays from "../data/advent.json";
+import { episodes } from "../lib/episodes";
 
-const year = 2026;
+type AdventDay = { day: number; story: string; nightSlug?: string; youtubeId?: string };
 
-function nightForDay(day: number): Episode | undefined {
-  const iso = `${year}-12-${String(day).padStart(2, "0")}`;
-  return episodes
-    .filter((episode) => episode.kind === "night" && episode.public !== false && episode.published === iso)
-    .sort((a, b) => (b.night ?? 0) - (a.night ?? 0))[0];
+const knownSlugs = new Set(episodes.map((episode) => episode.slug));
+
+function hrefFor(entry: AdventDay): string | undefined {
+  if (entry.nightSlug) {
+    if (!knownSlugs.has(entry.nightSlug)) throw new Error(`Advent day ${entry.day}: unknown night ${entry.nightSlug}`);
+    return `/nights/${entry.nightSlug}/`;
+  }
+  if (entry.youtubeId) return `https://www.youtube.com/watch?v=${entry.youtubeId}`;
+  return undefined;
 }
 
-const doors = Array.from({ length: 24 }, (_, index) => {
-  const day = index + 1;
-  return { day, night: nightForDay(day) };
-});
+const doors = (adventDays as AdventDay[])
+  .slice()
+  .sort((a, b) => a.day - b.day)
+  .map((entry) => ({ day: entry.day, story: entry.story, href: hrefFor(entry) }));
 
-const description = "A door for each day of December. When the date arrives, the door opens onto that night.";
+const description = "A door for each day of December. When the date arrives, the door opens onto that day's story.";
 ---
 
 <Base title="December" description={description}>
@@ -29,15 +34,16 @@ const description = "A door for each day of December. When the date arrives, the
     </p>
     <ol class="advent">
       {
-        doors.map(({ day, night }) => (
+        doors.map(({ day, story, href }) => (
           <li>
             <a
               class="door"
               data-advent-day={day}
-              data-night={night ? `/nights/${night.slug}/` : undefined}
+              data-night={href}
+              data-story={story}
             >
               <span class="door-num">{day}</span>
-              <span class="door-state" data-door-state>{night ? night.place : "Quiet"}</span>
+              <span class="door-state" data-door-state data-story={story}></span>
             </a>
           </li>
         ))
@@ -53,22 +59,32 @@ const description = "A door for each day of December. When the date arrives, the
       document.querySelectorAll("[data-advent-day]").forEach(function (door) {
         var day = Number(door.getAttribute("data-advent-day"));
         var href = door.getAttribute("data-night");
+        var story = door.getAttribute("data-story") || "";
         var state = door.querySelector("[data-door-state]");
         if (day > openThrough) {
           door.setAttribute("aria-disabled", "true");
           door.removeAttribute("href");
+          door.removeAttribute("data-night");
           if (state) state.textContent = "Locked";
           return;
         }
+        if (state) state.textContent = story;
         if (!href) {
           door.setAttribute("aria-disabled", "true");
-          if (state) state.textContent = "Quiet";
           return;
         }
         door.setAttribute("href", href);
+        if (/^https?:/.test(href)) {
+          door.setAttribute("target", "_blank");
+          door.setAttribute("rel", "noopener noreferrer");
+        }
         door.classList.add("is-open");
-        if (state) state.textContent = "Open";
       });
     })();
   </script>
+  <noscript>
+    <style>
+      .door[data-story] .door-state::after { content: attr(data-story); }
+    </style>
+  </noscript>
 </Base>
