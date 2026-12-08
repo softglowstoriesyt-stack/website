@@ -1086,6 +1086,18 @@ html.lights-down .site-header {
 html.lights-down .lights {
   margin: 0;
   background: #10192b;
+  color: #f3ead9;
+}
+
+/* The dimmed theme must not repaint a pressed toggle dark-on-dark. */
+html.lights-down .lights[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+}
+
+html.lights-down .lights .tool-label {
+  color: inherit;
 }
 
 html.lights-down .header-tools {
