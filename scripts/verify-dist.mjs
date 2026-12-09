@@ -95,7 +95,7 @@ if ((home.match(/<title>[^<]*Chester/) || []).length) throw new Error("Homepage 
 if (!home.includes(tonight.youtubeId)) throw new Error("Homepage is missing tonight's story");
 if (!home.includes("sub_confirmation=1")) throw new Error("Homepage is missing Subscribe on YouTube");
 if (!home.includes("Sleep story with")) throw new Error("Homepage is missing the keyword line");
-if (home.includes("gc.zgo.at")) throw new Error("Analytics should stay off until a GoatCounter id is set");
+if (!home.includes("softglowstories.goatcounter.com/count")) throw new Error("GoatCounter tag missing from homepage");
 if (home.includes("Stop before the end")) throw new Error("Old timer label is still on the homepage");
 if (!home.includes("Stop when the story ends")) throw new Error("Homepage timer was not renamed");
 if (!home.includes("PodcastSeries")) throw new Error("Homepage is missing PodcastSeries JSON-LD");
