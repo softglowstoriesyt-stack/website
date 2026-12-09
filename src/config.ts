@@ -6,10 +6,10 @@ export const CONTACT_EMAIL = "softglowstoriesyt@gmail.com";
  * "goatcounter" uses ANALYTICS_TOKEN as the GoatCounter site code.
  * "cloudflare" uses ANALYTICS_TOKEN as the Cloudflare Web Analytics token.
  */
-export const ANALYTICS_PROVIDER = "" as "" | "goatcounter" | "cloudflare";
+export const ANALYTICS_PROVIDER = "goatcounter" as "" | "goatcounter" | "cloudflare";
 
 /** GoatCounter site code, or the Cloudflare beacon token. Unused while the provider is empty. */
-export const ANALYTICS_TOKEN = "";
+export const ANALYTICS_TOKEN = "softglowstories";
 
 /**
  * New-night notes. The form is omitted until both of these are set.
