@@ -70,7 +70,7 @@ if (!rye.includes("rel=\"canonical\"")) throw new Error("Night page is missing a
 if (!rye.includes("&amp;t=") && !rye.includes("&t=")) throw new Error("Chapters are missing YouTube timestamps");
 
 const banned = ["for adults", "grown-ups", "grown ups", "AI-free", "insomnia", "no ads", " adults"];
-const brandTitle = "Soft Glow Stories | Cosy Sleep Stories for Adults";
+const brandTitle = "Soft Glow Stories | Cosy Rainy Sleep Stories";
 const htmlFiles = [join(dist, "index.html"), join(dist, "about/index.html"), join(dist, "start/index.html")];
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8").replaceAll(brandTitle, "").toLowerCase();

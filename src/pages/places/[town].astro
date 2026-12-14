@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
-import { nightsInTown, towns } from "../../lib/episodes";
+import { episodes, nightsInTown, towns } from "../../lib/episodes";
 
 export function getStaticPaths() {
   return towns.map((town) => ({
@@ -16,7 +16,14 @@ interface Props {
 
 const { town } = Astro.props;
 const nights = nightsInTown(town.slug);
-const description = `Nights set in ${town.name}. Rain or snow, one soft British voice, and no music.`;
+const shorts = episodes.filter(
+  (item) => item.kind === "short" && item.public !== false && (item.place ?? "").toLowerCase().includes(town.match),
+);
+const otherTowns = towns.filter((item) => item.slug !== town.slug && nightsInTown(item.slug).length > 0);
+const titles = nights.slice(0, 2).map((item) => item.title.split(" | ")[0]).join("; ");
+const description =
+  "Nights set in " + town.name + ": " + nights.length + (nights.length === 1 ? " sleep story" : " sleep stories") +
+  (titles ? ", including " + titles : "") + ". One soft British voice, and no music.";
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -35,7 +42,21 @@ const crumbs = {
     <ul class="grid">
       {nights.map((episode) => <NightCard episode={episode} />)}
     </ul>
+    {
+      shorts.length > 0 && (
+        <section>
+          <h2>Short clips from {town.name}</h2>
+          <ul class="grid">
+            {shorts.map((episode) => <NightCard episode={episode} />)}
+          </ul>
+        </section>
+      )
+    }
     {nights.length === 0 && <p class="empty">No public night is filed under this town yet.</p>}
+    <nav class="hub-links" aria-label="Other places">
+      <a href="/places/">All places</a>
+      {otherTowns.map((item) => <a href={"/places/" + item.slug + "/"}>{item.name}</a>)}
+    </nav>
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
   </div>
 </Base>

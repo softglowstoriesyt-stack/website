@@ -51,6 +51,7 @@ interface Props {
 
 const { episode } = Astro.props;
 const fullNight = episodeById(episode.fullNightId);
+const shortVersions = episodes.filter((item) => item.kind === "short" && item.fullNightId === episode.id && item.public !== false);
 const related = relatedEpisodes(episode);
 const description = episode.metaDescription || episode.summary;
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
@@ -217,6 +218,21 @@ const themeLine = episode.themes
       fullNight && (
         <p class="voice-note">
           The full night is <a href={`/nights/${fullNight.slug}/`}>{fullNight.title}</a>.
+        </p>
+      )
+    }
+
+    {
+      shortVersions.length > 0 && (
+        <p class="voice-note">
+          A short clip from this night:{" "}
+          {shortVersions.map((item, index) => (
+            <>
+              {index > 0 ? ", " : ""}
+              <a href={"/nights/" + item.slug + "/"}>{item.title}</a>
+            </>
+          ))}
+          .
         </p>
       )
     }

@@ -10,11 +10,10 @@ export default defineConfig({
   devToolbar: { enabled: false },
   redirects: {
     "/stories": "/nights/",
-    "/places": "/nights/",
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/notes/a-lamp-and-the-rain") && !page.includes("video-sitemap"),
+      filter: (page) => !page.includes("/notes/a-lamp-and-the-rain") && !page.includes("video-sitemap") && !page.endsWith("/links/"),
     }),
   ],
 });

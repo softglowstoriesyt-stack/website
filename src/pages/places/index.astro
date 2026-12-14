@@ -1,0 +1,51 @@
+---
+import Base from "../../layouts/Base.astro";
+import { episodes, nightsInTown, towns } from "../../lib/episodes";
+
+const description = "Every town and city in the Soft Glow Stories catalogue, with the rainy nights and short clips set in each one.";
+const listed = towns
+  .map((town) => ({
+    town,
+    nights: nightsInTown(town.slug),
+    shorts: episodes.filter(
+      (item) => item.kind === "short" && item.public !== false && (item.place ?? "").toLowerCase().includes(town.match),
+    ),
+  }))
+  .filter((row) => row.nights.length + row.shorts.length > 0)
+  .sort((a, b) => a.town.name.localeCompare(b.town.name));
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Places", item: new URL("/places/", Astro.site).href },
+  ],
+};
+---
+
+<Base title="Places" description={description} jsonLd={crumbs}>
+  <div class="wrap prose page-intro">
+    <p class="crumbs"><a href="/">Tonight</a> / Places</p>
+    <p class="eyebrow">Where the nights are set</p>
+    <h1>Places</h1>
+    <p>
+      Each night is set in one quiet room in a British town: a tea room, a lighthouse, a library, a tavern with the rain
+      on the glass. Pick a place to see every night and short clip set there, or go to <a href="/nights/">all nights</a>.
+    </p>
+    <ul class="guide-index">
+      {
+        listed.map(({ town, nights, shorts }) => (
+          <li>
+            <a href={"/places/" + town.slug + "/"}>{town.name}</a>
+            <p>
+              {nights.length} {nights.length === 1 ? "night" : "nights"}
+              {shorts.length > 0 ? " and " + shorts.length + (shorts.length === 1 ? " short clip" : " short clips") : ""}
+              {nights.length > 0 ? ": " + nights.map((item) => item.title).slice(0, 2).join("; ") + "." : "."}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="voice-note">Listen only when it is safe to fall asleep.</p>
+  </div>
+</Base>
