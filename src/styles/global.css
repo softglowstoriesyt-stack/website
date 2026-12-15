@@ -2381,3 +2381,13 @@ html.is-december .cine-actions [data-advent-promo] {
 .door.is-today .door-num {
   color: var(--gold);
 }
+
+.guide-youtube,
+.guide-more {
+  margin-top: 2rem;
+}
+
+.guide-list .quiet {
+  color: var(--muted);
+  font-size: 0.92rem;
+}

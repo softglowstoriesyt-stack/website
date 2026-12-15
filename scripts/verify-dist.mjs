@@ -42,7 +42,10 @@ for (const episode of episodes) {
 
 const videoSitemap = readFileSync(join(dist, "video-sitemap.xml"), "utf8");
 if (!videoSitemap.includes("<video:video>")) throw new Error("video sitemap has no videos");
-if (!videoSitemap.includes("AgWMSoLG-cc")) throw new Error("video sitemap is missing tonight");
+const newestNight = episodes
+  .filter((episode) => episode.kind === "night" && episode.public !== false)
+  .sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : (b.night ?? 0) - (a.night ?? 0)))[0];
+if (!videoSitemap.includes(newestNight.youtubeId)) throw new Error("video sitemap is missing tonight");
 if ((videoSitemap.match(/<video:video>/g) || []).length !== episodes.length) {
   throw new Error("video sitemap count does not match the catalogue");
 }
@@ -102,7 +105,7 @@ if (!home.includes("PodcastSeries")) throw new Error("Homepage is missing Podcas
 if (!home.includes("\"@type\":\"WebSite\"") && !home.includes('"@type": "WebSite"')) throw new Error("Homepage is missing WebSite JSON-LD");
 if (!home.includes("<iframe")) throw new Error("Homepage embed should be in the HTML");
 if (home.includes("autoplay=1")) throw new Error("Homepage autoplays");
-if (tonight.youtubeId !== "AgWMSoLG-cc") throw new Error(`Tonight is ${tonight.id}, expected N29`);
+if (tonight.youtubeId !== newestNight.youtubeId) throw new Error(`Tonight is ${tonight.id}, expected ${newestNight.id}`);
 if (home.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into the production homepage");
 const builtJs = readFileSync(join(dist, "index.html"), "utf8");
 if (builtJs.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into production");
@@ -143,7 +146,7 @@ for (const key of startKeys) {
   startPos = at;
 }
 
-const guidePaths = ["/guides/", "/guides/rain-sounds/", "/guides/wind-down/", "/guides/a-sleep-story/"];
+const guidePaths = ["/guides/", "/guides/rain-sounds-for-sleep/", "/guides/calm-bedtime-stories/", "/guides/rain-sounds/", "/guides/wind-down/", "/guides/a-sleep-story/"];
 for (const path of guidePaths) {
   if (!sitemap.includes(`https://softglowstories.com${path}`)) throw new Error(`sitemap missing ${path}`);
   const file = join(dist, path, "index.html");
@@ -171,5 +174,23 @@ const ryeForms = (rye.match(/<form[^>]*data-signup/g) || []).length;
 if (ryeForms !== 1) throw new Error(`A night page should have exactly one email signup form, found ${ryeForms}`);
 if (!rye.includes("All nights playlist")) throw new Error("Night page is missing the All nights playlist link");
 if (rye.includes(">PLLYtElnQfH1Q<")) throw new Error("Night page still shows the raw playlist id");
+
+// Security: every page carries the meta CSP, GoatCounter is pinned with SRI, security.txt is present.
+for (const file of [join(dist, "index.html"), join(dist, "guides/rain-sounds-for-sleep/index.html"), rye]) {
+  const html = file.startsWith("<") ? file : readFileSync(file, "utf8");
+  if (!html.includes('http-equiv="Content-Security-Policy"')) throw new Error("A page is missing the CSP meta");
+  if (!html.includes('name="referrer"')) throw new Error("A page is missing the referrer policy");
+}
+if (!home.includes('src="https://gc.zgo.at/count.v5.js"') || !home.includes('integrity="sha384-')) throw new Error("GoatCounter must use the pinned script with SRI");
+const securityTxt = join(dist, ".well-known", "security.txt");
+if (!existsSync(securityTxt)) throw new Error("dist is missing /.well-known/security.txt");
+const expires = readFileSync(securityTxt, "utf8").match(/^Expires:\s*(\S+)/m)?.[1];
+if (!expires || Date.parse(expires) - Date.now() > 366 * 864e5 || Date.parse(expires) < Date.now()) throw new Error("security.txt Expires must be in the next year");
+for (const path of ["/guides/rain-sounds-for-sleep/", "/guides/calm-bedtime-stories/"]) {
+  const html = readFileSync(join(dist, path, "index.html"), "utf8");
+  if (!html.includes("BreadcrumbList")) throw new Error(`${path} is missing breadcrumbs`);
+  if (!html.includes('property="og:title"')) throw new Error(`${path} is missing OG tags`);
+  if (!html.includes("youtube.com/watch?v=")) throw new Error(`${path} should link straight to a night on YouTube`);
+}
 
 console.log(`Dist ok: ${episodes.length} episode pages, Tonight is ${tonight.id}, draft kept out of the sitemap.`);

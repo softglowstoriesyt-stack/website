@@ -1,7 +1,14 @@
 export type Guide = {
   slug: string;
   title: string;
+  /** Optional shorter document title for search results. */
+  metaTitle?: string;
   description: string;
+  /** ISO dates for Article schema. Older guides default to 2026-12-08. */
+  published?: string;
+  updated?: string;
+  /** Direct YouTube links (nights and playlists), shown after the guide. */
+  youtube?: { href: string; label: string; detail?: string }[];
   paragraphs: string[];
   /** Episode slugs to offer at the end, in order. */
   nights: string[];
@@ -9,6 +16,71 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
+  {
+    slug: "rain-sounds-for-sleep",
+    title: "Rain sounds for sleep: how to fall asleep to a two-hour sleep story",
+    metaTitle: "Rain Sounds for Sleep: Falling Asleep to a Two-Hour Sleep Story",
+    description: "How to set up rain sounds and a two-hour sleep story for the night: volume, the screen, a timer, and what happens when the voice fades and the rain goes on.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    nights: ["hawes-dairy", "chester-rows-tavern", "leeds-mill-watch"],
+    close: "If you would like to try one tonight, each of these runs for two hours, with rain against the windows after the voice fades:",
+    youtube: [
+      { href: "https://www.youtube.com/watch?v=RpTBZM5Rlyk", label: "Hawes by Lamplight: A Wensleydale Dairy on a Rainy Night", detail: "2 hours on YouTube" },
+      { href: "https://www.youtube.com/watch?v=AgWMSoLG-cc", label: "Christmas at the Tavern under the Rows, Chester", detail: "2 hours on YouTube" },
+      { href: "https://www.youtube.com/watch?v=rzF9g-Resrw", label: "Leeds at Midnight: The Watchman Among the Quiet Looms", detail: "2 hours on YouTube" },
+      { href: "https://www.youtube.com/playlist?list=PLFS6fbANPWiA", label: "All nights, in one playlist", detail: "Every rainy night so far" },
+    ],
+    paragraphs: [
+      "Rain sounds for sleep work best when they come with a little shape. A bare loop of weather can feel endless at two in the morning. A sleep story gives the rain a room to fall around: a lamp, a window, a person finishing small tasks slowly. Many nights on Soft Glow Stories run for about two hours. One soft British voice tells the story for the first part of the night, then fades, and the rain carries on against the window until the end. Here is a plain way to use one.",
+      "## Before you press play",
+      "Do the small things first. Water by the bed, the alarm set, the lights down. Choose the night while you are still sitting up, so that you are not scrolling once you are lying down. Pick by place rather than by plot, because there is no plot to choose: a dairy in the Dales, a tavern in Chester, a mill in Leeds. Whichever room sounds warm to you tonight is the right one.",
+      "## Volume and the screen",
+      "Set the volume lower than feels natural. You want the voice just clear enough to follow if you choose to, and the rain a soft wash underneath it, the way rain sounds against a window from inside a warm room. If you find yourself straining to catch words, it is a touch too quiet. If any sentence makes you open your eyes, it is too loud. Headphones are fine if you sleep on your back; a small speaker across the room is kinder if you turn over a lot. Then put the phone face down, or let the screen go dark. The story does not need watching.",
+      "## Using a timer",
+      "A two-hour night is long on purpose. You may well be asleep before the end, and the rest of the recording simply keeps the room steady around you. If you would rather the sound stopped, set a timer before you begin and then stop thinking about it. The sleep timer on this site can stop after thirty, sixty or ninety minutes, or when the story ends. Most phones also have a timer in the clock app that will stop playback. Choose a time you will not need to check.",
+      "## When the voice fades",
+      "Part way through each night the voice says its last words and goes quiet. The chapters on YouTube usually mark the moment, so you can see it in advance if you like knowing. After that it is rain only, heard through the window, until the video ends. Nothing else happens. You do not need to be awake for the change, and if you are, you can take it as permission: the story is finished, and the room is yours to sleep in.",
+      "## If you wake in the night",
+      "Waking is ordinary. If the rain is still going, lie still and let it carry on. There is no need to find your place. If the night has ended and the room is silent, you can start the same story again from the beginning. A place you already know asks less of you than a new one, and it can help to keep two or three favourite rooms for exactly this.",
+      "## Keeping it simple",
+      "Rain sounds for sleep are not a technique to get right. They are company. Choose one room, set it low, put the screen away, and let the voice and the weather do the rest. If it does not work tonight, nothing is spoiled. The same room will be there tomorrow, with the same lamp lit and the same rain against the glass.",
+    ],
+  },
+  {
+    slug: "calm-bedtime-stories",
+    title: "Calm bedtime stories to help you fall asleep: how to choose one tonight",
+    metaTitle: "Calm Bedtime Stories to Help You Fall Asleep",
+    description: "What makes a bedtime story calm enough to sleep to: one steady voice, one quiet room, nothing to follow, and rain heard through the window. How to choose one tonight.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    nights: ["wimborne-chained-library", "ripon-coaching-inn", "rye-tea-room"],
+    close: "Three calm nights to start with, each set in one quiet room with rain at the windows:",
+    youtube: [
+      { href: "https://www.youtube.com/watch?v=KAojNtVHlUg", label: "The Chained Library at Wimborne, Rain on the Leads", detail: "1 h 45 min on YouTube" },
+      { href: "https://www.youtube.com/watch?v=C0YDsSjaVRI", label: "The Coaching Inn at Ripon, Rain on the Market Place", detail: "1 h 30 min on YouTube" },
+      { href: "https://www.youtube.com/watch?v=yLX3ItEvvVo", label: "The Rye Tea Room on a December Night", detail: "2 hours on YouTube" },
+      { href: "https://www.youtube.com/playlist?list=PLS1_M2nQ5qbo", label: "Bookshop and lending library nights", detail: "A playlist of library rooms" },
+      { href: "https://www.youtube.com/playlist?list=PLFS6fbANPWiA", label: "All nights, in one playlist", detail: "Every rainy night so far" },
+    ],
+    paragraphs: [
+      "A calm bedtime story is not quite the same as a gentle one. Plenty of gentle stories still ask something of you: a mystery to solve, a character in trouble, a turn near the end. When you want to fall asleep, the best story is one that asks almost nothing. It gives your attention somewhere soft to rest, and then it lets you go. Here is what to look for when you choose one for tonight.",
+      "## One voice, low and even",
+      "A single narrator is easier to settle into than a cast. You learn the voice in the first few minutes, and after that it stops being news. Look for a reading that keeps the same pace from start to finish, without sudden emphasis or dramatic pauses. On Soft Glow Stories it is always the same soft British voice, so the voice itself becomes familiar from one night to the next.",
+      "## One room, not a journey",
+      "Stories that travel keep you checking where you are. A story that stays in one place lets you stop checking. An inn after the last coach has gone, a library after the last reader has left, a tea room with the chairs turned up: the room is set in the first minutes, and then you are simply in it. The work that happens there is small and finished slowly. A fire banked, a ledger closed, a book set back on its chain.",
+      "## Nothing to follow",
+      "The calmest stories have no plot that needs you awake. Nothing is lost, nobody is in danger, and there is no ending to wait for. That matters more than it sounds. A question left open in a story is a small hook in the mind. Without one, drifting off in the middle costs you nothing, because the middle and the end are much the same: quiet, warm and ordinary.",
+      "## Weather heard from inside",
+      "Rain against a window is an old comfort. In a calm story it works best as something heard from inside, through the glass or around a door, while the room stays dry and lamplit. It gives the ear a steady background and a good reason to stay under the covers. Snow can do the same, with an even softer hush.",
+      "## Long enough to fall asleep inside",
+      "A short story can end just as you begin to settle, and the silence afterwards can bring you back up. A longer recording lets you fall asleep before anything stops. Each night on Soft Glow Stories runs for well over an hour: the voice for the first part, then the rain alone, so the sound carries on while you sleep.",
+      "## Let it be ordinary",
+      "It is easy to ask a story to do too much: to mend a hard day, or to have you asleep by a certain time. A calm bedtime story only keeps you company while sleep finds its own way in. Some nights that happens quickly, some nights it takes longer, and both are fine. If you notice yourself waiting for it, go back to the room: the lamp, the fire, the sound of the rain on the glass.",
+      "## How to choose one tonight",
+      "Choose by the room you would most like to sit in. If you like books, a library or a bookshop. If you like company winding down, an inn or a tavern near closing time. If you like work done by hand, a dairy, a mill or a bakehouse. Read the one-line description, press play, and put the screen away. If a story keeps you listening a little too closely, try another room tomorrow, or let the same one become familiar. A known room is often the calmest of all.",
+    ],
+  },
   {
     slug: "rain-sounds",
     title: "Why rain sounds help many people fall asleep",
