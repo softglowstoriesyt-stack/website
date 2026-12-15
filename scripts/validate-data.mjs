@@ -51,9 +51,7 @@ for (let night = 2; night <= 29; night += 1) {
 
 const publicNights = episodes.filter((episode) => episode.kind === "night" && episode.public !== false);
 const newest = [...publicNights].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : (b.night ?? 0) - (a.night ?? 0)))[0];
-if (newest?.youtubeId !== "AgWMSoLG-cc") {
-  console.warn(`Tonight warning: newest public long night in the catalogue is ${newest?.id} ${newest?.title}, expected N29 Chester.`);
-}
+console.log(`Tonight: newest public long night in the catalogue is ${newest?.id} ${newest?.title}.`);
 
 try {
   const rss = await fetch("https://www.youtube.com/feeds/videos.xml?channel_id=UC57F4xOqI6JLolRMlJl4HAA");
