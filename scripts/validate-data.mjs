@@ -5,7 +5,7 @@ const required = ["id", "kind", "slug", "title", "seoTitle", "youtubeId", "publi
 const ids = new Set();
 const slugs = new Set();
 const videos = new Set();
-const nights = new Set();
+const nights = new Map();
 
 if (!Array.isArray(episodes) || episodes.length === 0) {
   throw new Error("episodes.json must be a non-empty array");
@@ -40,8 +40,9 @@ for (const episode of episodes) {
   }
   if (episode.kind === "night") {
     if (typeof episode.night !== "number") throw new Error(`${episode.id} needs a night number`);
-    if (nights.has(episode.night)) throw new Error(`Duplicate night ${episode.night}`);
-    nights.add(episode.night);
+    // A remake (id like "n12r") is a separate public video of the same night number, so it may share that number.
+    if (nights.has(episode.night) && !/r$/.test(episode.id) && !/r$/.test(nights.get(episode.night))) throw new Error(`Duplicate night ${episode.night}`);
+    nights.set(episode.night, episode.id);
   }
 }
 

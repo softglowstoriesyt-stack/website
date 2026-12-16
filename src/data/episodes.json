@@ -1,5 +1,82 @@
 [
   {
+    "youtubeId": "QrVT96KFBG4",
+    "kind": "night",
+    "night": 12,
+    "slug": "edinburgh-late-letter-window",
+    "title": "A Rainy Night at the Late Letter Window in Edinburgh | Victorian Sleep Story",
+    "seoTitle": "A Rainy Night at the Late Letter Window in Edinburgh",
+    "spotifyUrl": "",
+    "published": "2026-12-16",
+    "publishedAt": "2026-12-16T02:30:00+02:00",
+    "durationSeconds": 6900,
+    "lengthLabel": "1 h 55 min",
+    "themes": [
+      "rain"
+    ],
+    "place": "Edinburgh",
+    "year": 1884,
+    "summary": "Rain on the late letter window of the General Post Office on Waterloo Place in Edinburgh, after the night mail has gone.",
+    "description": "Midlothian, 1884. Edinburgh, Waterloo Place, the General Post Office, Register House, Princes Street, the Scott Monument, Princes Street Gardens, Edinburgh Castle, Calton Hill, Waverley Station, the Firth of Forth, Leith, the High Street, the Tron Kirk and St Mary's Street are real; Walter Affleck, Jeanie Meikle, Hugh Lithgow and the lodging stair off St Mary's Street are invented.\n\nThe voice fades at 01:03:16 and the rain carries on alone to the two-hour mark.",
+    "opening": "Rain on the late letter window of the General Post Office on Waterloo Place in Edinburgh, after the night mail has gone.\n\nTonight a November rain comes in over the Firth of Forth, the travelling post office has left, and the late-letter clerk keeps one brass grille open for the morning letters.\n\nAfter the night mail has gone down to Waverley, Walter Affleck takes a few last letters through the late window of the Edinburgh General Post Office, drinks cocoa on a spirit lamp, leaves Jeanie Meikle mopping the hall, walks along wet Princes Street, and sleeps in a stair off St Mary's Street. No plot, no danger, nothing to follow tonight.",
+    "settle": "Edinburgh, 1884. November rain on the late letter window of the General Post Office on Waterloo Place. One brass grille still open for the morning letters. Set the phone face down.",
+    "voiceFadesAt": "01:03:16",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "The Late Letter Window in Edinburgh"
+      },
+      {
+        "at": "06:58",
+        "title": "After the Night Mail Has Gone"
+      },
+      {
+        "at": "11:38",
+        "title": "Walter Affleck at the Late Window"
+      },
+      {
+        "at": "18:51",
+        "title": "The Last Letters Through the Brass Grille"
+      },
+      {
+        "at": "26:06",
+        "title": "The Bag Room and the Way Down to Waverley"
+      },
+      {
+        "at": "31:44",
+        "title": "Cocoa on the Spirit Lamp"
+      },
+      {
+        "at": "37:39",
+        "title": "Jeanie Meikle's Mop"
+      },
+      {
+        "at": "43:44",
+        "title": "Along Princes Street in the Rain"
+      },
+      {
+        "at": "50:46",
+        "title": "A Stair off St Mary's Street"
+      },
+      {
+        "at": "57:19",
+        "title": "Edinburgh Goes to Sleep in the Rain"
+      },
+      {
+        "at": "01:03:16",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n12r",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/edinburgh-late-letter-window.webp",
+    "storyOpening": "The General Post Office has stood on Waterloo Place, at the east end of Princes Street, since the eighteen-sixties. A long pale front of stone looks down toward Waverley, where the night mails leave for the south. Tonight those mails have already gone, and one late letter window is still open in the rain.\n\nThe wet had begun out on the Firth of Forth in the early afternoon, a low grey weather coming in from the east, off the North Sea, and it had moved slowly over the water toward the city. It had crossed the wide firth in a long even curtain, hiding the coast of Fife until only a faint dark line remained, and it had come on over the port of Leith, over the masts and the warehouses and the wet cobbles of the shore, and then up the long slope into Edinburgh itself.\n\nIt fell first on Calton Hill, on the old unfinished columns of the National Monument standing up against the sky like a ruined temple, and on the observatory, and on the Nelson monument, tall and pale, and on the wet grass and the paths where no one was walking now. It fell on Register House, Robert Adam's fine front of stone facing the end of Princes Street, with the statue of Wellington in the rain before it, the bronze dark and shining. And it fell on the General Post Office itself, which stands just there, on Waterloo Place, a long handsome building of pale stone with a row of tall windows and a wide flight of steps, and a clock, and the royal arms in the pediment, looking down toward the hollow where the station lies.",
+    "metaDescription": "The late letter window of the General Post Office on Waterloo Place in Edinburgh, after the night mail has gone: a rainy Victorian sleep story in one soft British voice."
+  },
+  {
     "youtubeId": "KAojNtVHlUg",
     "kind": "night",
     "night": 43,
