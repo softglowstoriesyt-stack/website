@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
 import { nightsForTheme, themeHubs } from "../../lib/episodes";
+import { guides } from "../../data/guides";
 
 export function getStaticPaths() {
   return themeHubs.map((theme) => ({
@@ -16,6 +17,12 @@ interface Props {
 
 const { theme } = Astro.props;
 const nights = nightsForTheme(theme.slug);
+const guideForTheme: Record<string, string> = {
+  christmas: "christmas-sleep-stories",
+  libraries: "library-and-bookshop-sleep-stories",
+  rain: "rain-sounds-for-sleep",
+};
+const guide = guides.find((item) => item.slug === guideForTheme[theme.slug]);
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -31,6 +38,7 @@ const crumbs = {
     <p class="crumbs"><a href="/">Tonight</a> / {theme.name}</p>
     <h1>{theme.name}</h1>
     <p class="lede">{theme.blurb}</p>
+    {guide && <p class="voice-note">Guide: <a href={`/guides/${guide.slug}/`}>{guide.title}</a></p>}
     <ul class="grid">
       {nights.map((episode) => <NightCard episode={episode} />)}
     </ul>
