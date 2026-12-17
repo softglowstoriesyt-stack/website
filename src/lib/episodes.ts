@@ -41,6 +41,8 @@ export type Episode = {
   still?: string | null;
   voiceFadesAt: string | null;
   chapters: Chapter[];
+  /** Rain only, no spoken story (R044): never called a sleep story or a voice. */
+  rainOnly?: boolean;
 };
 
 export type PlaylistLink = {
@@ -152,7 +154,7 @@ export function recentNights(exceptSlug: string, count = 3): Episode[] {
 }
 
 export function longListenFor(episode: Episode): { href: string; title: string; detail: string } {
-  const compilations = episodes.filter((item) => item.kind === "compilation" && item.public !== false);
+  const compilations = episodes.filter((item) => item.kind === "compilation" && item.public !== false && !item.rainOnly);
   const themed = compilations.find((item) =>
     item.themes.some((theme) => theme !== "compilation" && episode.themes.includes(theme)),
   );
@@ -166,6 +168,7 @@ export function longListenFor(episode: Episode): { href: string; title: string; 
 }
 
 export function keywordLine(episode: Episode): string {
+  if (episode.rainOnly) return `Rain sounds for sleeping · no spoken story · no music · ${spokenLength(episode)}`;
   const withWhat = episode.themes.includes("snow")
     ? "snow"
     : episode.themes.includes("sea")

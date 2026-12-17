@@ -206,7 +206,8 @@ def main() -> None:
         save_jpeg(draw_og(still, episode["title"]), OUT / f"{slug}-og.jpg", 74)
         save_jpeg(draw_pin(still, episode["title"], episode.get("summary") or ""), OUT / f"{slug}-pin.jpg", 74)
         save_jpeg(draw_story(still, episode["title"]), OUT / f"{slug}-story.jpg", 70)
-        if still:
+        # keepStill: the hero still was chosen by hand (for example a source night's plate); leave it alone.
+        if still and not episode.get("keepStill"):
             plate = text_free(still)
             webp = stills / f"{slug}.webp"
             save_webp(plate, webp)

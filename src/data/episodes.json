@@ -2347,6 +2347,129 @@
     "still": "/images/stills/nine-hours.webp"
   },
   {
+    "youtubeId": "QE0Vg5fNZ-g",
+    "kind": "compilation",
+    "night": null,
+    "slug": "victorian-christmas-nights",
+    "title": "Victorian Christmas Sleep Stories",
+    "seoTitle": "Victorian Christmas Sleep Stories | 8 Hour Compilation | Soft British Voice, No Music",
+    "spotifyUrl": "",
+    "published": "2026-12-14",
+    "publishedAt": "2026-12-14T02:30:35+02:00",
+    "durationSeconds": 29940,
+    "lengthLabel": "8 hr 19 min",
+    "themes": [
+      "rain",
+      "snow",
+      "christmas",
+      "compilation"
+    ],
+    "place": "Berwick-upon-Tweed, Haworth, Durham, Chester",
+    "year": null,
+    "summary": "Four Victorian Christmas nights, back to back: the Christmas Eve mail at Berwick, a snowed-in inn at Haworth, a Durham bakehouse, and a holly-hung tavern in Chester.",
+    "metaDescription": "Eight hours of Victorian Christmas sleep stories in one soft British voice: the Christmas Eve mail at Berwick, a snowed-in Haworth inn, a Durham bakehouse and a Chester tavern. Rain and snow at the windows, no music.",
+    "description": "Four Victorian Christmas nights, back to back: the Christmas Eve mail at Berwick, a snowed-in inn at Haworth, a Durham bakehouse, and a holly-hung tavern in Chester.\n\nEach night is told in full in one soft British voice. When a voice fades, the rain or the winter wind goes on outside the windows until the next night begins, so the whole eight hours stay unbroken. There is no music and no thunder.\n\nThe stories are narrated by an AI British male voice over painted Victorian scenes, with recorded rain or winter wind beds.",
+    "settle": "Four Christmas rooms in one long night: a lamp at a carriage door in Berwick, a fire in a Haworth inn, warm ovens in Durham, holly on the beams in Chester. Set the phone face down.",
+    "opening": null,
+    "voiceFadesAt": null,
+    "chapters": [
+      {
+        "at": "0:00:00",
+        "title": "Christmas Eve on the Edinburgh Mail at Berwick"
+      },
+      {
+        "at": "1:59:40",
+        "title": "Haworth, Snowed In: Christmas at a Village Inn"
+      },
+      {
+        "at": "4:09:20",
+        "title": "Durham at Christmas: The Baker Who Kept the Ovens Warm"
+      },
+      {
+        "at": "6:19:00",
+        "title": "Chester: A Tavern Keeper's Holly-Hung Night"
+      }
+    ],
+    "id": "c10",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/edinburgh-mail-at-berwick.webp",
+    "keepStill": true
+  },
+  {
+    "youtubeId": "Xs-s1JCzjZA",
+    "kind": "compilation",
+    "night": null,
+    "slug": "exeter-bookshop-rain",
+    "title": "Rain on an Exeter Bookshop Window",
+    "seoTitle": "Rain on an Exeter Bookshop Window | 9 Hours Rain Sounds for Sleeping, No Music",
+    "spotifyUrl": "",
+    "published": "2026-12-07",
+    "publishedAt": "2026-12-07T02:30:08+02:00",
+    "durationSeconds": 32400,
+    "lengthLabel": "9 hr",
+    "themes": [
+      "rain",
+      "library",
+      "compilation"
+    ],
+    "rainOnly": true,
+    "place": "Exeter",
+    "year": null,
+    "summary": "Nine hours of rain on an Exeter bookshop window, one lamp lit inside. No voice and no music: rain only, until morning.",
+    "metaDescription": "Nine hours of rain sounds for sleeping: rain on a Victorian bookshop window in Exeter, one lamp lit inside. No voice, no music, no thunder.",
+    "description": "Nine hours of rain on an Exeter bookshop window, one lamp lit inside. No voice and no music: rain only, until morning.\n\nThis one has no spoken story. It is for the nights when you already know the stories and only want the rain to run for hours, steady on the glass, with no thunder.\n\nThe picture is a painted Victorian bookshop with a looping rain motion. The rain sounds are a recorded rain bed.",
+    "settle": "Exeter. Rain on a bookshop window, one lamp inside, no voice tonight. Set the phone face down and let the rain run.",
+    "opening": null,
+    "voiceFadesAt": null,
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "Rain on an Exeter bookshop window"
+      },
+      {
+        "at": "1:00:00",
+        "title": "Rain, the second hour"
+      },
+      {
+        "at": "2:00:00",
+        "title": "Rain, the third hour"
+      },
+      {
+        "at": "3:00:00",
+        "title": "Rain, the fourth hour"
+      },
+      {
+        "at": "4:00:00",
+        "title": "Rain, the fifth hour"
+      },
+      {
+        "at": "5:00:00",
+        "title": "Rain, the sixth hour"
+      },
+      {
+        "at": "6:00:00",
+        "title": "Rain, the seventh hour"
+      },
+      {
+        "at": "7:00:00",
+        "title": "Rain, the eighth hour"
+      },
+      {
+        "at": "8:00:00",
+        "title": "Rain, the ninth hour"
+      }
+    ],
+    "id": "c11",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/exeter-bookshop-rain.webp"
+  },
+  {
     "youtubeId": "-djUdS1BpTU",
     "kind": "short",
     "night": null,

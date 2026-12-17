@@ -6,6 +6,7 @@ import ShareBar from "../../components/ShareBar.astro";
 import AwakeStrip from "../../components/AwakeStrip.astro";
 import NightCard from "../../components/NightCard.astro";
 import SubscribeButton from "../../components/SubscribeButton.astro";
+import { guides } from "../../data/guides";
 import {
   chapterHref,
   documentTitle,
@@ -117,6 +118,7 @@ const spotify = spotifyHref(episode);
 
 const town = townFor(episode);
 const themeLinks = themesFor(episode);
+const guideLinks = guides.filter((guide) => guide.nights.includes(episode.slug));
 const { prev, next } = neighbours(episode);
 const fromTown = nightsInTown(town?.slug ?? "").filter((item) => item.slug !== episode.slug).slice(0, 3);
 const themeLine = episode.themes
@@ -196,7 +198,7 @@ const themeLine = episode.themes
     </div>
     <p class="voice-links">
       <a href={youtubeWatchUrl(episode.youtubeId)}>Listen on YouTube</a>
-      <a href={spotify}>Listen on Spotify</a>
+      {!episode.rainOnly && <a href={spotify}>Listen on Spotify</a>}
     </p>
     <ShareBar
       title={episode.title}
@@ -209,8 +211,12 @@ const themeLine = episode.themes
       commentsUrl={`${youtubeWatchUrl(episode.youtubeId)}#comments`}
     />
     {
-      !episode.spotifyUrl?.includes("/episode/") && episode.kind !== "short" && (
-        <p class="voice-note">Spotify opens the show. This night is listed there.</p>
+      !episode.spotifyUrl?.includes("/episode/") && episode.kind !== "short" && !episode.rainOnly && (
+        <p class="voice-note">
+          {episode.kind === "compilation"
+            ? "Spotify opens the show, where each of these nights is listed on its own."
+            : "Spotify opens the show. This night is listed there."}
+        </p>
       )
     }
 
@@ -289,6 +295,19 @@ const themeLine = episode.themes
       {prev && <a href={`/nights/${prev.slug}/`}>Previous night</a>}
       {next && <a href={`/nights/${next.slug}/`}>Next night</a>}
     </nav>
+    {
+      guideLinks.length > 0 && (
+        <p class="voice-note">
+          In the guides:{" "}
+          {guideLinks.map((guide, index) => (
+            <>
+              {index > 0 ? ", " : ""}
+              <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+            </>
+          ))}
+        </p>
+      )
+    }
     {
       fromTown.length > 0 && town && (
         <p class="voice-note">
