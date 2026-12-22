@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { episodes } from "../lib/episodes";
+import { episodes, youtubeThumb } from "../lib/episodes";
 
 export const prerender = true;
 
@@ -17,16 +17,22 @@ export const GET: APIRoute = () => {
   const body = episodes
     .map((episode) => {
       const loc = `${site}/nights/${episode.slug}/`;
-      const thumb = `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`;
+      const thumb = youtubeThumb(episode);
       const description = episode.summary.slice(0, 1800);
+      const pubDate = episode.publishedAt ?? `${episode.published}T00:30:00+00:00`;
+      // Google Video Sitemap spec allows video:duration up to 28800 seconds (8 hours).
+      const duration =
+        episode.durationSeconds && episode.durationSeconds > 0 && episode.durationSeconds <= 28800
+          ? `\n      <video:duration>${Math.round(episode.durationSeconds)}</video:duration>`
+          : "";
       return `  <url>
     <loc>${xml(loc)}</loc>
     <video:video>
       <video:thumbnail_loc>${xml(thumb)}</video:thumbnail_loc>
       <video:title>${xml(episode.title)}</video:title>
       <video:description>${xml(description)}</video:description>
-      <video:player_loc>${xml(`https://www.youtube-nocookie.com/embed/${episode.youtubeId}`)}</video:player_loc>
-      <video:publication_date>${xml(episode.published)}T00:00:00+00:00</video:publication_date>
+      <video:player_loc>${xml(`https://www.youtube-nocookie.com/embed/${episode.youtubeId}`)}</video:player_loc>${duration}
+      <video:publication_date>${xml(pubDate)}</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
     </video:video>
