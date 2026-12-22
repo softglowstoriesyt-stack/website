@@ -1,5 +1,83 @@
 [
   {
+    "youtubeId": "RCQVJXR9ECc",
+    "kind": "night",
+    "night": 33,
+    "slug": "stamford-schoolhouse",
+    "title": "A Rainy Night in the Stamford Schoolhouse | Victorian Sleep Story",
+    "seoTitle": "A Rainy Night in the Stamford Schoolhouse",
+    "spotifyUrl": "",
+    "published": "2026-12-22",
+    "publishedAt": "2026-12-22T02:30:00+02:00",
+    "durationSeconds": 5400,
+    "lengthLabel": "1 h 30 min",
+    "themes": [
+      "rain",
+      "christmas"
+    ],
+    "place": "Stamford",
+    "year": 1890,
+    "summary": "Rain on a limestone schoolhouse in Stamford on the first evening of the Christmas holiday, the stove still warm in the empty room.",
+    "description": "Lincolnshire, 1890. Stamford, the River Welland, St Peter's Street, All Saints, the Great North Road, Ketton stone and Collyweston slates are real; Chapel Yard Schoolhouse, Mr Henry Frisby, Mrs Mary Frisby and the pupil name Tebbutt are invented. This is not Stamford School and not the High School on St Martin's.\n\nThe voice fades at 00:44:13 and the rain carries on alone to the hour-and-a-half mark.",
+    "opening": "Rain on a limestone schoolhouse in Stamford on the first evening of the Christmas holiday, the stove still warm in the empty room.\n\nTonight December rain falls over Stamford, the last lesson is already over, and the schoolmaster puts the empty schoolroom away before going through to the parlour.\n\nAn empty yard after four o'clock, inkstands and copybooks put in order, the stove banked, tea in the attached parlour, and one last look at the long room in the dark. No plot, no danger, nothing to follow tonight.",
+    "settle": "Stamford, 1890. December rain on the Collyweston slates of an empty schoolhouse. The stove still warm. Set the phone face down.",
+    "voiceFadesAt": "00:44:13",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "The Stamford Schoolhouse"
+      },
+      {
+        "at": "04:07",
+        "title": "The Yard after Four o'Clock"
+      },
+      {
+        "at": "09:01",
+        "title": "The Inkstands and the Long Desks"
+      },
+      {
+        "at": "13:15",
+        "title": "The Copybooks in their Pigeonholes"
+      },
+      {
+        "at": "16:39",
+        "title": "The Map and the Stove"
+      },
+      {
+        "at": "21:41",
+        "title": "The Porch, the Bell, and the Register"
+      },
+      {
+        "at": "26:44",
+        "title": "Across the Passage"
+      },
+      {
+        "at": "30:13",
+        "title": "A Book by the Parlour Lamp"
+      },
+      {
+        "at": "35:07",
+        "title": "The Windows on St Peter's Street"
+      },
+      {
+        "at": "38:31",
+        "title": "The Schoolroom in the Dark"
+      },
+      {
+        "at": "44:13",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n33",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/stamford-schoolhouse.webp",
+    "storyOpening": "In a limestone schoolhouse north of the Welland in Stamford, the stove is still warm, and the rain is falling on the Collyweston slates, and the long room is empty, the last lesson having ended that afternoon.\n\nStamford takes its name from a stony ford. The town grew where the old north road, the Great North Road, which follows the line of Ermine Street, crossed the River Welland, and it still sits there, on a gentle hill on the north bank, with the parish of St Martin's on the south bank, and the river going between them under the bridge, brown and quiet tonight, taking the rain. The houses are of a pale limestone, most of it from Ketton, a few miles off, and the roofs, a great many of them, are of Collyweston slate, a grey-green, slightly uneven stone that shines when it is wet, as it is wet now, all over the town, a low, soft, continuous shining, street after street, from Scotgate down to the water. There are five medieval parish churches in this small place, more than a town of this size has any ordinary right to, and their towers and their dark windows are part of the evening, the way the river is part of the evening, and the way the rain is.\n\nFor a long time Stamford lived by the coaches. The Great North Road ran through it, and the inns were busy, and the yards were full of horses, and the town was a stage on the way from London to York. By the early eighteen-fifties the new main line was running through Peterborough, not through Stamford, and the coaching trade fell away, and the stone streets, which might have been pulled about and built over, were left, in large part, as they were. The houses kept their pale lime fronts. The slates stayed on the roofs. The churches kept their places. And the town, on a wet December evening in 1890, has still the look of a place that was finished some time ago, and has been carefully kept, and is not in any hurry to be otherwise.",
+    "metaDescription": "An empty Victorian schoolhouse in Stamford on the first evening of the Christmas holiday: a rainy sleep story in one soft British voice, the stove still warm."
+  },
+  {
     "youtubeId": "QrVT96KFBG4",
     "kind": "night",
     "night": 12,
