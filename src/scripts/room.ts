@@ -538,8 +538,9 @@ function bindShare() {
 
 function nextCadence(): Date | undefined {
   const zone = "America/New_York";
-  const wanted = new Set([1, 2, 5]);
   const now = Date.now();
+  // Mon/Tue/Fri ET until 31.12.2026, then Mon/Fri ET (2 nights/week from 1.1.2027).
+  const wantedFor = (year: number) => (year >= 2027 ? new Set([1, 5]) : new Set([1, 2, 5]));
   for (let day = 0; day < 10; day += 1) {
     const probe = new Date(now + day * 86_400_000);
     const parts = new Intl.DateTimeFormat("en-US", {
@@ -554,7 +555,7 @@ function nextCadence(): Date | undefined {
     const month = Number(value("month"));
     const date = Number(value("day"));
     const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(value("weekday"));
-    if (!wanted.has(weekday)) continue;
+    if (!wantedFor(year).has(weekday)) continue;
     const guess = Date.UTC(year, month - 1, date, 19, 30);
     const shown = new Intl.DateTimeFormat("en-US", {
       timeZone: zone,
