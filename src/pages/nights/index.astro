@@ -34,7 +34,7 @@ const filters = [
     <div class="filters" role="toolbar" aria-label="Theme">
       {
         filters.map((filter) => (
-          <button type="button" data-filter={filter.id} aria-pressed={filter.id === "all" ? "true" : "false"}>
+          <button type="button" id={filter.id === "all" ? undefined : filter.id} data-filter={filter.id} aria-pressed={filter.id === "all" ? "true" : "false"}>
             {filter.label}
           </button>
         ))

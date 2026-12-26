@@ -652,6 +652,7 @@ h1 {
 }
 
 .filters {
+  scroll-margin-top: 8rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -659,6 +660,7 @@ h1 {
 }
 
 .filters button {
+  scroll-margin-top: 8rem;
   font: inherit;
   color: var(--ink);
   background: transparent;
