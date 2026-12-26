@@ -1,5 +1,82 @@
 [
   {
+    "youtubeId": "cM5epROTXRs",
+    "kind": "night",
+    "night": 38,
+    "slug": "keswick-pencil-works",
+    "title": "A Rainy Night at the Pencil Works in Keswick | Victorian Sleep Story",
+    "seoTitle": "A Rainy Night at the Pencil Works in Keswick",
+    "spotifyUrl": "",
+    "published": "2026-12-26",
+    "publishedAt": "2026-12-26T02:30:05+02:00",
+    "durationSeconds": 6000,
+    "lengthLabel": "1 h 40 min",
+    "themes": [
+      "rain"
+    ],
+    "place": "Keswick",
+    "year": 1888,
+    "summary": "Rain on the slates of a small pencil works by the River Greta in Keswick, the water wheel stopped for the night.",
+    "description": "Cumberland, 1888. Keswick, the River Greta, Greta Bridge, Borrowdale, Seathwaite, Skiddaw, Derwentwater and the Moot Hall are real; Stanger's Pencil Works, John and Agnes Tyson, Will Dixon and Mrs Bowness are invented. This is not any of the real Keswick pencil firms.\n\nThe voice fades at 00:45:33 and the rain carries on alone to 1:40.",
+    "opening": "Rain on the slates of a small pencil works by the River Greta in Keswick, the water wheel stopped for the night.\n\nTonight December rain comes down Borrowdale onto Keswick, the water wheel is stopped for the night, and a foreman puts a small pencil works to bed before walking home over the Greta.\n\nA wheel slowing to a stop, cedar slats racked by the stove, the last tray of leads laid in and pressed, black dust swept from a worn floor, tea in the office, and a wet walk past the Moot Hall to a lit window. No plot, no danger, nothing to follow tonight.",
+    "settle": "Keswick, 1888. December rain on the slates of a small pencil works by the River Greta. The water wheel stopped for the night. Set the phone face down.",
+    "voiceFadesAt": "00:45:33",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "The Keswick Pencil Works"
+      },
+      {
+        "at": "4:22",
+        "title": "After the Wheel Is Stopped"
+      },
+      {
+        "at": "8:45",
+        "title": "The Cedar Slats in Their Stacks"
+      },
+      {
+        "at": "14:06",
+        "title": "Leads Laid in the Grooves"
+      },
+      {
+        "at": "18:55",
+        "title": "The Press and the Clamps"
+      },
+      {
+        "at": "23:38",
+        "title": "Sweeping the Black Dust"
+      },
+      {
+        "at": "27:50",
+        "title": "Tea by the Office Stove"
+      },
+      {
+        "at": "32:31",
+        "title": "The Window over the Greta"
+      },
+      {
+        "at": "36:10",
+        "title": "Over Greta Bridge in the Rain"
+      },
+      {
+        "at": "40:12",
+        "title": "A Town Gone to Sleep"
+      },
+      {
+        "at": "00:45:33",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n38",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/keswick-pencil-works.webp",
+    "storyOpening": "Beside the River Greta in Keswick, the water wheel has just been stopped, and the rain is coming down the slates of a small pencil works, where one lamp is still lit.\n\nKeswick lies at the head of a long green valley, with Skiddaw behind it and the water of Derwentwater spread out in front of it, and south of the lake the valley of Borrowdale runs up into the fells, narrowing as it goes, until at the top, near the farm at Seathwaite, there is a hillside where men once dug for something found nowhere else in quite the same way. They called it wad. It was graphite, very pure, black and soft and greasy to the touch, and it came out of the fell in lumps that could be sawn into sticks and used, just as they were, to make a clean grey line on paper. The shepherds of the valley used it first to mark their sheep. In 1582, William Camden came through the north of England and wrote of the famous mine of wad, or black lead, and after that the world came to want it, for drawing and for writing, and Keswick, at the foot of the valley, became the town where it was made into pencils.\n\nAt first the pencils were made in small workshops, in back rooms and sheds, by men who sawed the wad and laid it in grooves of wood and glued the wood shut over it. The first record of a proper pencil factory in the town is from 1832. Then more came, and they settled where the mills had always settled, along the Greta, which comes down out of the fells fast and cold and is willing to turn a wheel all day for anyone who builds a weir and a race. When the railway reached Keswick in the eighteen-sixties, the town grew, and the pencil mills grew with it, and on a wet evening in December 1888 there are lamps in several of them, and wheels turning in some, and in one of them, a small one, the wheel has stopped, and the man who stopped it is standing in the doorway of the wheel house, watching the last of the water go past.",
+    "metaDescription": "A small pencil works by the River Greta in Keswick, the water wheel stopped for the night: a rainy Victorian sleep story in one soft British voice."
+  },
+  {
     "youtubeId": "RCQVJXR9ECc",
     "kind": "night",
     "night": 33,
