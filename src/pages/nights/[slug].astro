@@ -24,6 +24,7 @@ import {
   kindLabel,
   longListenFor,
   ogCard,
+  playlists,
   startPlaylist,
   storyName,
   paragraphs,
@@ -61,21 +62,34 @@ const thumb = youtubeThumb(episode);
 const banner = heroImage(episode) ?? "/images/street/street-960.webp";
 const longListen = longListenFor(episode);
 const featured = featuredEpisodes().filter((item) => item.public !== false).slice(0, 3);
+const duration = isoDuration(episode.durationSeconds);
+const isPublic = episode.public !== false;
+const publisher = {
+  "@type": "Organization",
+  name: "Soft Glow Stories",
+  url: "https://softglowstories.com/",
+  logo: { "@type": "ImageObject", url: "https://softglowstories.com/images/avatar.webp" },
+};
+// Shorts carry upload boilerplate ("AI-narrated. Full night: ...") as their summary; describe the clip from its full night instead.
+const fullNightForShort = episode.kind === "short" && episode.fullNightId ? episodeById(episode.fullNightId) : undefined;
+const schemaDescription =
+  episode.kind === "short" && (/^AI-narrated/i.test(episode.summary) || episode.summary.includes("•") || !episode.summary.trim())
+    ? `A short clip from ${fullNightForShort ? storyName(fullNightForShort) : "a Soft Glow Stories night"}: a quiet Victorian sleep story in one soft British voice, with rain at the window and no music.`
+    : episode.summary;
 const videoLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
   name: episode.title,
-  description: episode.summary,
-  thumbnailUrl: thumb,
-  uploadDate: episode.published,
+  description: schemaDescription,
+  thumbnailUrl: [thumb, `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`],
+  uploadDate: episode.publishedAt ?? `${episode.published}T00:30:00+00:00`,
   embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeId}`,
   contentUrl: youtubeWatchUrl(episode.youtubeId),
   url: pageUrl,
   inLanguage: "en-GB",
-  publisher: { "@type": "Organization", name: "Soft Glow Stories" },
+  isFamilyFriendly: true,
+  publisher,
 };
-videoLd.uploadDate = episode.publishedAt ?? `${episode.published}T00:30:00+00:00`;
-const duration = isoDuration(episode.durationSeconds);
 if (duration) videoLd.duration = duration;
 
 const crumbsLd = {
@@ -88,8 +102,9 @@ const crumbsLd = {
   ],
 };
 
-const jsonLd: Record<string, unknown>[] = [videoLd, crumbsLd];
-if (episode.spotifyUrl?.includes("/episode/")) {
+// The unlisted old Edinburgh night mail stays out of video markup, as it stays out of listings and sitemaps.
+const jsonLd: Record<string, unknown>[] = isPublic ? [videoLd, crumbsLd] : [crumbsLd];
+if (isPublic && episode.spotifyUrl?.includes("/episode/")) {
   const podcast: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "PodcastEpisode",
@@ -103,6 +118,20 @@ if (episode.spotifyUrl?.includes("/episode/")) {
   };
   if (duration) podcast.duration = duration;
   jsonLd.push(podcast);
+  const audioLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "AudioObject",
+    name: episode.title,
+    description: schemaDescription,
+    contentUrl: episode.spotifyUrl,
+    url: episode.spotifyUrl,
+    uploadDate: episode.publishedAt ?? `${episode.published}T00:30:00+00:00`,
+    inLanguage: "en-GB",
+    publisher,
+    isPartOf: { "@type": "PodcastSeries", name: "Soft Glow Stories", url: siteLinks.spotify },
+  };
+  if (duration) audioLd.duration = duration;
+  jsonLd.push(audioLd);
 }
 
 const about = paragraphs(episode.description).filter((paragraph) => paragraph !== episode.summary);
@@ -121,6 +150,28 @@ const town = townFor(episode);
 const themeLinks = themesFor(episode);
 const guideLinks = guides.filter((guide) => guide.nights.includes(episode.slug));
 const { prev, next } = neighbours(episode);
+const hasSpotifyEpisode = Boolean(episode.spotifyUrl?.includes("/episode/"));
+/** The YouTube playlist that matches this night's theme, falling back to every night in one playlist. */
+const themePlaylist = (() => {
+  const byId = (id: string) => playlists.find((item) => item.id === id);
+  let pick;
+  if (episode.kind === "compilation") pick = byId("compilations");
+  else if (episode.themes.includes("sea")) pick = byId("sea");
+  else if (episode.themes.includes("train")) pick = byId("train");
+  else if (episode.themes.includes("library")) pick = byId("library");
+  else if (episode.themes.includes("snow") || episode.themes.includes("christmas")) pick = byId("snow");
+  if (pick && pick.url.includes("list=")) return { href: pick.url, label: pick.id === "compilations" ? "long nights" : pick.label.replace(" / ", " and ").toLowerCase() };
+  if (episode.themes.includes("rain")) return { href: "https://www.youtube.com/playlist?list=PLV8ckrG6Xwk8", label: "rainy nights" };
+  return { href: "https://www.youtube.com/playlist?list=PLFS6fbANPWiA", label: "all nights" };
+})();
+/** Next quiet night: the following night in the series, or for the newest night, a long night or a compilation's first room. */
+const nextQuiet = (() => {
+  if (next) return next;
+  if (episode.kind === "short" && fullNight && fullNight.public !== false) return fullNight;
+  if (prev) return prev;
+  return related.find((item) => item.kind === "night") ?? featured[0];
+})();
+const nextQuietLabel = next || (episode.kind === "short" && fullNight) ? (next ? "Next quiet night" : "The full night") : "Another quiet night";
 const fromTown = nightsInTown(town?.slug ?? "").filter((item) => item.slug !== episode.slug).slice(0, 3);
 const themeLine = episode.themes
   .filter((theme) => theme !== "short")
@@ -199,10 +250,26 @@ const themeLine = episode.themes
         <span class="subscribe-note">New nights every Monday and Friday.</span>
       </p>
     </div>
-    <p class="voice-links">
-      <a href={youtubeWatchUrl(episode.youtubeId)}>Listen on YouTube</a>
-      {!episode.rainOnly && <a href={spotify}>Listen on Spotify</a>}
-    </p>
+    <section class="listen-path" aria-labelledby="listen-path-title">
+      <h2 id="listen-path-title">Keep listening</h2>
+      <p class="voice-links">
+        <a href={youtubeWatchUrl(episode.youtubeId)} rel="noopener noreferrer">Listen on YouTube</a>
+        <a href={themePlaylist.href} rel="noopener noreferrer">Listen on the {themePlaylist.label} playlist</a>
+        {!episode.rainOnly && <a href={spotify} rel="noopener noreferrer">Listen on Spotify</a>}
+      </p>
+      <p class="listen-next">
+        {nextQuiet && (
+          <>
+            <span class="listen-label">{nextQuietLabel}:</span>{" "}
+            <a href={`/nights/${nextQuiet.slug}/`}>{storyName(nextQuiet)}</a>
+            {" · "}
+          </>
+        )}
+        <a href="/guides/calm-bedtime-stories/">Calm bedtime stories</a>
+        {" · "}
+        <a href="/sleep-timer/">Sleep timer</a>
+      </p>
+    </section>
     <ShareBar
       title={episode.title}
       url={pageUrl}
