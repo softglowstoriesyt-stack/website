@@ -16,6 +16,14 @@ interface Props {
 }
 
 const { theme } = Astro.props;
+const themeMeta: Record<string, string> = {
+  rain: "Rainy Victorian sleep stories for bedtime: tea rooms, mills, and rooms with the window shut against the rain. Soft British voice, no music.",
+  sea: "Victorian sleep stories by the sea: harbours, ships' cabins, and a lamp above the water, with rain or waves outside. Soft British voice, no music.",
+  train: "Night train and mail sleep stories: rainy Victorian sorting carriages, stations, and a quiet berth. Soft British voice, no music.",
+  libraries: "Library and bookshop sleep stories: rainy Victorian shelves, bindings, and a lamp left on after closing. Soft British voice, no music.",
+  inns: "Inn and tavern sleep stories: rainy Victorian coaching inns, taverns, and a fire banked for the night. Soft British voice, no music.",
+  christmas: "Christmas and winter Victorian sleep stories: holly, snow, and December rain in quiet British towns. Soft British voice, no music.",
+};
 const nights = nightsForTheme(theme.slug);
 const guideForTheme: Record<string, string> = {
   christmas: "christmas-sleep-stories",
@@ -33,7 +41,7 @@ const crumbs = {
 };
 ---
 
-<Base title={theme.name} description={theme.blurb} jsonLd={crumbs}>
+<Base title={theme.name} description={themeMeta[theme.slug] ?? theme.blurb} jsonLd={crumbs}>
   <div class="wrap page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / {theme.name}</p>
     <h1>{theme.name}</h1>

@@ -7,7 +7,28 @@ import { episodes, placeNames, shelves } from "../../lib/episodes";
 const groups = shelves(episodes.filter((episode) => episode.public !== false));
 const places = placeNames();
 const description =
-  "Browse Soft Glow Stories by place and by theme: rain, sea, train, snow, and the long nights.";
+  "Every Soft Glow Stories night: rainy Victorian sleep stories by town and theme, with rain, sea, train, snow and long nights. Soft British voice, no music.";
+
+const publicNights = episodes.filter((episode) => episode.public !== false);
+const collectionLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "All nights",
+  description,
+  url: new URL("/nights/", Astro.site).href,
+  inLanguage: "en-GB",
+  isPartOf: { "@type": "WebSite", name: "Soft Glow Stories", url: new URL("/", Astro.site).href },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: publicNights.length,
+    itemListElement: publicNights.map((episode, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: episode.title,
+      url: new URL(`/nights/${episode.slug}/`, Astro.site).href,
+    })),
+  },
+};
 
 const filters = [
   { id: "all", label: "All" },
@@ -20,7 +41,7 @@ const filters = [
 ];
 ---
 
-<Base title="All nights" description={description}>
+<Base title="All nights" description={description} jsonLd={collectionLd}>
   <div class="wrap" data-catalogue>
     <header class="page-intro" id="places">
       <p class="eyebrow">By place and theme</p>
