@@ -71,7 +71,8 @@ const renderParagraph = (text: string) =>
       return match ? '<a href="' + escapeHtml(match[2]) + '">' + escapeHtml(match[1]) + "</a>" : escapeHtml(part);
     })
     .join("");
-const documentTitle = guide.metaTitle ? `${guide.metaTitle} · Soft Glow Stories` : undefined;
+// Search titles stay as written (no brand suffix) so they are not cut off in results.
+const documentTitle = guide.metaTitle ?? undefined;
 ---
 
 <Base title={guide.title} documentTitle={documentTitle} description={guide.description} image={image} imageAlt={image ? storyName(nights[0]) : undefined} jsonLd={[article, crumbs, itemList]}>

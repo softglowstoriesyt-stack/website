@@ -1,5 +1,5 @@
 ---
-import { cardImage, kindLabel, prettyLength, type Episode } from "../lib/episodes";
+import { cardImage, imageAlt, kindLabel, prettyLength, type Episode } from "../lib/episodes";
 
 interface Props {
   episode: Episode;
@@ -13,7 +13,7 @@ const themes = episode.themes.join(" ");
     <div class="card-media">
       <img
         src={cardImage(episode)}
-        alt=""
+        alt={imageAlt(episode)}
         width="480"
         height="360"
         loading="lazy"

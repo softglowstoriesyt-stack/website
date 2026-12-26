@@ -37,6 +37,7 @@ import {
   youtubeThumb,
   youtubeWatchUrl,
   type Episode,
+  imageAlt,
 } from "../../lib/episodes";
 
 export function getStaticPaths() {
@@ -160,7 +161,7 @@ const themeLine = episode.themes
 
     {
       episode.storyOpening?.trim() && (
-        <section class="story reading">
+        <section class="story reading" id="story-opening">
           <h2>The story opening</h2>
           <p>{openingExcerpt(episode.storyOpening)}</p>
         </section>
@@ -190,6 +191,7 @@ const themeLine = episode.themes
         id={episode.youtubeId}
         title={episode.title}
         poster={banner}
+        posterAlt={imageAlt(episode)}
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
       />
       <p class="subscribe-row">
@@ -210,6 +212,7 @@ const themeLine = episode.themes
       storyImage={storyCard(episode)}
       pinImage={pinCard(episode)}
       commentsUrl={`${youtubeWatchUrl(episode.youtubeId)}#comments`}
+      thumbAlt={imageAlt(episode)}
     />
     {
       !episode.spotifyUrl?.includes("/episode/") && episode.kind !== "short" && !episode.rainOnly && (

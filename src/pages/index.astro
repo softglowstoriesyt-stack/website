@@ -22,13 +22,14 @@ import {
   tonightEpisode,
   youtubeThumb,
   youtubeWatchUrl,
+  imageAlt,
 } from "../lib/episodes";
 
 const tonight = tonightEpisode();
 const startHere = startHereEpisodes();
 const still = heroImage(tonight) || youtubeThumb(tonight);
 
-const description = "Rainy Victorian sleep stories set in real British towns: coaching inns, bookshops, bakehouses and lighthouses, told in one soft British voice with rain at the window.";
+const description = "Rainy Victorian sleep stories in British towns: coaching inns, bookshops, bakehouses and lighthouses, in one soft British voice, with rain at the windows.";
 const brandTitle = "Soft Glow Stories | Cosy Rainy Sleep Stories";
 const image = youtubeThumb(tonight);
 const chooser = episodes
@@ -101,7 +102,7 @@ if (duration) video.duration = duration;
       <div class="cinema-sticky">
         <div class="cinema-stage" data-cinema-stage aria-hidden="true">
           <div class="cine-plate cine-far">
-            <img class="cine-still" src={still} alt="" width="1280" height="720" fetchpriority="high" decoding="sync" />
+            <img class="cine-still" src={still} alt={imageAlt(tonight)} width="1280" height="720" fetchpriority="high" decoding="sync" />
             <span class="cine-signglow"></span>
           </div>
           <div class="cine-plate cine-mid"></div>
@@ -157,7 +158,7 @@ if (duration) video.duration = duration;
       </div>
       <div class="tonight-media">
         <div class="still-frame">
-          <NightFrame id={tonight.youtubeId} title={tonight.title} poster={still} />
+          <NightFrame id={tonight.youtubeId} title={tonight.title} poster={still} posterAlt={imageAlt(tonight)} />
           <div class="rain-layer" aria-hidden="true"></div>
           <div class="rain-layer far" aria-hidden="true"></div>
           <div class="lamp-glow" aria-hidden="true"></div>
@@ -219,6 +220,7 @@ if (duration) video.duration = duration;
       storyImage={storyCard(tonight)}
       pinImage={pinCard(tonight)}
       commentsUrl={`${youtubeWatchUrl(tonight.youtubeId)}#comments`}
+      thumbAlt={imageAlt(tonight)}
     />
     </div>
 

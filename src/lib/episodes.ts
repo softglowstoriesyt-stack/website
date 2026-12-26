@@ -222,6 +222,32 @@ export function storyParagraphs(episode: Episode): string[] {
 }
 
 /** Smaller 16:9-ish frame for grids. hqdefault is reliable and light. */
+/**
+ * Descriptive alt text for a night's still or thumbnail.
+ * Built from the story name and its one-line summary, kept short and calm.
+ */
+export function imageAlt(episode: Episode): string {
+  const name = storyName(episode).replace(/\s+/g, " ").trim();
+  let summary = (episode.summary || "").replace(/\s+/g, " ").trim();
+  // A few Shorts carry upload boilerplate rather than a description of the picture.
+  if (/^AI-narrated/i.test(summary) || summary.includes("•")) {
+    const full = episode.fullNightId ? episodes.find((item) => item.id === episode.fullNightId) : undefined;
+    summary = full ? (full.summary || "").replace(/\s+/g, " ").trim() : "";
+  }
+  summary = summary
+    .replace(/\s*[—-]\s*soft British voice, Victorian night, no music\.?$/i, "")
+    .replace(/\s*No voice and no music:[^.]*\.?$/i, "")
+    .replace(/,\s*soft British voice, Victorian night, no music\.?$/i, "")
+    .trim();
+  if (!summary) return `${name}: a warm, lamplit Victorian room at night`;
+  let text = `${name}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`;
+  if (text.length > 125) {
+    const cut = text.slice(0, 122);
+    text = cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "") + "…";
+  }
+  return text;
+}
+
 export function cardImage(episode: Episode): string {
   return `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`;
 }

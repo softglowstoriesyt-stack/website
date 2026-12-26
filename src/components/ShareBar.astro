@@ -8,9 +8,10 @@ interface Props {
   storyImage: string;
   pinImage?: string;
   commentsUrl: string;
+  thumbAlt?: string;
 }
 
-const { title, url, card, media, thumb, storyImage, pinImage, commentsUrl } = Astro.props;
+const { title, url, card, media, thumb, storyImage, pinImage, commentsUrl, thumbAlt = "" } = Astro.props;
 const text = `A calm bedtime story I listened to tonight: ${title}`;
 const message = `${text} ${url}`;
 const encodedText = encodeURIComponent(text);
@@ -34,7 +35,7 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
     <button type="button" data-copy data-copy-value={url}>Copy link</button>
   </div>
   <div class="share-frame">
-    <img src={thumb} width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <img src={thumb} width="1280" height="720" alt={thumbAlt} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
   </div>
   <p class="voice-links">
     <a href={storyImage} download>Save image for stories</a>
