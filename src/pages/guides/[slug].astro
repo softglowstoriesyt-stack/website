@@ -48,15 +48,38 @@ const crumbs = {
   ],
 };
 const others = guides.filter((item) => item.slug !== guide.slug);
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: guide.title,
+  numberOfItems: nights.length,
+  itemListElement: nights.map((episode, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: episode.title,
+    url: new URL("/nights/" + episode.slug + "/", Astro.site).href,
+  })),
+};
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Paragraphs may carry [label](/internal/path/) links; everything else is escaped text. */
+const renderParagraph = (text: string) =>
+  text
+    .split(/(\[[^\]]+\]\(\/[^)\s]*\))/g)
+    .map((part) => {
+      const match = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+      return match ? '<a href="' + escapeHtml(match[2]) + '">' + escapeHtml(match[1]) + "</a>" : escapeHtml(part);
+    })
+    .join("");
 const documentTitle = guide.metaTitle ? `${guide.metaTitle} · Soft Glow Stories` : undefined;
 ---
 
-<Base title={guide.title} documentTitle={documentTitle} description={guide.description} image={image} imageAlt={image ? storyName(nights[0]) : undefined} jsonLd={[article, crumbs]}>
+<Base title={guide.title} documentTitle={documentTitle} description={guide.description} image={image} imageAlt={image ? storyName(nights[0]) : undefined} jsonLd={[article, crumbs, itemList]}>
   <article class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / <a href="/guides/">Guides</a></p>
     <h1>{guide.title}</h1>
     <div data-guide-body>
-      {guide.paragraphs.map((paragraph) => (paragraph.startsWith("## ") ? <h2>{paragraph.slice(3)}</h2> : <p>{paragraph}</p>))}
+      {guide.paragraphs.map((paragraph) => (paragraph.startsWith("## ") ? <h2>{paragraph.slice(3)}</h2> : <p set:html={renderParagraph(paragraph)} />))}
       <p>
         {guide.close}{" "}
         {

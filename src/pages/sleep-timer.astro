@@ -4,7 +4,7 @@ import NightFrame from "../components/NightFrame.astro";
 import { episodes, heroImage, subscribeHref, tonightEpisode } from "../lib/episodes";
 
 const tonight = tonightEpisode();
-const compilations = episodes.filter((episode) => episode.kind === "compilation");
+const compilations = episodes.filter((episode) => episode.kind === "compilation" && episode.public !== false);
 const description = "A timer for the night. Choose 30, 60 or 90 minutes, or stop when the story ends.";
 const crumbs = {
   "@context": "https://schema.org",

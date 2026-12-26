@@ -32,7 +32,7 @@ const description = "Rainy Victorian sleep stories. One soft British voice, and 
 const brandTitle = "Soft Glow Stories | Cosy Rainy Sleep Stories";
 const image = youtubeThumb(tonight);
 const chooser = episodes
-  .filter((episode) => episode.kind === "night" || episode.kind === "compilation")
+  .filter((episode) => (episode.kind === "night" || episode.kind === "compilation") && episode.public !== false)
   .map((episode) => ({
     slug: episode.slug,
     title: episode.title,

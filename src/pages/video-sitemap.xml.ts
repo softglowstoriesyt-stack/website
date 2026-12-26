@@ -15,6 +15,7 @@ function xml(value: string): string {
 
 export const GET: APIRoute = () => {
   const body = episodes
+    .filter((episode) => episode.public !== false)
     .map((episode) => {
       const loc = `${site}/nights/${episode.slug}/`;
       const thumb = youtubeThumb(episode);

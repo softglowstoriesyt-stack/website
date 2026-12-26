@@ -260,7 +260,7 @@ export function paragraphs(text: string): string[] {
 
 export function relatedEpisodes(episode: Episode, limit = 3): Episode[] {
   return episodes
-    .filter((other) => other.slug !== episode.slug && other.kind !== "short")
+    .filter((other) => other.slug !== episode.slug && other.kind !== "short" && other.public !== false)
     .map((other) => {
       let score = 0;
       if (episode.place && other.place === episode.place) score += 5;
@@ -429,6 +429,8 @@ export function neighbours(episode: Episode) {
   const nights = episodes
     .filter((item) => item.kind === "night" && item.public !== false)
     .sort((a, b) => (a.night ?? 0) - (b.night ?? 0));
+  // A night whose video is no longer public is not placed in the previous/next chain.
+  if (episode.public === false) return { prev: undefined, next: undefined };
   const index = nights.findIndex((item) => item.slug === episode.slug);
   return { prev: index > 0 ? nights[index - 1] : undefined, next: index >= 0 ? nights[index + 1] : undefined };
 }

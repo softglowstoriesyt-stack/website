@@ -4,7 +4,7 @@ import NightCard from "../../components/NightCard.astro";
 import SuggestTown from "../../components/SuggestTown.astro";
 import { episodes, placeNames, shelves } from "../../lib/episodes";
 
-const groups = shelves(episodes);
+const groups = shelves(episodes.filter((episode) => episode.public !== false));
 const places = placeNames();
 const description =
   "Browse Soft Glow Stories by place and by theme: rain, sea, train, snow, and the long nights.";

@@ -30,7 +30,7 @@ const sitemap = sitemapFiles
 if (!sitemap.includes("softglowstories.com")) throw new Error("sitemap missing");
 if (sitemap.includes("a-lamp-and-the-rain")) throw new Error("draft note leaked into the sitemap");
 
-for (const episode of episodes) {
+for (const episode of episodes.filter((episode) => episode.public !== false)) {
   const file = join(dist, "nights", episode.slug, "index.html");
   if (!existsSync(file)) throw new Error(`Missing page for ${episode.slug}`);
   const html = readFileSync(file, "utf8");
@@ -46,7 +46,7 @@ const newestNight = episodes
   .filter((episode) => episode.kind === "night" && episode.public !== false)
   .sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : (b.night ?? 0) - (a.night ?? 0)))[0];
 if (!videoSitemap.includes(newestNight.youtubeId)) throw new Error("video sitemap is missing tonight");
-if ((videoSitemap.match(/<video:video>/g) || []).length !== episodes.length) {
+if ((videoSitemap.match(/<video:video>/g) || []).length !== episodes.filter((episode) => episode.public !== false).length) {
   throw new Error("video sitemap count does not match the catalogue");
 }
 
