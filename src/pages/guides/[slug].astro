@@ -18,6 +18,11 @@ interface Props {
 const { guide } = Astro.props;
 /** The night this guide recommends first, offered as a calm "Listen tonight" card near the top. */
 const listenPick = guide.nights.map((slug) => episodeBySlug(slug)).find((episode) => episode && episode.public !== false);
+/** A text-free 16:9 crop for the listen card, where the banner still carries title lettering at its left edge. */
+const listenCardImages: Record<string, string> = {
+  "night-watch-sleep-stories": "/images/stills/leeds-mill-watch-card.webp",
+};
+const listenImage = listenCardImages[guide.slug];
 const nights = guide.nights.map((slug) => {
   const episode = episodeBySlug(slug);
   if (!episode) throw new Error(`Guide night missing: ${slug}`);
@@ -111,7 +116,7 @@ const documentTitle = guide.metaTitle ?? undefined;
     {
       listenPick && (
         <a class="guide-listen" href={"/nights/" + listenPick.slug + "/"}>
-          <img src={heroImage(listenPick) ?? cardImage(listenPick)} alt={imageAlt(listenPick)} width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          <img src={listenImage ?? heroImage(listenPick) ?? cardImage(listenPick)} alt={imageAlt(listenPick)} width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           <span class="guide-listen-copy">
             <span class="kicker">Listen tonight · {kindLabel(listenPick)} · {prettyLength(listenPick)}</span>
             <strong>{storyName(listenPick)}</strong>

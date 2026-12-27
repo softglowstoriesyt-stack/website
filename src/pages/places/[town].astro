@@ -23,7 +23,7 @@ const otherTowns = towns.filter((item) => item.slug !== town.slug && nightsInTow
 const titles = nights.slice(0, 2).map((item) => item.title.split(" | ")[0]).join("; ");
 const description =
   "Nights set in " + town.name + ": " + nights.length + (nights.length === 1 ? " sleep story" : " sleep stories") +
-  (titles ? ", including " + titles : "") + ". One soft British voice, and no music.";
+  (titles ? ", including " + titles : "") + ". One soft British voice.";
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",

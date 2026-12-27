@@ -311,7 +311,7 @@
     "featured": false,
     "still": "/images/stills/edinburgh-late-letter-window.webp",
     "storyOpening": "The General Post Office has stood on Waterloo Place, at the east end of Princes Street, since the eighteen-sixties. A long pale front of stone looks down toward Waverley, where the night mails leave for the south. Tonight those mails have already gone, and one late letter window is still open in the rain.\n\nThe wet had begun out on the Firth of Forth in the early afternoon, a low grey weather coming in from the east, off the North Sea, and it had moved slowly over the water toward the city. It had crossed the wide firth in a long even curtain, hiding the coast of Fife until only a faint dark line remained, and it had come on over the port of Leith, over the masts and the warehouses and the wet cobbles of the shore, and then up the long slope into Edinburgh itself.\n\nIt fell first on Calton Hill, on the old unfinished columns of the National Monument standing up against the sky like a ruined temple, and on the observatory, and on the Nelson monument, tall and pale, and on the wet grass and the paths where no one was walking now. It fell on Register House, Robert Adam's fine front of stone facing the end of Princes Street, with the statue of Wellington in the rain before it, the bronze dark and shining. And it fell on the General Post Office itself, which stands just there, on Waterloo Place, a long handsome building of pale stone with a row of tall windows and a wide flight of steps, and a clock, and the royal arms in the pediment, looking down toward the hollow where the station lies.",
-    "metaDescription": "The late letter window of the General Post Office on Waterloo Place in Edinburgh, after the night mail has gone: a rainy Victorian sleep story in one soft British voice."
+    "metaDescription": "The late letter window of the General Post Office on Waterloo Place in Edinburgh, after the night mail has gone: a rainy Victorian sleep story, softly told."
   },
   {
     "youtubeId": "KAojNtVHlUg",
@@ -2828,7 +2828,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-berwick.webp"
+    "still": "/images/stills/short-berwick.webp",
+    "metaDescription": "Rain on the Christmas Eve mail waiting at Berwick station above the Tweed, with wet platform lamps and one gold lamp at the carriage door: a short sleep story."
   },
   {
     "youtubeId": "hVWSi69zPHI",
@@ -2858,7 +2859,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-winchester.webp"
+    "still": "/images/stills/short-winchester.webp",
+    "metaDescription": "Rain on a lending library beside the Cathedral Close in Winchester, with wet tall windows and one green-shaded lamp on the desk: a short Victorian sleep story."
   },
   {
     "youtubeId": "GHHr9dxKRkM",
@@ -2887,7 +2889,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-harrogate.webp"
+    "still": "/images/stills/short-harrogate.webp",
+    "metaDescription": "Rain on a quiet tea room off Montpellier Hill in Harrogate, with November rain on the glass and one gold lamp on the mantel: a short Victorian sleep story."
   },
   {
     "youtubeId": "AFs7CD3V-PQ",
@@ -2917,7 +2920,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-plymouth.webp"
+    "still": "/images/stills/short-plymouth.webp",
+    "metaDescription": "Rain on a ship's cabin at anchor off Plymouth, with November rain on the stern windows and one gold lamp over the chart table: a short Victorian sleep story."
   },
   {
     "youtubeId": "JYCmk-irYSU",
