@@ -27,12 +27,17 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodedMessag
 <section class="share-block">
   <h2>Share this story</h2>
   <div class="share-row">
-    <a href={x} rel="noopener noreferrer">X</a>
-    <a href={facebook} rel="noopener noreferrer">Facebook</a>
-    <a href={whatsapp} rel="noopener noreferrer">WhatsApp</a>
-    <a href={pinterest} rel="noopener noreferrer">Pin this night</a>
-    <a href={email}>Email</a>
     <button type="button" data-copy data-copy-value={url}>Copy link</button>
+    <a href={pinterest} rel="noopener noreferrer">Pin this night</a>
+    <details class="share-more">
+      <summary>More ways to share</summary>
+      <div class="share-more-list">
+        <a href={x} rel="noopener noreferrer">X</a>
+        <a href={facebook} rel="noopener noreferrer">Facebook</a>
+        <a href={whatsapp} rel="noopener noreferrer">WhatsApp</a>
+        <a href={email}>Email</a>
+      </div>
+    </details>
   </div>
   <div class="share-frame">
     <img src={thumb} width="1280" height="720" alt={thumbAlt} loading="lazy" decoding="async" referrerpolicy="no-referrer" />

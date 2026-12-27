@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import SubscribeButton from "../../components/SubscribeButton.astro";
 import { guides } from "../../data/guides";
-import { episodeBySlug, storyName, ogCard } from "../../lib/episodes";
+import { cardImage, heroImage, episodeBySlug, imageAlt, kindLabel, prettyLength, storyName, ogCard } from "../../lib/episodes";
 
 export function getStaticPaths() {
   return guides.map((guide) => ({
@@ -16,6 +16,8 @@ interface Props {
 }
 
 const { guide } = Astro.props;
+/** The night this guide recommends first, offered as a calm "Listen tonight" card near the top. */
+const listenPick = guide.nights.map((slug) => episodeBySlug(slug)).find((episode) => episode && episode.public !== false);
 const nights = guide.nights.map((slug) => {
   const episode = episodeBySlug(slug);
   if (!episode) throw new Error(`Guide night missing: ${slug}`);
@@ -106,6 +108,18 @@ const documentTitle = guide.metaTitle ?? undefined;
   <article class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / <a href="/guides/">Guides</a></p>
     <h1>{guide.title}</h1>
+    {
+      listenPick && (
+        <a class="guide-listen" href={"/nights/" + listenPick.slug + "/"}>
+          <img src={heroImage(listenPick) ?? cardImage(listenPick)} alt={imageAlt(listenPick)} width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          <span class="guide-listen-copy">
+            <span class="kicker">Listen tonight · {kindLabel(listenPick)} · {prettyLength(listenPick)}</span>
+            <strong>{storyName(listenPick)}</strong>
+            <span class="guide-listen-cta">Press play, lights down.</span>
+          </span>
+        </a>
+      )
+    }
     <div data-guide-body>
       {guide.paragraphs.map((paragraph) => (paragraph.startsWith("## ") ? <h2>{paragraph.slice(3)}</h2> : <p set:html={renderParagraph(paragraph)} />))}
       <p>

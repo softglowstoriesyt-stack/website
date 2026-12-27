@@ -176,11 +176,16 @@ if (duration) video.duration = duration;
         <p class="summary">{tonight.summary}</p>
         <p class="tagline">Rainy Victorian sleep stories. Press play, lights down.</p>
         <p class="voice-links">
-          <a href={youtubeWatchUrl(tonight.youtubeId)}>YouTube</a>
-          <a href={spotifyHref(tonight)}>Spotify</a>
           <a href={`/nights/${tonight.slug}/`}>The night begins</a>
-          <a href={pin} rel="noopener noreferrer">Pin this night</a>
         </p>
+        <details class="more-ways">
+          <summary>More ways to listen</summary>
+          <p class="voice-links">
+            <a href={youtubeWatchUrl(tonight.youtubeId)}>YouTube</a>
+            <a href={spotifyHref(tonight)}>Spotify</a>
+            <a href={pin} rel="noopener noreferrer">Pin this night</a>
+          </p>
+        </details>
       </div>
         </article>
     </div>

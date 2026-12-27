@@ -2427,3 +2427,331 @@ html.is-december .cine-actions [data-advent-promo] {
 .listen-label {
   color: var(--gold);
 }
+
+/* ===== 27 Dec 2026 design polish (r6) ===== */
+
+/* 1. Static homepage (reduced motion, Save-Data, low-power): keep the Tonight card below the fixed header. */
+html.cinema-static .page-home main {
+  padding-top: 7.4rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home main {
+    padding-top: 7.4rem;
+  }
+}
+@media (max-width: 720px) {
+  html.cinema-static .page-home main {
+    padding-top: 5.6rem;
+  }
+  html.cinema-static .skip-cinema-row {
+    display: none;
+  }
+}
+
+/* 2. Hero line: every letter is visible from the first paint; the drift is only a gentle rise.
+      A soft dark backing keeps "sleep stories." crisp over the lit cobbles. */
+.cine-line::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 118%;
+  height: 260%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(9, 11, 18, 0.62) 0%, rgba(9, 11, 18, 0.42) 42%, rgba(9, 11, 18, 0) 72%);
+  pointer-events: none;
+}
+.cine-line {
+  text-shadow:
+    0 1px 2px rgba(6, 8, 14, 0.85),
+    0 2px 18px rgba(6, 8, 14, 0.75),
+    0 0 26px rgba(201, 168, 106, 0.22);
+}
+.cine-line .ch {
+  opacity: 1;
+  transform: none;
+  animation: letter-in 0.9s ease both;
+}
+@keyframes letter-in {
+  from {
+    opacity: 0.82;
+    transform: translateY(0.1em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 3. Night and compilation pages: shorter banner, player straight after the title. */
+.night-scene {
+  height: 22vh;
+  min-height: 170px;
+  margin-bottom: 0.4rem;
+}
+.listen-panel {
+  margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  .night-scene {
+    height: 21vh;
+    min-height: 150px;
+  }
+  .night-scene .ns-layer {
+    background-position: var(--ns-focus, center 40%);
+  }
+}
+
+/* 4. Desktop intro: a shorter street scene, and the Tonight card rises sooner. */
+@media (min-width: 721px) {
+  .cinema-track {
+    height: 150vh;
+  }
+  .cinema-card {
+    margin-top: -50vh;
+    opacity: clamp(0, (var(--p) - 0.34) * 2.6, 1);
+  }
+}
+
+/* 5. Click-to-play poster: calm scene with one gold play disc, no YouTube chrome before play. */
+.embed .play-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 20, 0.08), rgba(10, 12, 20, 0.34));
+  color: #f6efe2;
+  align-self: stretch;
+}
+.embed .play-poster .play-disc {
+  display: block;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: rgba(228, 184, 106, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(246, 236, 214, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+  position: relative;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.embed .play-poster .play-disc::after {
+  content: "";
+  position: absolute;
+  left: 54%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 0.72rem 0 0.72rem 1.2rem;
+  border-color: transparent transparent transparent #1c1408;
+}
+.embed .play-poster:hover .play-disc,
+.embed .play-poster:focus-visible .play-disc {
+  transform: scale(1.05);
+  background: #f0c983;
+}
+.embed .play-poster .play-text {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.embed noscript iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.embed {
+  position: relative;
+}
+@media (max-width: 720px) {
+  .embed .play-poster .play-disc {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+}
+
+/* 6a. /nights/: towns flow side by side on wide screens, so single-night towns no longer leave half a row empty. */
+@media (min-width: 720px) {
+  .shelves {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 1.1rem;
+    align-items: start;
+    grid-auto-flow: row dense;
+  }
+  .shelves .place-group {
+    margin: 0;
+  }
+  .shelves .place-group .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shelves .place-group.is-wide {
+    grid-column: 1 / -1;
+  }
+  .shelves .place-group.is-pair {
+    grid-column: span 2;
+  }
+  .shelves .place-group.is-pair .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .shelves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shelves .place-group.is-wide .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 6b. Mobile header: one nav line, tap targets at least 44 px. */
+@media (max-width: 720px) {
+  .nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0 0.4rem;
+    overflow-x: auto;
+  }
+  .nav a {
+    min-height: 44px;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+  }
+  .brand,
+  .lights {
+    min-height: 44px;
+  }
+  .page-home main,
+  main {
+    padding-top: 5.6rem;
+  }
+}
+@media (max-width: 359px) {
+  .nav a {
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* 6d. Guide pages: a calm listen card near the top. */
+.guide-listen {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 1.1rem 0 1.4rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(14, 22, 38, 0.62);
+  color: var(--ink);
+  text-decoration: none;
+}
+.guide-listen:hover,
+.guide-listen:focus-visible {
+  color: var(--ink);
+  border-color: rgba(228, 184, 106, 0.55);
+}
+.guide-listen img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.6rem;
+}
+.guide-listen-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.guide-listen-copy .kicker {
+  margin: 0;
+  font-size: 0.78rem;
+}
+.guide-listen-copy strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.guide-listen-cta {
+  color: var(--gold);
+  font-style: italic;
+  font-family: var(--serif);
+}
+@media (max-width: 520px) {
+  .guide-listen {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .guide-listen-copy strong {
+    font-size: 1.08rem;
+  }
+}
+
+/* 6e. Quieter share bar and Tonight card extras. */
+.share-block h2 {
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+}
+.share-row button,
+.share-row a,
+.share-more summary {
+  border-color: rgba(212, 180, 122, 0.28);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.share-more summary,
+.more-ways summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.2rem;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 180, 122, 0.4);
+  text-underline-offset: 0.2em;
+}
+.share-more summary::-webkit-details-marker,
+.more-ways summary::-webkit-details-marker {
+  display: none;
+}
+.share-more[open] {
+  flex-basis: 100%;
+}
+.share-more-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
+}
+.share-more-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(212, 180, 122, 0.28);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.more-ways {
+  margin-top: 0.2rem;
+}
+.more-ways .voice-links {
+  margin-top: 0.1rem;
+}

@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import NightFrame from "../../components/NightFrame.astro";
+import LiteYouTube from "../../components/LiteYouTube.astro";
 import NightScene from "../../components/NightScene.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import AwakeStrip from "../../components/AwakeStrip.astro";
@@ -60,6 +60,15 @@ const description = episode.metaDescription || episode.summary;
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const thumb = youtubeThumb(episode);
 const banner = heroImage(episode) ?? "/images/street/street-960.webp";
+/** Mobile banner crops (the banner is a wide strip): keep the warm window and building in frame instead of the river. */
+const bannerFocus: Record<string, string> = {
+  "keswick-pencil-works": "14% 30%",
+  "hawes-dairy": "62% 40%",
+};
+/** Player poster crops: the still is a wide strip, so a 16:9 poster keeps only part of its width. */
+const posterFocus: Record<string, string> = {
+  "keswick-pencil-works": "0% 20%",
+};
 const longListen = longListenFor(episode);
 const featured = featuredEpisodes().filter((item) => item.public !== false).slice(0, 3);
 const duration = isoDuration(episode.durationSeconds);
@@ -191,7 +200,7 @@ const themeLine = episode.themes
   noindex={episode.public === false}
 >
   <article class="wrap">
-    <NightScene image={banner} />
+    <NightScene image={banner} focus={bannerFocus[episode.slug]} />
     <p class="crumbs">
       <a href="/">Tonight</a> / <a href="/nights/">All nights</a>
       {town && (
@@ -212,6 +221,21 @@ const themeLine = episode.themes
       {episode.voiceFadesAt && <p class="voice-note">The voice fades at {episode.voiceFadesAt}. The rain carries on.</p>}
     </header>
 
+    <div class="panel listen-panel">
+      <LiteYouTube
+        id={episode.youtubeId}
+        title={episode.title}
+        poster={banner}
+        posterAlt={imageAlt(episode)}
+        posterFocus={posterFocus[episode.slug]}
+        timerDefault={episode.kind === "compilation" ? "end" : "0"}
+      />
+      <p class="subscribe-row">
+        <SubscribeButton />
+        <span class="subscribe-note">New nights every Monday and Friday.</span>
+      </p>
+    </div>
+
     {
       episode.storyOpening?.trim() && (
         <section class="story reading" id="story-opening">
@@ -220,10 +244,6 @@ const themeLine = episode.themes
         </section>
       )
     }
-
-    <p class="subscribe-row">
-      <SubscribeButton />
-    </p>
 
     <nav class="night-turn" aria-label="Previous and next night">
       {prev ? <a href={`/nights/${prev.slug}/`}>Previous night</a> : inSeries ? <span>Previous night</span> : null}
@@ -245,19 +265,10 @@ const themeLine = episode.themes
       </p>
     </section>
 
-    <div class="panel listen-panel">
-      <NightFrame
-        id={episode.youtubeId}
-        title={episode.title}
-        poster={banner}
-        posterAlt={imageAlt(episode)}
-        timerDefault={episode.kind === "compilation" ? "end" : "0"}
-      />
-      <p class="subscribe-row">
-        <SubscribeButton />
-        <span class="subscribe-note">New nights every Monday and Friday.</span>
-      </p>
-    </div>
+    <p class="subscribe-row">
+      <SubscribeButton />
+    </p>
+
     <section class="listen-path" aria-labelledby="listen-path-title">
       <h2 id="listen-path-title">Keep listening</h2>
       <p class="voice-links">

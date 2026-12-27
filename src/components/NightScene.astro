@@ -1,11 +1,13 @@
 ---
 interface Props {
   image: string;
+  /** Optional mobile focal point, e.g. "14% 30%". */
+  focus?: string;
 }
-const { image } = Astro.props;
+const { image, focus } = Astro.props;
 ---
 
-<div class="night-scene" data-night-scene>
+<div class="night-scene" data-night-scene style={focus ? "--ns-focus: " + focus : undefined}>
   <div class="ns-layer ns-sky" style={`background-image:url('${image}')`}></div>
   <div class="ns-layer ns-far" style={`background-image:url('${image}')`}></div>
   <div class="ns-layer ns-near" style={`background-image:url('${image}')`}></div>

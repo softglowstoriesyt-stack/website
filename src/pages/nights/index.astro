@@ -71,16 +71,21 @@ const filters = [
     </label>
     <SuggestTown />
 
-    {
-      groups.map((group) => (
-        <section class="place-group" data-place-group={group.place}>
-          <h2>{group.place}</h2>
-          <ul class="grid">
-            {group.episodes.map((episode) => <NightCard episode={episode} />)}
-          </ul>
-        </section>
-      ))
-    }
+    <div class="shelves">
+      {
+        groups.map((group) => (
+          <section
+            class:list={["place-group", group.episodes.length >= 3 ? "is-wide" : group.episodes.length === 2 ? "is-pair" : "is-single"]}
+            data-place-group={group.place}
+          >
+            <h2>{group.place}</h2>
+            <ul class="grid">
+              {group.episodes.map((episode) => <NightCard episode={episode} />)}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
     <p class="empty" data-catalogue-empty hidden>Nothing on this shelf.</p>
     <nav class="guide-more" aria-label="Guides for choosing a night">
       <h2>Choosing a night</h2>
