@@ -2485,6 +2485,9 @@ html.cinema-static .page-home main {
 }
 
 /* 3. Night and compilation pages: shorter banner, player straight after the title. */
+.night-scene .ns-layer {
+  background-position: var(--ns-focus, center 40%);
+}
 .night-scene {
   height: 22vh;
   min-height: 170px;

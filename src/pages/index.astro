@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import AwakeStrip from "../components/AwakeStrip.astro";
 import NightCard from "../components/NightCard.astro";
-import NightFrame from "../components/NightFrame.astro";
+import LiteYouTube from "../components/LiteYouTube.astro";
 import ShareBar from "../components/ShareBar.astro";
 import {
   episodes,
@@ -28,6 +28,7 @@ import {
 const tonight = tonightEpisode();
 const startHere = startHereEpisodes();
 const still = heroImage(tonight) || youtubeThumb(tonight);
+const tonightPoster = tonight.slug === "keswick-pencil-works" ? "/images/stills/keswick-pencil-works-window.webp" : still;
 
 const description = "Rainy Victorian sleep stories in British towns: coaching inns, bookshops, bakehouses and lighthouses, in one soft British voice, with rain at the windows.";
 const brandTitle = "Soft Glow Stories | Cosy Rainy Sleep Stories";
@@ -158,7 +159,7 @@ if (duration) video.duration = duration;
       </div>
       <div class="tonight-media">
         <div class="still-frame">
-          <NightFrame id={tonight.youtubeId} title={tonight.title} poster={still} posterAlt={imageAlt(tonight)} />
+          <LiteYouTube id={tonight.youtubeId} title={tonight.title} poster={tonightPoster} posterAlt={imageAlt(tonight)} posterFocus={tonight.slug === "keswick-pencil-works" ? "30% 55%" : undefined} />
           <div class="rain-layer" aria-hidden="true"></div>
           <div class="rain-layer far" aria-hidden="true"></div>
           <div class="lamp-glow" aria-hidden="true"></div>

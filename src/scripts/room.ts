@@ -248,6 +248,7 @@ function bindPlayer(embed: HTMLElement) {
   const button = embed.querySelector("button");
   if (!button) return;
   embed.dataset.ready = "1";
+  let startingPoster: Promise<void> | undefined;
   const root = embed.closest<HTMLElement>(".listen") ?? embed;
   const status = root.querySelector<HTMLElement>("[data-timer-status]");
   let timerId = 0;
@@ -364,31 +365,55 @@ function bindPlayer(embed: HTMLElement) {
   writeStatus();
   embed.addEventListener("sgs-reschedule", () => schedule());
 
-  button.addEventListener("click", async () => {
-    const id = embed.dataset.youtube;
-    if (!id) return;
-    const title = button.dataset.title || "YouTube video";
-    const mount = document.createElement("div");
-    embed.replaceChildren(mount);
-    await loadApi();
-    if (!window.YT?.Player) return;
-    player = new window.YT.Player(mount, {
-      host: "https://www.youtube-nocookie.com",
-      videoId: id,
-      width: "1280",
-      height: "720",
-      playerVars: { autoplay: 1, rel: 0, playsinline: 1, enablejsapi: 1, modestbranding: 1 },
-      events: {
-        onReady: (event: PlayerEvent) => {
-          player = event.target;
-          (embed as HTMLElement & { __sgsPlayer?: Player }).__sgsPlayer = event.target;
-          event.target.playVideo();
-          const frame = embed.querySelector("iframe");
-          if (frame) frame.title = title;
-          schedule();
-        },
-      },
-    });
+  const startPoster = () => {
+    if (player) return Promise.resolve();
+    if (startingPoster) return startingPoster;
+    startingPoster = (async () => {
+      const id = embed.dataset.youtube;
+      if (!id) return;
+      const title = button.dataset.title || "YouTube video";
+      const mount = document.createElement("div");
+      embed.replaceChildren(mount);
+      silenceReadingRain();
+      await loadApi();
+      if (!window.YT?.Player) return;
+      await new Promise<void>((resolve) => {
+        player = new window.YT!.Player(mount, {
+          host: "https://www.youtube-nocookie.com",
+          videoId: id,
+          width: "1280",
+          height: "720",
+          playerVars: { autoplay: 1, rel: 0, playsinline: 1, enablejsapi: 1, modestbranding: 1 },
+          events: {
+            onReady: (event: PlayerEvent) => {
+              player = event.target;
+              (embed as HTMLElement & { __sgsPlayer?: Player }).__sgsPlayer = event.target;
+              event.target.playVideo();
+              const frame = embed.querySelector("iframe");
+              if (frame) frame.title = title;
+              schedule();
+              resolve();
+            },
+          },
+        });
+      });
+    })();
+    return startingPoster;
+  };
+
+  button.addEventListener("click", () => {
+    void startPoster();
+  });
+  embed.addEventListener("sgs-preview", async () => {
+    await startPoster();
+    try {
+      player?.seekTo(0, true);
+      player?.setVolume(100);
+      player?.playVideo();
+    } catch {
+      /* the ready handler schedules the thirty seconds */
+    }
+    schedule();
   });
 }
 
@@ -818,6 +843,12 @@ function bindPlayTonight() {
   button.addEventListener("click", () => {
     const tonight = document.getElementById("tonight");
     tonight?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const poster = tonight?.querySelector<HTMLButtonElement>(".play-poster");
+    if (poster) {
+      window.setTimeout(() => poster.click(), 350);
+      silenceReadingRain();
+      return;
+    }
     const iframe = tonight?.querySelector("iframe");
     if (!iframe) return;
     if (!iframe.id) iframe.id = "yt-tonight";

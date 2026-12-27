@@ -60,14 +60,19 @@ const description = episode.metaDescription || episode.summary;
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const thumb = youtubeThumb(episode);
 const banner = heroImage(episode) ?? "/images/street/street-960.webp";
+/** Banner and poster art that keeps the warm window in frame (the wide still crops to the river on phones). */
+const sceneArt: Record<string, string> = {
+  "keswick-pencil-works": "/images/stills/keswick-pencil-works-window.webp",
+};
+const scene = sceneArt[episode.slug] ?? banner;
 /** Mobile banner crops (the banner is a wide strip): keep the warm window and building in frame instead of the river. */
 const bannerFocus: Record<string, string> = {
-  "keswick-pencil-works": "14% 30%",
+  "keswick-pencil-works": "30% 58%",
   "hawes-dairy": "62% 40%",
 };
 /** Player poster crops: the still is a wide strip, so a 16:9 poster keeps only part of its width. */
 const posterFocus: Record<string, string> = {
-  "keswick-pencil-works": "0% 20%",
+  "keswick-pencil-works": "30% 58%",
 };
 const longListen = longListenFor(episode);
 const featured = featuredEpisodes().filter((item) => item.public !== false).slice(0, 3);
@@ -200,7 +205,7 @@ const themeLine = episode.themes
   noindex={episode.public === false}
 >
   <article class="wrap">
-    <NightScene image={banner} focus={bannerFocus[episode.slug]} />
+    <NightScene image={scene} focus={bannerFocus[episode.slug]} />
     <p class="crumbs">
       <a href="/">Tonight</a> / <a href="/nights/">All nights</a>
       {town && (
@@ -225,7 +230,7 @@ const themeLine = episode.themes
       <LiteYouTube
         id={episode.youtubeId}
         title={episode.title}
-        poster={banner}
+        poster={scene}
         posterAlt={imageAlt(episode)}
         posterFocus={posterFocus[episode.slug]}
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
