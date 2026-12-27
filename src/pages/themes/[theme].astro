@@ -35,10 +35,12 @@ const guideForTheme: Record<string, string> = {
 };
 const guide = guides.find((item) => item.slug === guideForTheme[theme.slug]);
 const moreGuidesForTheme: Record<string, string[]> = {
-  rain: ["tea-room-sleep-stories", "bakehouse-sleep-stories", "free-sleep-stories-on-youtube-and-spotify"],
-  sea: ["southern-england-sleep-stories", "bakehouse-sleep-stories"],
-  christmas: ["bakehouse-sleep-stories", "tea-room-sleep-stories"],
-  libraries: ["southern-england-sleep-stories"],
+  rain: ["tea-room-sleep-stories", "bakehouse-sleep-stories", "free-sleep-stories-on-youtube-and-spotify", "shorter-sleep-stories", "night-watch-sleep-stories", "sleep-stories-with-a-british-voice"],
+  sea: ["southern-england-sleep-stories", "bakehouse-sleep-stories", "night-watch-sleep-stories", "east-anglia-sleep-stories"],
+  train: ["three-hour-sleep-stories"],
+  christmas: ["bakehouse-sleep-stories", "tea-room-sleep-stories", "midlands-and-lincolnshire-sleep-stories", "shorter-sleep-stories"],
+  libraries: ["southern-england-sleep-stories", "east-anglia-sleep-stories", "three-hour-sleep-stories"],
+  inns: ["east-anglia-sleep-stories", "three-hour-sleep-stories", "shorter-sleep-stories"],
 };
 const moreGuides = (moreGuidesForTheme[theme.slug] ?? [])
   .map((slug) => guides.find((item) => item.slug === slug))
