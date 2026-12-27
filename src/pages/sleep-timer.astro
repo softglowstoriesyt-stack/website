@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import NightFrame from "../components/NightFrame.astro";
+import LiteYouTube from "../components/LiteYouTube.astro";
 import { episodes, heroImage, subscribeHref, tonightEpisode, imageAlt } from "../lib/episodes";
 
 const tonight = tonightEpisode();
+/** Same calm poster art as the homepage Tonight card: the Keswick still is swapped for the warm window crop. */
+const tonightPoster = tonight.slug === "keswick-pencil-works" ? "/images/stills/keswick-pencil-works-window.webp" : heroImage(tonight);
 const compilations = episodes.filter((episode) => episode.kind === "compilation" && episode.public !== false);
 const description = "A timer for the night. Choose 30, 60 or 90 minutes, or stop when the story ends.";
 const crumbs = {
@@ -25,7 +27,16 @@ const crumbs = {
       On an iPhone it pauses, without a fade. The timer loads only after you choose a length.
     </p>
     <div class="panel listen-panel">
-      <NightFrame id={tonight.youtubeId} title={tonight.title} poster={heroImage(tonight)} posterAlt={imageAlt(tonight)} hideOff />
+      <LiteYouTube
+        id={tonight.youtubeId}
+        title={tonight.title}
+        poster={tonightPoster}
+        posterAlt={imageAlt(tonight)}
+        posterFocus={tonight.slug === "keswick-pencil-works" ? "30% 58%" : undefined}
+        playLabel="Play tonight's story"
+        eager
+        hideOff
+      />
       <p class="subscribe-row">
         <a class="btn btn-gold" href={subscribeHref()}>Subscribe on YouTube</a>
         <span class="subscribe-note">New nights every Monday and Friday.</span>

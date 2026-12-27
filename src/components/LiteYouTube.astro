@@ -10,8 +10,10 @@ interface Props {
   /** Optional focal point for the poster crop, e.g. "0% 20%". */
   posterFocus?: string;
   depth?: boolean;
+  /** Hide the "Off" chip, for the dedicated sleep timer page. */
+  hideOff?: boolean;
 }
-const { id, title, playLabel = "Play", timerDefault = "0", eager = false, poster, posterAlt = "", posterFocus, depth = false } = Astro.props;
+const { id, title, playLabel = "Play", timerDefault = "0", eager = false, poster, posterAlt = "", posterFocus, depth = false, hideOff = false } = Astro.props;
 const preview = poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const chips = [
   { value: "0", label: "Off" },
@@ -19,7 +21,7 @@ const chips = [
   { value: "60", label: "60 min" },
   { value: "90", label: "90 min" },
   { value: "end", label: "Stop when the story ends" },
-];
+].filter((chip) => !(hideOff && chip.value === "0"));
 ---
 
 <div class="listen">

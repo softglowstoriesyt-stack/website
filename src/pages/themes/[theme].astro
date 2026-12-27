@@ -34,6 +34,15 @@ const guideForTheme: Record<string, string> = {
   inns: "coaching-inn-and-tavern-sleep-stories",
 };
 const guide = guides.find((item) => item.slug === guideForTheme[theme.slug]);
+const moreGuidesForTheme: Record<string, string[]> = {
+  rain: ["tea-room-sleep-stories", "bakehouse-sleep-stories", "free-sleep-stories-on-youtube-and-spotify"],
+  sea: ["southern-england-sleep-stories", "bakehouse-sleep-stories"],
+  christmas: ["bakehouse-sleep-stories", "tea-room-sleep-stories"],
+  libraries: ["southern-england-sleep-stories"],
+};
+const moreGuides = (moreGuidesForTheme[theme.slug] ?? [])
+  .map((slug) => guides.find((item) => item.slug === slug))
+  .filter((item) => item !== undefined);
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -50,6 +59,19 @@ const crumbs = {
     <h1>{theme.name}</h1>
     <p class="lede">{theme.blurb}</p>
     {guide && <p class="voice-note">Guide: <a href={`/guides/${guide.slug}/`}>{guide.title}</a></p>}
+    {
+      moreGuides.length > 0 && (
+        <p class="voice-note">
+          More guides:{" "}
+          {moreGuides.map((item, index) => (
+            <>
+              {index > 0 ? ", " : ""}
+              <a href={`/guides/${item.slug}/`}>{item.title}</a>
+            </>
+          ))}
+        </p>
+      )
+    }
     <ul class="grid">
       {nights.map((episode) => <NightCard episode={episode} />)}
     </ul>
