@@ -8,6 +8,6 @@ if (!nine) throw new Error("Long compilation is missing");
 <section class="awake awake-link">
   <h2>Woke in the night?</h2>
   <p>
-    Awake again? Put on a long night: <a href={`/nights/${nine.slug}/`}>{nine.title}</a> ({nine.lengthLabel}).
+    Awake again? Put on a long night: <a href={`/nights/${nine.slug}/`}>{nine.title.split("|")[0].trim()}</a> ({nine.lengthLabel}).
   </p>
 </section>

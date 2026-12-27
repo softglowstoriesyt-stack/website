@@ -23,7 +23,7 @@ const themes = episode.themes.join(" ");
     </div>
     <div class="card-body">
       <p class="meta">{episode.place ?? (episode.kind === "compilation" ? "Several rooms" : "A short listen")}</p>
-      <h3>{episode.title}</h3>
+      <h3>{episode.title.split("|")[0].trim()}</h3>
       <p>{episode.summary}</p>
     </div>
   </a>

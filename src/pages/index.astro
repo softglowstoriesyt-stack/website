@@ -153,7 +153,7 @@ if (duration) video.duration = duration;
         <article id="tonight" class="panel tonight cinema-card" tabindex="-1" data-preview-root>
       <div class="tonight-copy">
         <p class="kicker">Tonight · {kindLabel(tonight)} · {tonight.place}</p>
-        <h1>{tonight.title}</h1>
+        <h1>{tonight.title.split("|")[0].trim()}</h1>
         <p class="keyword">{keywordLine(tonight)}</p>
       </div>
       <div class="tonight-media">

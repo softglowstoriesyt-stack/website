@@ -150,6 +150,8 @@ const town = townFor(episode);
 const themeLinks = themesFor(episode);
 const guideLinks = guides.filter((guide) => guide.nights.includes(episode.slug));
 const { prev, next } = neighbours(episode);
+/** Only public single nights sit in the previous/next chain; compilations and shorts do not. */
+const inSeries = episode.kind === "night" && isPublic;
 const hasSpotifyEpisode = Boolean(episode.spotifyUrl?.includes("/episode/"));
 /** The YouTube playlist that matches this night's theme, falling back to every night in one playlist. */
 const themePlaylist = (() => {
@@ -224,9 +226,15 @@ const themeLine = episode.themes
     </p>
 
     <nav class="night-turn" aria-label="Previous and next night">
-      {prev ? <a href={`/nights/${prev.slug}/`}>Previous night</a> : <span>Previous night</span>}
+      {prev ? <a href={`/nights/${prev.slug}/`}>Previous night</a> : inSeries ? <span>Previous night</span> : null}
       <a href={startPlaylist}>Play all from the start</a>
-      {next ? <a href={`/nights/${next.slug}/`}>Next night</a> : <span>Next night</span>}
+      {next ? <a href={`/nights/${next.slug}/`}>Next night</a> : inSeries ? <span>Next night</span> : null}
+      {
+        !inSeries && fullNight && fullNight.public !== false && (
+          <a href={`/nights/${fullNight.slug}/`}>The full night</a>
+        )
+      }
+      {!inSeries && <a href="/nights/">All nights</a>}
     </nav>
 
     <section class="story panel settle">
@@ -393,10 +401,39 @@ const themeLine = episode.themes
       )
     }
     <section class="end-cards" aria-label="Where to go next">
-      <a class="end-card" href={next ? `/nights/${next.slug}/` : prev ? `/nights/${prev.slug}/` : "/nights/"}>
-        <p class="kicker">{next ? "Next night" : "The night before"}</p>
-        <strong>{next ? storyName(next) : prev ? storyName(prev) : "All nights"}</strong>
-        <span>{next ? "The following night" : "This is the newest public night"}</span>
+      <a
+        class="end-card"
+        href={
+          next
+            ? `/nights/${next.slug}/`
+            : prev
+              ? `/nights/${prev.slug}/`
+              : !inSeries && fullNight && fullNight.public !== false
+                ? `/nights/${fullNight.slug}/`
+                : "/nights/"
+        }
+      >
+        <p class="kicker">
+          {next ? "Next night" : prev ? "The night before" : !inSeries && fullNight && fullNight.public !== false ? "The full night" : "All nights"}
+        </p>
+        <strong>
+          {next
+            ? storyName(next)
+            : prev
+              ? storyName(prev)
+              : !inSeries && fullNight && fullNight.public !== false
+                ? storyName(fullNight)
+                : "Every night, by town and theme"}
+        </strong>
+        <span>
+          {next
+            ? "The following night"
+            : prev
+              ? "This is the newest public night"
+              : !inSeries && fullNight && fullNight.public !== false
+                ? "The long story this clip comes from"
+                : "Browse the whole shelf"}
+        </span>
       </a>
       <a class="end-card" href="/start/">
         <p class="kicker">Start here</p>

@@ -405,15 +405,25 @@ export const towns = [
   { slug: "berwick-upon-tweed", name: "Berwick-upon-Tweed", match: "berwick" },
 ] as const;
 
+/**
+ * Match a town name as a whole word, so "Winchester" is not read as Chester
+ * and "West Yorkshire" is not read as York.
+ */
+export function placeMatches(place: string | undefined, match: string): boolean {
+  const escaped = match.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^a-z])${escaped}([^a-z]|$)`).test((place ?? "").toLowerCase());
+}
+
 export function townFor(episode: Episode) {
-  const place = (episode.place ?? "").toLowerCase();
-  return towns.find((town) => place.includes(town.match));
+  // A compilation visits several towns, so it does not belong to one place page.
+  if (episode.kind === "compilation") return undefined;
+  return towns.find((town) => placeMatches(episode.place, town.match));
 }
 
 export function nightsInTown(slug: string): Episode[] {
   const town = towns.find((item) => item.slug === slug);
   if (!town) return [];
-  return episodes.filter((episode) => episode.kind === "night" && episode.public !== false && (episode.place ?? "").toLowerCase().includes(town.match));
+  return episodes.filter((episode) => episode.kind === "night" && episode.public !== false && placeMatches(episode.place, town.match));
 }
 
 export const themeHubs = [

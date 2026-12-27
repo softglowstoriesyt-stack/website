@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
-import { episodes, nightsInTown, towns } from "../../lib/episodes";
+import { episodes, nightsInTown, placeMatches, towns } from "../../lib/episodes";
 
 export function getStaticPaths() {
   return towns.map((town) => ({
@@ -17,7 +17,7 @@ interface Props {
 const { town } = Astro.props;
 const nights = nightsInTown(town.slug);
 const shorts = episodes.filter(
-  (item) => item.kind === "short" && item.public !== false && (item.place ?? "").toLowerCase().includes(town.match),
+  (item) => item.kind === "short" && item.public !== false && placeMatches(item.place, town.match),
 );
 const otherTowns = towns.filter((item) => item.slug !== town.slug && nightsInTown(item.slug).length > 0);
 const titles = nights.slice(0, 2).map((item) => item.title.split(" | ")[0]).join("; ");

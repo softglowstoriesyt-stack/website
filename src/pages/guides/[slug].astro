@@ -60,6 +60,33 @@ const itemList = {
     url: new URL("/nights/" + episode.slug + "/", Astro.site).href,
   })),
 };
+const plainText = (text: string) => text.replace(/\[([^\]]+)\]\(\/[^)\s]*\)/g, "$1");
+/** Questions under a "Common questions" heading are written as "Question? Answer" in one paragraph. */
+const faqItems = (() => {
+  const items: { q: string; a: string }[] = [];
+  let inFaq = false;
+  for (const paragraph of guide.paragraphs) {
+    if (paragraph.startsWith("## ")) {
+      inFaq = /common questions/i.test(paragraph);
+      continue;
+    }
+    if (!inFaq) continue;
+    const match = paragraph.match(/^(.+?\?)\s+(.+)$/s);
+    if (match) items.push({ q: plainText(match[1]).trim(), a: plainText(match[2]).trim() });
+  }
+  return items;
+})();
+const faqLd = faqItems.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    }
+  : undefined;
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Paragraphs may carry [label](/internal/path/) links; everything else is escaped text. */
@@ -75,7 +102,7 @@ const renderParagraph = (text: string) =>
 const documentTitle = guide.metaTitle ?? undefined;
 ---
 
-<Base title={guide.title} documentTitle={documentTitle} description={guide.description} image={image} imageAlt={image ? storyName(nights[0]) : undefined} jsonLd={[article, crumbs, itemList]}>
+<Base title={guide.title} documentTitle={documentTitle} description={guide.description} image={image} imageAlt={image ? storyName(nights[0]) : undefined} jsonLd={faqLd ? [article, crumbs, itemList, faqLd] : [article, crumbs, itemList]}>
   <article class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / <a href="/guides/">Guides</a></p>
     <h1>{guide.title}</h1>

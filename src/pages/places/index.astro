@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { episodes, nightsInTown, towns } from "../../lib/episodes";
+import { episodes, nightsInTown, placeMatches, towns } from "../../lib/episodes";
 
 const description = "Every town and city in the Soft Glow Stories catalogue, with the rainy nights and short clips set in each one.";
 const listed = towns
@@ -8,7 +8,7 @@ const listed = towns
     town,
     nights: nightsInTown(town.slug),
     shorts: episodes.filter(
-      (item) => item.kind === "short" && item.public !== false && (item.place ?? "").toLowerCase().includes(town.match),
+      (item) => item.kind === "short" && item.public !== false && placeMatches(item.place, town.match),
     ),
   }))
   .filter((row) => row.nights.length + row.shorts.length > 0)
