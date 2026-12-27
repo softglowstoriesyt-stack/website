@@ -115,6 +115,11 @@ export function pinCard(episode: Episode): string {
   return `/images/cards/${episode.slug}-pin.jpg`;
 }
 
+/** Small WebP copy (800x450) of the YouTube thumbnail for the on-page share preview. og:image keeps the JPG. */
+export function sharePreview(episode: Episode): string {
+  return `/images/share/${episode.slug}.webp`;
+}
+
 /** YouTube's own thumbnail. Used for og:image and VideoObject, not the hero. */
 export function youtubeThumb(episode: Episode): string {
   return `https://i.ytimg.com/vi/${episode.youtubeId}/maxresdefault.jpg`;

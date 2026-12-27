@@ -34,6 +34,7 @@ import {
   storyCard,
   storyParagraphs,
   relatedEpisodes,
+  sharePreview,
   themeLabels,
   youtubeThumb,
   youtubeWatchUrl,
@@ -196,6 +197,7 @@ const themeLine = episode.themes
 ---
 
 <Base
+  preloadImage={scene}
   title={episode.title}
   documentTitle={documentTitle(episode)}
   description={description}
@@ -298,7 +300,7 @@ const themeLine = episode.themes
       title={episode.title}
       url={pageUrl}
       card={ogCard(episode)}
-      thumb={thumb}
+      thumb={sharePreview(episode)}
       media={new URL(pinCard(episode), Astro.site).href}
       storyImage={storyCard(episode)}
       pinImage={pinCard(episode)}

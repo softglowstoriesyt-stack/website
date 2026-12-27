@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
 import SuggestTown from "../../components/SuggestTown.astro";
-import { episodes, placeNames, shelves } from "../../lib/episodes";
+import { episodes, placeNames, shelves, siteLinks } from "../../lib/episodes";
 
 const groups = shelves(episodes.filter((episode) => episode.public !== false));
 const places = placeNames();
@@ -71,6 +71,16 @@ const filters = [
     </label>
     <SuggestTown />
 
+    <nav class="begin-tonight begin-compact" id="begin-tonight" aria-labelledby="begin-tonight-title">
+      <h2 id="begin-tonight-title">Where to begin tonight</h2>
+      <ul class="begin-list">
+        <li><a href="/nights/rainy-victorian-rooms/">A long rainy night: Rainy Victorian Rooms, 8 h 22 min</a></li>
+        <li><a href="/nights/nine-hours/">The nine hour York compilation, 9 h 10 min</a></li>
+        <li><a href="/nights/york-coaching-inn/">One story, three hours: the York Coaching Inn</a></li>
+        <li><a href={siteLinks.spotify} rel="noopener noreferrer">Listen on Spotify</a></li>
+      </ul>
+    </nav>
+
     <div class="shelves">
       {
         groups.map((group) => (
@@ -102,6 +112,13 @@ const filters = [
         <li><a href="/guides/bakehouse-sleep-stories/">Bakehouse sleep stories</a></li>
         <li><a href="/guides/southern-england-sleep-stories/">Southern England sleep stories</a></li>
         <li><a href="/guides/free-sleep-stories-on-youtube-and-spotify/">Free sleep stories on YouTube and Spotify</a></li>
+        <li><a href="/nights/exeter-bookshop-rain/">Rain on an Exeter Bookshop Window, 9 hr</a></li>
+        <li><a href="/themes/rain/">Rainy nights</a></li>
+        <li><a href="/themes/sea/">Sea and harbour nights</a></li>
+        <li><a href="/themes/train/">Night train sleep stories</a></li>
+        <li><a href="/themes/inns/">Coaching inn and tavern nights</a></li>
+        <li><a href="/themes/libraries/">Library and bookshop nights</a></li>
+        <li><a href="/sleep-timer/">Sleep timer</a></li>
         <li><a href="/guides/calm-bedtime-stories/">Calm bedtime stories</a></li>
         <li><a href="/guides/">All guides</a></li>
       </ul>

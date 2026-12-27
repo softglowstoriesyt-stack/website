@@ -15,6 +15,7 @@ import {
   pinterestHref,
   playlists,
   siteLinks,
+  sharePreview,
   spotifyHref,
   storyCard,
   startHereEpisodes,
@@ -191,6 +192,33 @@ if (duration) video.duration = duration;
         </article>
     </div>
 
+    <section class="begin-tonight" id="begin-tonight" aria-labelledby="begin-tonight-title">
+      <div class="section-head">
+        <h2 id="begin-tonight-title">Where to begin tonight</h2>
+      </div>
+      <p class="begin-lead">If you are new here, these are three quiet ways in.</p>
+      <nav class="paths begin-paths" aria-label="Where to begin tonight">
+        <a class="path" href="/nights/rainy-victorian-rooms/">
+          <strong>A long rainy night</strong>
+          <span>Rainy Victorian Rooms, 8 h 22 min of rain and quiet rooms</span>
+        </a>
+        <a class="path" href="/nights/york-coaching-inn/">
+          <strong>One story, three hours</strong>
+          <span>The York Coaching Inn, or the Bath Night Mail and the Oxford bookshop</span>
+        </a>
+        <a class="path" href={siteLinks.spotify} rel="noopener noreferrer">
+          <strong>Listen on Spotify</strong>
+          <span>The same nights, read in the same soft British voice</span>
+        </a>
+      </nav>
+      <p class="voice-links begin-more">
+        <a href="/nights/nine-hours/">Nine hour compilation</a>
+        <a href="/nights/bath-night-mail/">Bath Night Mail, 3 hr</a>
+        <a href="/nights/oxford-bookshop/">Oxford bookshop, 3 hr</a>
+        <a href="/guides/long-sleep-story-compilations/">About the long compilations</a>
+      </p>
+    </section>
+
     <section class="related" id="start-here">
       <div class="section-head">
         <h2>New here? Start with these three nights</h2>
@@ -221,7 +249,7 @@ if (duration) video.duration = duration;
       title={tonight.title}
       url={shareUrl}
       card={ogCard(tonight)}
-      thumb={youtubeThumb(tonight)}
+      thumb={sharePreview(tonight)}
       media={new URL(pinCard(tonight), Astro.site).href}
       storyImage={storyCard(tonight)}
       pinImage={pinCard(tonight)}

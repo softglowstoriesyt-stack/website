@@ -2758,3 +2758,48 @@ html.cinema-static .page-home main {
 .more-ways .voice-links {
   margin-top: 0.1rem;
 }
+
+/* Where to begin tonight: a calm first-visit path on the homepage and /nights/. */
+.begin-tonight {
+  margin: 1.6rem 0 0.6rem;
+}
+.begin-lead {
+  margin: 0.3rem 0 0.9rem;
+  color: var(--muted);
+}
+.begin-paths {
+  margin: 0;
+}
+@media (min-width: 760px) {
+  .begin-paths {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.begin-more {
+  margin-top: 0.8rem;
+}
+.begin-compact {
+  margin: 1.2rem 0 0.4rem;
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(14, 22, 38, 0.45);
+}
+.begin-compact h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+}
+.begin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+}
+.begin-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.2em;
+}
