@@ -46,9 +46,52 @@ const crumbs = {
       <a href={`/nights/${tonight.slug}/`}>Tonight</a>
       {compilations.map((episode) => <a href={`/nights/${episode.slug}/`}>{episode.title}</a>)}
     </p>
-    <p class="voice-note">
-      If you have an Echo or another Alexa device, you can start an episode hands-free, without a bright screen, by saying “Alexa, play Soft Glow Stories”.
-    </p>
+    <section class="hands-free" aria-labelledby="hands-free-title">
+      <h2 id="hands-free-title">Hands-free listening</h2>
+      <p class="voice-note">
+        If the room is already dark, you can start a story by voice, without looking at a bright screen.
+      </p>
+      <ul class="hands-free-list">
+        <li><span class="hands-free-device">Alexa</span> “Alexa, play the podcast Soft Glow Stories”</li>
+        <li><span class="hands-free-device">Alexa sleep timer</span> “Alexa, set a sleep timer for 1 hour”</li>
+        <li><span class="hands-free-device">Siri</span> “Siri, play the Soft Glow Stories podcast”</li>
+        <li><span class="hands-free-device">Google Assistant</span> “Hey Google, play Soft Glow Stories”</li>
+      </ul>
+    </section>
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
   </div>
 </Base>
+
+<style>
+  .hands-free {
+    margin-top: 1.6rem;
+  }
+  .hands-free h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .hands-free-list {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .hands-free-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.8rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: rgba(14, 22, 38, 0.45);
+    color: #f6efe2;
+  }
+  .hands-free-device {
+    min-width: 8.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+</style>

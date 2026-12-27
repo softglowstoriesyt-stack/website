@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import SubscribeButton from "../../components/SubscribeButton.astro";
 import { guides } from "../../data/guides";
+import lastmod from "../../data/lastmod.json";
 import { cardImage, heroImage, episodeBySlug, imageAlt, kindLabel, prettyLength, storyName, ogCard } from "../../lib/episodes";
 
 export function getStaticPaths() {
@@ -31,6 +32,9 @@ const nights = guide.nights.map((slug) => {
 const pageUrl = new URL(`/guides/${guide.slug}/`, Astro.site).href;
 const published = guide.published ?? "2026-12-08";
 const updated = guide.updated ?? published;
+/** Sitemap lastmod can be later than the guide's own updated date; use the later real date. */
+const sitemapDate = (lastmod as Record<string, string>)[`/guides/${guide.slug}/`];
+const modified = sitemapDate && sitemapDate > updated ? sitemapDate : updated;
 const image = guide.youtube?.length ? ogCard(nights[0]) : undefined;
 const article = {
   "@context": "https://schema.org",
@@ -109,7 +113,7 @@ const renderParagraph = (text: string) =>
 const documentTitle = guide.metaTitle ?? undefined;
 ---
 
-<Base title={guide.title} documentTitle={documentTitle} description={guide.description} image={image} imageAlt={image ? storyName(nights[0]) : undefined} jsonLd={faqLd ? [article, crumbs, itemList, faqLd] : [article, crumbs, itemList]}>
+<Base title={guide.title} documentTitle={documentTitle} description={guide.description} image={image} imageAlt={image ? storyName(nights[0]) : undefined} ogType="article" articlePublished={published} articleModified={modified} jsonLd={faqLd ? [article, crumbs, itemList, faqLd] : [article, crumbs, itemList]}>
   <article class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / <a href="/guides/">Guides</a></p>
     <h1>{guide.title}</h1>

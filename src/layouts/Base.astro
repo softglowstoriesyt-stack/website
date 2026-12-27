@@ -16,9 +16,14 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Above-the-fold image to preload with high priority (banner or poster). */
   preloadImage?: string;
+  /** Open Graph type. Guide articles pass "article" so Pinterest can build Article Rich Pins. */
+  ogType?: "website" | "article";
+  /** ISO 8601 dates, only used when ogType is "article". */
+  articlePublished?: string;
+  articleModified?: string;
 }
 
-const { title, description, image = "/images/og-home.jpg", imageAlt = "Soft Glow Stories", noindex = false, documentTitle, jsonLd, preloadImage } = Astro.props;
+const { title, description, image = "/images/og-home.jpg", imageAlt = "Soft Glow Stories", noindex = false, documentTitle, jsonLd, preloadImage, ogType = "website", articlePublished, articleModified } = Astro.props;
 const canonicalPath = Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname;
 const canonical = new URL(canonicalPath, Astro.site);
 const imageUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
@@ -51,7 +56,9 @@ const analyticsOn = analyticsProvider !== "" && analyticsToken !== "";
     <meta property="og:site_name" content="Soft Glow Stories" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogType === "article" && articlePublished && <meta property="article:published_time" content={articlePublished} />}
+    {ogType === "article" && articleModified && <meta property="article:modified_time" content={articleModified} />}
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:secure_url" content={imageUrl} />
