@@ -458,10 +458,45 @@ function bindCatalogue() {
   if (!bar || bar.dataset.bound === "1") return;
   bar.dataset.bound = "1";
   const select = bar.querySelector<HTMLSelectElement>("[data-place]");
+  const quick = bar.querySelector<HTMLElement>("[data-quick-filter]");
+  const cards = [...bar.querySelectorAll<HTMLElement>("[data-kind]")];
+  const total = cards.length;
+
+  // Quick filter state (length + setting). The older theme buttons and their #rain/#sea/#train links stay in charge of the theme.
+  let length = "all";
+  let setting = "all";
+  const lengths = new Set(["all", "long", "three", "under2"]);
+  const settings = new Set(["all", "rain", "snow", "sea", "train", "inns"]);
 
   const themeFromHash = () => {
     const hash = location.hash.replace("#", "");
+    // The quick filter below owns rain, sea, train and snow, so those older links simply preselect its setting.
+    if (quick && (hash === "rain" || hash === "sea" || hash === "train" || hash === "snow")) return "all";
     return hash || "all";
+  };
+
+  const readQuickFromUrl = () => {
+    if (!quick) return;
+    const params = new URLSearchParams(location.search);
+    const len = params.get("length") || "all";
+    const set = params.get("setting") || "all";
+    length = lengths.has(len) ? len : "all";
+    setting = settings.has(set) ? set : "all";
+    const hash = location.hash.replace("#", "");
+    if (hash === "rain" || hash === "sea" || hash === "train" || hash === "snow") setting = hash;
+    if (hash === "long") length = "long";
+  };
+
+  const writeUrl = () => {
+    const theme = themeFromHash();
+    let hash = !theme || theme === "all" || theme === "places" ? (location.hash === "#places" ? "#places" : "") : `#${theme}`;
+    if (quick && hash === "#long" && length !== "long") hash = "";
+    const params = new URLSearchParams();
+    if (select?.value) params.set("place", select.value);
+    if (quick && length !== "all") params.set("length", length);
+    if (quick && setting !== "all") params.set("setting", setting);
+    const query = params.toString() ? `?${params.toString()}` : "";
+    history.replaceState(null, "", `${location.pathname}${query}${hash}`);
   };
 
   const apply = () => {
@@ -469,24 +504,48 @@ function bindCatalogue() {
     const place = select?.value ?? "";
     let visible = 0;
     document.querySelectorAll<HTMLElement>("[data-place-group]").forEach((group) => {
-      const cards = group.querySelectorAll<HTMLElement>("[data-kind]");
-      cards.forEach((card) => {
+      const groupCards = group.querySelectorAll<HTMLElement>("[data-kind]");
+      groupCards.forEach((card) => {
         const kind = card.dataset.kind || "";
         const themes = (card.dataset.themes || "").split(/\s+/);
         const cardPlace = card.dataset.place || "";
         let show = true;
         if (theme === "shorts") show = kind === "short";
         else if (theme === "long") show = kind === "compilation";
-        else if (theme !== "all") show = themes.includes(theme);
+        else if (theme !== "all" && theme !== "places") show = themes.includes(theme);
         if (place && cardPlace !== place) show = false;
+        if (quick && length !== "all" && (card.dataset.length || "") !== length) show = false;
+        if (quick && setting !== "all" && !(card.dataset.setting || "").split(/\s+/).includes(setting)) show = false;
         card.hidden = !show;
         if (show) visible += 1;
       });
-      group.hidden = ![...cards].some((card) => !card.hidden);
+      group.hidden = ![...groupCards].some((card) => !card.hidden);
     });
+    const rawHash = location.hash.replace("#", "");
     document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((button) => {
-      button.setAttribute("aria-pressed", button.dataset.filter === theme ? "true" : "false");
+      const name = button.dataset.filter || "all";
+      let on = name === theme || (theme === "places" && name === "all");
+      if (quick && name === "all" && (["rain", "sea", "train", "snow"].includes(setting) || length === "long")) on = false;
+      if (quick && (name === "rain" || name === "sea" || name === "train" || name === "snow")) on = setting === name;
+      if (quick && name === "long") on = length === "long" || rawHash === "long";
+      button.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    if (quick) {
+      quick.querySelectorAll<HTMLButtonElement>("[data-length-filter]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.lengthFilter === length ? "true" : "false");
+      });
+      quick.querySelectorAll<HTMLButtonElement>("[data-setting-filter]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.settingFilter === setting ? "true" : "false");
+      });
+      const count = quick.querySelector<HTMLElement>("[data-filter-count]");
+      if (count) count.textContent = visible === 0 ? `No nights match. Showing 0 of ${total} nights` : `Showing ${visible} of ${total} nights`;
+      const reset = quick.querySelector<HTMLButtonElement>("[data-show-all]");
+      const filtered = length !== "all" || setting !== "all" || Boolean(place) || (theme !== "all" && theme !== "places" && theme !== "");
+      if (reset) {
+        reset.setAttribute("aria-hidden", filtered ? "false" : "true");
+        reset.tabIndex = filtered ? 0 : -1;
+      }
+    }
     const empty = document.querySelector<HTMLElement>("[data-catalogue-empty]");
     if (empty) empty.hidden = visible > 0;
   };
@@ -494,18 +553,50 @@ function bindCatalogue() {
   bar.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => {
       const name = button.dataset.filter || "all";
-      const hash = name === "all" ? "" : `#${name}`;
-      const query = select?.value ? `?place=${encodeURIComponent(select.value)}` : "";
+      if (quick && (name === "rain" || name === "sea" || name === "train" || name === "snow")) setting = name;
+      if (quick && name === "long") length = "long";
+      if (quick && name === "all") {
+        if (setting === "rain" || setting === "sea" || setting === "train" || setting === "snow") setting = "all";
+        if (length === "long") length = "all";
+      }
+      const hash = name === "all" || (quick && name !== "shorts") ? "" : `#${name}`;
+      const params = new URLSearchParams();
+      if (select?.value) params.set("place", select.value);
+      if (quick && length !== "all") params.set("length", length);
+      if (quick && setting !== "all") params.set("setting", setting);
+      const query = params.toString() ? `?${params.toString()}` : "";
       history.replaceState(null, "", `${location.pathname}${query}${hash}`);
       apply();
     });
   });
 
   select?.addEventListener("change", () => {
-    const theme = themeFromHash();
-    const hash = !theme || theme === "all" ? "" : `#${theme}`;
-    const query = select.value ? `?place=${encodeURIComponent(select.value)}` : "";
-    history.replaceState(null, "", `${location.pathname}${query}${hash}`);
+    writeUrl();
+    apply();
+  });
+
+  quick?.querySelectorAll<HTMLButtonElement>("[data-length-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      length = button.dataset.lengthFilter || "all";
+      writeUrl();
+      apply();
+    });
+  });
+  quick?.querySelectorAll<HTMLButtonElement>("[data-setting-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setting = button.dataset.settingFilter || "all";
+      const hash = location.hash.replace("#", "");
+      if (hash === "rain" || hash === "sea" || hash === "train" || hash === "snow") history.replaceState(null, "", `${location.pathname}${location.search}`);
+      writeUrl();
+      apply();
+    });
+  });
+  quick?.querySelector<HTMLButtonElement>("[data-show-all]")?.addEventListener("click", () => {
+    length = "all";
+    setting = "all";
+    if (select) select.value = "";
+    const keepPlaces = location.hash === "#places" ? "#places" : "";
+    history.replaceState(null, "", `${location.pathname}${keepPlaces}`);
     apply();
   });
 
@@ -513,8 +604,16 @@ function bindCatalogue() {
   if (select && initial && [...select.options].some((option) => option.value === initial)) {
     select.value = initial;
   }
+  readQuickFromUrl();
   apply();
-  window.addEventListener("hashchange", apply);
+  window.addEventListener("hashchange", () => {
+    readQuickFromUrl();
+    apply();
+  });
+  window.addEventListener("popstate", () => {
+    readQuickFromUrl();
+    apply();
+  });
 }
 
 async function copyShareLink(button: HTMLButtonElement, value: string) {

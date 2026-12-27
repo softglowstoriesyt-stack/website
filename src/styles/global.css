@@ -2803,3 +2803,63 @@ html.cinema-static .page-home main {
   min-height: 44px;
   text-underline-offset: 0.2em;
 }
+
+
+/* /nights/ quick filter: length and setting, directly above the shelves. */
+.quick-filter {
+  margin: 1.2rem 0 1.1rem;
+  padding: 0.9rem 1rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(14, 22, 38, 0.45);
+}
+.quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+}
+.quick-label {
+  flex: 0 0 4.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.quick-filter button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.quick-filter button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+}
+.quick-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0.1rem 0 0;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.quick-filter .quick-reset {
+  min-height: 44px;
+  padding: 0.3rem 0.9rem;
+  color: var(--ink-soft);
+}
+.quick-filter .quick-reset[aria-hidden="true"] {
+  visibility: hidden;
+}
+@media (max-width: 420px) {
+  .quick-label {
+    flex-basis: 100%;
+  }
+}
