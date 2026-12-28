@@ -185,7 +185,7 @@ const jsonLd = [
       </fieldset>
       <fieldset class="pick-row">
         <legend class="pick-label">Length</legend>
-        <div class="pick-chips">
+        <div class="pick-chips pick-chips-fit">
           {
             lengths.map((length) => (
               <label class="pick-chip">
@@ -461,6 +461,18 @@ const jsonLd = [
     .pick-chip span {
       min-height: 44px;
       padding: 0.4rem 0.9rem;
+    }
+  }
+  @media (max-width: 679px) {
+    .pick-chips-fit .pick-chip span {
+      padding-left: 0.55rem;
+      padding-right: 0.55rem;
+      font-size: 0.86rem;
+    }
+  }
+  @media (max-width: 389px) {
+    .pick-chips.pick-chips-fit {
+      flex-wrap: wrap;
     }
     .pick-label {
       float: none;

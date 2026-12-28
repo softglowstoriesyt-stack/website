@@ -3292,3 +3292,25 @@ body:not(.page-home) .site-header {
     display: none;
   }
 }
+
+/* Pick a night, phones: the four length choices fit on one line, so none is cut off at the edge. */
+@media (max-width: 679px) {
+  .pick-chips-fit {
+    overflow-x: visible;
+    mask-image: none;
+    padding-right: 3px;
+    gap: 0.3rem;
+  }
+  .pick-chips-fit .pick-chip span {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    font-size: 0.86rem;
+  }
+}
+
+/* Narrow phones: let the length choices wrap onto a second line rather than clip. */
+@media (max-width: 389px) {
+  .pick-chips-fit {
+    flex-wrap: wrap;
+  }
+}
