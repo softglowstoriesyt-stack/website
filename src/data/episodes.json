@@ -1163,7 +1163,8 @@
     "featured": false,
     "still": "/images/stills/plymouth-cabin.webp",
     "storyOpening": "The rain had come in from the south-west a little after noon, soft and grey and steady, and it had not changed its mind since. It came in over the open Channel where the long swells rolled in from the ocean, and it came in past the Eddystone, where the new tall lighthouse stood far out on its rock with its lamp not yet lit, and it came on over the Sound in a fine slanting curtain that hid the far shore and then showed it again and then hid it once more. It fell on the long grey line of the breakwater that lay across the mouth of the Sound like a stone wall laid down in the sea, and on the small lighthouse at its western end. It fell on Drake's Island, green and round in the middle of the water, and on the dark woods of Mount Edgcumbe across on the Cornish side, where the trees stood close together and dripped. It fell on the Hoe, the wide green slope above the town, and on the old red-and-white tower that had been carried ashore from the Eddystone stone by stone and set up again on the grass, so that it stood now looking out to sea from a hill instead of from a rock, which seemed to suit it very well.\n\nIt fell on the grey walls of the Citadel and on the slate roofs of the town that climbed away from the water in crowded steps, and on the tower of St Andrew's, and on the narrow streets behind the Barbican where the houses leaned towards one another as if to share a secret.",
-    "metaDescription": "A ship's cabin at anchor off Plymouth: a rainy Victorian sleep story in one soft British voice, with rain on the stern windows and one gold lamp."
+    "metaDescription": "A ship's cabin at anchor off Plymouth: a rainy Victorian sleep story in one soft British voice, with rain on the stern windows and one gold lamp.",
+    "keepStill": true
   },
   {
     "youtubeId": "TRUITuiTjyM",
@@ -2970,7 +2971,8 @@
     "public": true,
     "featured": false,
     "still": "/images/stills/short-plymouth.webp",
-    "metaDescription": "Rain on a ship's cabin at anchor off Plymouth, with November rain on the stern windows and one gold lamp over the chart table: a short Victorian sleep story."
+    "metaDescription": "Rain on a ship's cabin at anchor off Plymouth, with November rain on the stern windows and one gold lamp over the chart table: a short Victorian sleep story.",
+    "keepStill": true
   },
   {
     "youtubeId": "JYCmk-irYSU",

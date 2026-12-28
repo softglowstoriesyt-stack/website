@@ -51,7 +51,18 @@ def fetch_image(url: str) -> Image.Image | None:
     return image
 
 
+# Local plates that replace the YouTube thumbnail (for example a dry-interior fix, R085).
+# Keyed by slug; checked before YouTube so a rebuild never brings the old thumbnail back.
+LOCAL_SLUG = {
+    "plymouth-cabin": ROOT / "scripts/assets/plymouth-cabin-dry.jpg",
+    "short-plymouth": ROOT / "scripts/assets/plymouth-cabin-dry.jpg",
+}
+
+
 def load_still(episode: dict) -> Image.Image | None:
+    local_slug = LOCAL_SLUG.get(episode["slug"])
+    if local_slug and local_slug.exists():
+        return Image.open(local_slug).convert("RGB")
     video_id = episode["youtubeId"]
     for name in ("maxresdefault", "sddefault", "hqdefault"):
         image = fetch_image(f"https://i.ytimg.com/vi/{video_id}/{name}.jpg")
