@@ -3455,3 +3455,13 @@ body:not(.page-home) .site-header {
     height: 16px;
   }
 }
+
+/* 11. All nights on 320px phones (28 Dec 2026, MAS-119): the Place dropdown sized itself to its longest
+       town name and pushed the page 12px wider than the screen. Let it shrink to the available width. */
+.place-label {
+  max-width: 100%;
+}
+.place-label select {
+  min-width: 0;
+  max-width: 100%;
+}
