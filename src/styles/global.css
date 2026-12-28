@@ -3543,3 +3543,66 @@ body:not(.page-home) .site-header {
   min-height: 44px;
   padding: 0 0.4rem;
 }
+
+/* Homepage hero (28 Dec 2026): headline, subtitle, play button, Start here link and platform
+   row read as one calm block in the night sky, top to bottom, so the street, the gas lamp and
+   the distant figure with the umbrella stay clear below it. The sky behind the text is already
+   dark, so no extra scrim is laid over it. */
+.cine-actions {
+  top: clamp(4.6rem, 9.5vh, 6.2rem);
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  width: min(56rem, calc(100% - 2rem));
+  transform: translate3d(-50%, calc(var(--p) * -4vh), 0);
+  gap: 0.3rem;
+  opacity: calc(clamp(0, 1 - var(--p) * 1.7, 1));
+}
+.cine-actions .cine-line {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: auto;
+  max-width: 100%;
+  transform: none;
+  opacity: 1;
+  margin: 0 0 0.9rem;
+}
+.cine-actions .cine-pills {
+  margin-top: 0.55rem;
+}
+@media (max-width: 720px) {
+  .cine-actions {
+    top: 0.9rem;
+    bottom: auto;
+    gap: 0.15rem;
+  }
+  .cine-actions .cine-line {
+    bottom: auto;
+    width: auto;
+    margin: 0 0 0.55rem;
+    font-size: clamp(1.7rem, 7.6vw, 2.15rem);
+  }
+  .cine-actions .cine-pills {
+    margin-top: 0.35rem;
+  }
+}
+@media (max-width: 720px) and (max-height: 700px) {
+  .cine-actions {
+    top: 0.5rem;
+  }
+  .cine-actions .cine-line {
+    margin-bottom: 0.35rem;
+    font-size: clamp(1.5rem, 7vw, 1.8rem);
+  }
+  .cine-actions .btn-gold {
+    min-height: 44px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .cine-actions .cine-pills .listen-pill {
+    min-height: 40px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.88rem;
+  }
+}
