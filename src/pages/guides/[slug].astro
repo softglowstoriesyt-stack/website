@@ -35,7 +35,14 @@ const updated = guide.updated ?? published;
 /** Sitemap lastmod can be later than the guide's own updated date; use the later real date. */
 const sitemapDate = (lastmod as Record<string, string>)[`/guides/${guide.slug}/`];
 const modified = sitemapDate && sitemapDate > updated ? sitemapDate : updated;
-const image = guide.youtube?.length ? ogCard(nights[0]) : undefined;
+/** Share image for the article: the first recommended night's card, falling back to the homepage card. */
+const image = (guide.youtube?.length ? ogCard(nights[0]) : undefined) ?? ogCard(nights[0]) ?? "/images/og-home.jpg";
+const author = {
+  "@type": "Person",
+  name: "Vesa",
+  jobTitle: "Creator of Soft Glow Stories",
+  url: "https://softglowstories.com/about/",
+};
 const article = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -45,8 +52,8 @@ const article = {
   datePublished: published,
   dateModified: updated,
   mainEntityOfPage: pageUrl,
-  ...(image ? { image: new URL(image, Astro.site).href } : {}),
-  author: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  image: new URL(image, Astro.site).href,
+  author,
   publisher: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
 };
 const crumbs = {
@@ -117,6 +124,9 @@ const documentTitle = guide.metaTitle ?? undefined;
   <article class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / <a href="/guides/">Guides</a></p>
     <h1>{guide.title}</h1>
+    <p class="guide-byline">
+      By <a href="/about/">Vesa, Creator of Soft Glow Stories</a>
+    </p>
     {
       listenPick && (
         <a class="guide-listen" href={"/nights/" + listenPick.slug + "/"}>
@@ -162,6 +172,10 @@ const documentTitle = guide.metaTitle ?? undefined;
     <p class="subscribe-row">
       <SubscribeButton />
     </p>
+    <aside class="guide-author" aria-label="About the author">
+      <p>Written by <a href="/about/">Vesa, Creator of Soft Glow Stories</a>.</p>
+      <p>These guides describe how the rainy Victorian nights are made and how they are meant to be heard. More about the series is on <a href="/about/">About</a>.</p>
+    </aside>
     <nav class="guide-more" aria-label="More guides">
       <h2>More guides</h2>
       <ul class="guide-list">
@@ -172,3 +186,36 @@ const documentTitle = guide.metaTitle ?? undefined;
     </nav>
   </article>
 </Base>
+
+<style>
+  .guide-byline {
+    margin: -0.2rem 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+  }
+  .guide-byline a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(228, 184, 106, 0.45);
+    text-underline-offset: 0.15em;
+  }
+  .guide-byline a:hover,
+  .guide-byline a:focus-visible {
+    color: var(--gold);
+  }
+  .guide-author {
+    margin: 1.8rem 0 0;
+    padding: 0.9rem 1rem;
+    border-left: 2px solid rgba(228, 184, 106, 0.45);
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .guide-author p {
+    margin: 0;
+  }
+  .guide-author p + p {
+    margin-top: 0.3rem;
+  }
+</style>
