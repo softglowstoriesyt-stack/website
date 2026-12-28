@@ -32,9 +32,9 @@
         "label": "All nights"
       }
     ],
-    "image": "/images/cards-16x9/rye-tea-room.webp",
-    "imageAlt": "The bow window of the tea room in Rye at dusk, warm lamplight inside and a lit street lamp on the wet cobbled lane.",
-    "imageCaption": "The tea room in Rye, lamplit behind its bow window.",
+    "image": "/images/notes/a-lamp-and-the-rain.webp",
+    "imageAlt": "A small brass oil lamp glowing on a dark oak bedside table beside a leaded-glass window, with steady rain on the dark glass outside.",
+    "imageCaption": "A bedside oil lamp, and rain on the leaded glass outside.",
     "listen": "lending-library",
     "updated": "2026-12-28"
   },
@@ -69,9 +69,9 @@
         "label": "All nights"
       }
     ],
-    "image": "/images/cards-16x9/winchester-library.webp",
-    "imageAlt": "A black cat asleep on a cushion by the tall arched windows of the Winchester library, rain falling outside.",
-    "imageCaption": "The Winchester library, rain on the tall windows.",
+    "image": "/images/notes/why-there-is-no-music.webp",
+    "imageAlt": "A hushed Victorian study at night: an open blank journal on a wooden desk under a warm shaded oil lamp, beside a window with rain falling outside.",
+    "imageCaption": "A quiet study corner, an open journal and one shaded lamp.",
     "listen": "keswick-pencil-works",
     "updated": "2026-12-28"
   },
@@ -107,9 +107,9 @@
         "label": "Guide: rain with or without thunder"
       }
     ],
-    "image": "/images/cards-16x9/grasmere-cottage.webp",
-    "imageAlt": "Inside a cottage parlour in Grasmere, rain running down the window beside a lit oil lamp, a fire burning in the hearth.",
-    "imageCaption": "Rain on the cottage window in Grasmere, seen from the warm parlour.",
+    "image": "/images/notes/rain-against-the-windowpane.webp",
+    "imageAlt": "A dark leaded-glass window streaked with night rain, seen from inside, with a small oil lamp glowing on the dry wooden sill.",
+    "imageCaption": "Rain on leaded glass, seen from the dry side of the window.",
     "listen": "plymouth-cabin",
     "updated": "2026-12-28"
   },
@@ -145,9 +145,9 @@
         "label": "Guide: historical sleep stories"
       }
     ],
-    "image": "/images/cards-16x9/lincoln-clockmaker.webp",
-    "imageAlt": "The clockmaker's shop on Steep Hill in Lincoln at night, warm light in the windows and rain on the cobbles.",
-    "imageCaption": "The clockmaker's shop on Steep Hill in Lincoln.",
+    "image": "/images/notes/how-a-victorian-night-is-written.webp",
+    "imageAlt": "A Victorian wooden desk under a warm oil lamp, with an old folded map, a brass pocket watch and a stoneware teacup, and a rainy window behind.",
+    "imageCaption": "A lamp, an old map, a pocket watch and a cup of tea.",
     "listen": "wimborne-chained-library",
     "updated": "2026-12-28"
   },
@@ -183,9 +183,9 @@
         "label": "The sleep timer"
       }
     ],
-    "image": "/images/cards-16x9/norwich-bindery.webp",
-    "imageAlt": "A dim bookbinder's workshop in Norwich, one oil lamp glowing on the bench and rain on the window at night.",
-    "imageCaption": "One oil lamp in the Norwich bindery, late at night.",
+    "image": "/images/notes/the-dark-screen-and-the-timer.webp",
+    "imageAlt": "A dim Victorian bedroom at midnight, with low embers in a small grate, heavy curtains parted to show rain on the window, and a small oil lamp by the bed.",
+    "imageCaption": "A dim bedroom at midnight, low embers and rain on the window.",
     "listen": "dark-screen-rainy-nights",
     "updated": "2026-12-28"
   }

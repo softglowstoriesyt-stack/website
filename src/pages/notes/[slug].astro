@@ -123,7 +123,7 @@ const renderParagraph = (text: string) =>
     {
       !note.draft && note.image && (
         <figure class="note-figure">
-          <img src={note.image} alt={note.imageAlt ?? ""} width="800" height="450" loading="eager" decoding="async" />
+          <img src={note.image} alt={note.imageAlt ?? ""} width="1200" height="675" loading="eager" decoding="async" />
           {note.imageCaption && <figcaption>{note.imageCaption}</figcaption>}
         </figure>
       )
