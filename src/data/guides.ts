@@ -88,8 +88,8 @@ export const guides: Guide[] = [
   },
   {
     slug: "christmas-sleep-stories",
-    title: "Christmas sleep stories: quiet Victorian nights for December",
-    metaTitle: "Christmas Sleep Stories: Quiet Victorian Nights",
+    title: "Christmas sleep stories: calm Victorian nights for December",
+    metaTitle: "Christmas Sleep Stories: Calm Victorian Nights",
     description: "Victorian Christmas sleep stories for December nights: Berwick's Christmas Eve mail, a snowed-in Haworth inn, a Durham bakehouse and a Chester tavern.",
     published: "2026-12-17",
     updated: "2026-12-22",
@@ -623,7 +623,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "village-sleep-stories",
-    title: "Village sleep stories: quiet Victorian nights in small towns, dales and country lanes",
+    title: "Village sleep stories: calm Victorian nights in small towns, dales and country lanes",
     metaTitle: "Village Sleep Stories: Quiet Victorian Country Nights",
     description: "Quiet Victorian village sleep stories from Grasmere, Hawes, Haworth, Ripon and small country towns, with rain or snow outside and warm, lamplit rooms within.",
     published: "2026-12-27",
@@ -792,8 +792,8 @@ export const guides: Guide[] = [
   },
   {
     slug: "historical-sleep-stories",
-    title: "Historical sleep stories: quiet Victorian nights in lamplit rooms",
-    metaTitle: "Historical Sleep Stories: Quiet Victorian Nights",
+    title: "Historical sleep stories: calm Victorian nights in lamplit rooms",
+    metaTitle: "Historical Sleep Stories: Calm Victorian Nights",
     description: "Historical sleep stories set in Victorian Britain: lamplit bookshops, inns, mills and harbours, with rain at the window and one soft British voice.",
     published: "2026-12-27",
     updated: "2026-12-27",
@@ -1199,9 +1199,9 @@ export const guides: Guide[] = [
   },
   {
     slug: "shorter-sleep-stories",
-    title: "Shorter sleep stories: quiet Victorian nights of about an hour and a half",
+    title: "Shorter sleep stories: calm Victorian nights of about an hour and a half",
     metaTitle: "Shorter Sleep Stories: Nights Under Two Hours",
-    description: "Shorter sleep stories under two hours: quiet Victorian nights of 1 hour 30 to 1 hour 55 minutes in Stamford, Ripon, Keswick, Wimborne, Exeter and Edinburgh.",
+    description: "Shorter sleep stories under two hours: calm Victorian nights of 1 hour 30 to 1 hour 55 minutes in Stamford, Ripon, Keswick, Wimborne, Exeter and Edinburgh.",
     published: "2026-12-27",
     updated: "2026-12-27",
     nights: ["stamford-schoolhouse", "ripon-coaching-inn", "keswick-pencil-works", "wimborne-chained-library", "exeter-colour-plates", "edinburgh-late-letter-window"],

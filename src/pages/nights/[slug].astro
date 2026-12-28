@@ -29,6 +29,7 @@ import {
   playlists,
   startPlaylist,
   storyName,
+  nightDisplayName,
   paragraphs,
   pinCard,
   siteLinks,
@@ -60,6 +61,8 @@ const fullNight = episodeById(episode.fullNightId);
 const shortVersions = episodes.filter((item) => item.kind === "short" && item.fullNightId === episode.id && item.public !== false);
 const related = relatedEpisodes(episode);
 const description = episode.metaDescription || episode.summary;
+/** Public name for schema, share text and image alt: the page's search title, never a retired "Fall Asleep to" upload title. */
+const publicName = episode.seoTitle || nightDisplayName(episode);
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const thumb = youtubeThumb(episode);
 const banner = heroImage(episode) ?? "/images/street/street-960.webp";
@@ -91,12 +94,12 @@ const publisher = {
 const fullNightForShort = episode.kind === "short" && episode.fullNightId ? episodeById(episode.fullNightId) : undefined;
 const schemaDescription =
   episode.kind === "short" && (/^AI-narrated/i.test(episode.summary) || episode.summary.includes("•") || !episode.summary.trim())
-    ? `A short clip from ${fullNightForShort ? storyName(fullNightForShort) : "a Soft Glow Stories night"}: a quiet Victorian sleep story in one soft British voice, with rain at the window and no music.`
+    ? `A short clip from ${fullNightForShort ? nightDisplayName(fullNightForShort) : "a Soft Glow Stories night"}: a quiet Victorian sleep story in one soft British voice, with rain at the window and no music.`
     : episode.summary;
 const videoLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: episode.title,
+  name: publicName,
   description: schemaDescription,
   thumbnailUrl: [thumb, `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`],
   uploadDate: episode.publishedAt ?? `${episode.published}T00:30:00+00:00`,
@@ -115,7 +118,7 @@ const crumbsLd = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
     { "@type": "ListItem", position: 2, name: "Nights", item: new URL("/nights/", Astro.site).href },
-    { "@type": "ListItem", position: 3, name: episode.title, item: pageUrl },
+    { "@type": "ListItem", position: 3, name: publicName, item: pageUrl },
   ],
 };
 
@@ -125,7 +128,7 @@ if (isPublic && episode.spotifyUrl?.includes("/episode/")) {
   const podcast: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "PodcastEpisode",
-    name: episode.title,
+    name: publicName,
     description: episode.summary,
     url: pageUrl,
     datePublished: episode.published,
@@ -138,7 +141,7 @@ if (isPublic && episode.spotifyUrl?.includes("/episode/")) {
   const audioLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "AudioObject",
-    name: episode.title,
+    name: publicName,
     description: schemaDescription,
     contentUrl: episode.spotifyUrl,
     url: episode.spotifyUrl,
@@ -204,7 +207,7 @@ const themeLine = episode.themes
   documentTitle={documentTitle(episode)}
   description={description}
   image={thumb}
-  imageAlt={episode.title}
+  imageAlt={publicName}
   jsonLd={jsonLd}
   noindex={episode.public === false}
 >
@@ -220,7 +223,7 @@ const themeLine = episode.themes
       {" "}/ {kindLabel(episode)}
     </p>
     <header class="page-intro">
-      <h1>{storyName(episode)}</h1>
+      <h1>{nightDisplayName(episode)}</h1>
       {(episode.place || episode.year) && <p class="place-line">{[episode.place, episode.year].filter(Boolean).join(" · ")}</p>}
       <p class="keyword">{keywordLine(episode)}</p>
       <p class="voice-note">
@@ -243,7 +246,7 @@ const themeLine = episode.themes
     <div class="panel listen-panel">
       <LiteYouTube
         id={episode.youtubeId}
-        title={episode.title}
+        title={publicName}
         poster={scene}
         posterAlt={imageAlt(episode)}
         posterFocus={posterFocus[episode.slug]}
@@ -299,7 +302,7 @@ const themeLine = episode.themes
         {nextQuiet && (
           <>
             <span class="listen-label">{nextQuietLabel}:</span>{" "}
-            <a href={`/nights/${nextQuiet.slug}/`}>{storyName(nextQuiet)}</a>
+            <a href={`/nights/${nextQuiet.slug}/`}>{nightDisplayName(nextQuiet)}</a>
             {" · "}
           </>
         )}
@@ -309,7 +312,7 @@ const themeLine = episode.themes
       </p>
     </section>
     <ShareBar
-      title={episode.title}
+      title={publicName}
       url={pageUrl}
       card={ogCard(episode)}
       thumb={cardImage(episode)}
@@ -332,7 +335,7 @@ const themeLine = episode.themes
     {
       fullNight && (
         <p class="voice-note">
-          The full night is <a href={`/nights/${fullNight.slug}/`}>{fullNight.title}</a>.
+          The full night is <a href={`/nights/${fullNight.slug}/`}>{nightDisplayName(fullNight)}</a>.
         </p>
       )
     }
@@ -344,7 +347,7 @@ const themeLine = episode.themes
           {shortVersions.map((item, index) => (
             <>
               {index > 0 ? ", " : ""}
-              <a href={"/nights/" + item.slug + "/"}>{item.title}</a>
+              <a href={"/nights/" + item.slug + "/"}>{nightDisplayName(item)}</a>
             </>
           ))}
           .
@@ -411,7 +414,7 @@ const themeLine = episode.themes
           {fromTown.map((item, index) => (
             <>
               {index > 0 ? ", " : ""}
-              <a href={`/nights/${item.slug}/`}>{item.title}</a>
+              <a href={`/nights/${item.slug}/`}>{nightDisplayName(item)}</a>
             </>
           ))}
         </p>
@@ -435,11 +438,11 @@ const themeLine = episode.themes
         </p>
         <strong>
           {next
-            ? storyName(next)
+            ? nightDisplayName(next)
             : prev
-              ? storyName(prev)
+              ? nightDisplayName(prev)
               : !inSeries && fullNight && fullNight.public !== false
-                ? storyName(fullNight)
+                ? nightDisplayName(fullNight)
                 : "Every night, by town and theme"}
         </strong>
         <span>
@@ -455,7 +458,7 @@ const themeLine = episode.themes
       <a class="end-card" href="/start/">
         <p class="kicker">Start here</p>
         <strong>Three nights to begin with</strong>
-        <span>{featured.map((item) => storyName(item)).join(" · ")}</span>
+        <span>{featured.map((item) => nightDisplayName(item)).join(" · ")}</span>
       </a>
       <a class="end-card" href={longListen.href}>
         <p class="kicker">Long listen</p>

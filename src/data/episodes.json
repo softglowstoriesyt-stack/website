@@ -54,7 +54,7 @@
     "night": 38,
     "slug": "keswick-pencil-works",
     "title": "A Rainy Night at the Pencil Works in Keswick | Victorian Sleep Story",
-    "seoTitle": "A Rainy Night at the Pencil Works in Keswick",
+    "seoTitle": "A Rainy Night at the Pencil Works in Keswick | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/0AYrYC3yQH6A7tK7VubffR",
     "published": "2026-12-26",
     "publishedAt": "2026-12-26T02:30:05+02:00",
@@ -131,7 +131,7 @@
     "night": 33,
     "slug": "stamford-schoolhouse",
     "title": "A Rainy Night in the Stamford Schoolhouse | Victorian Sleep Story",
-    "seoTitle": "A Rainy Night in the Stamford Schoolhouse",
+    "seoTitle": "A Rainy Night in the Stamford Schoolhouse | Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/4DsINOfTSmogRaIeBK5IbV",
     "published": "2026-12-22",
     "publishedAt": "2026-12-22T02:30:00+02:00",
@@ -2774,7 +2774,7 @@
     "seoTitle": "Rye Tea Room Christmas | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-12-02",
-    "durationSeconds": null,
+    "durationSeconds": 21,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -2782,7 +2782,7 @@
     ],
     "place": "Rye",
     "year": null,
-    "summary": "AI-narrated. Full night: • Christmas Eve on the E...",
+    "summary": "A short Christmas clip from the tea room with a bow window on Lion Street in Rye, one gold lamp lit inside.",
     "description": "",
     "opening": null,
     "voiceFadesAt": null,
@@ -2801,10 +2801,10 @@
     "night": null,
     "slug": "short-durham-christmas",
     "title": "Durham Christmas Sleep Story",
-    "seoTitle": "Durham at Christmas | Victorian Sleep Story",
+    "seoTitle": "Durham Bakehouse at Christmas | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-12-02",
-    "durationSeconds": null,
+    "durationSeconds": 19,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -2813,7 +2813,7 @@
     "place": "Durham",
     "year": null,
     "summary": "Rain on a bakehouse in a lane below Durham Cathedral, soft British voice, Victorian night, no music.",
-    "description": "Rain on a bakehouse in a lane below Durham Cathedral, soft British voice, Victorian night, no music. AI-narrated.",
+    "description": "Rain on a bakehouse in a lane below Durham Cathedral, soft British voice, Victorian night, no music.",
     "opening": null,
     "voiceFadesAt": null,
     "chapters": [],
@@ -2823,7 +2823,8 @@
     "public": true,
     "featured": false,
     "still": "/images/stills/short-durham-christmas.webp",
-    "keepStill": true
+    "keepStill": true,
+    "metaDescription": "Rain on a bakehouse in a lane below Durham Cathedral at Christmas: a short Victorian sleep story in one soft British voice, one gold lamp in the window."
   },
   {
     "youtubeId": "3CSn8fkH62E",
@@ -2831,10 +2832,10 @@
     "night": null,
     "slug": "short-haworth-snow",
     "title": "Haworth Snowy Sleep Story",
-    "seoTitle": "Haworth Snow | Victorian Sleep Story",
+    "seoTitle": "Haworth Coaching Inn in the Snow | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-29",
-    "durationSeconds": null,
+    "durationSeconds": 51,
     "lengthLabel": "Short",
     "themes": [
       "snow",
@@ -2853,7 +2854,8 @@
     "public": true,
     "featured": false,
     "still": "/images/stills/short-haworth-snow.webp",
-    "keepStill": true
+    "keepStill": true,
+    "metaDescription": "Snow and wind at a coaching inn on Haworth's cobbled Main Street, one gold lantern at the door: a short snowy Victorian sleep story, softly told."
   },
   {
     "youtubeId": "WVuT_GVTGVE",
@@ -2864,7 +2866,7 @@
     "seoTitle": "Berwick-upon-Tweed Rain | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-27",
-    "durationSeconds": null,
+    "durationSeconds": 34,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -2884,7 +2886,7 @@
     "public": true,
     "featured": false,
     "still": "/images/stills/short-berwick.webp",
-    "metaDescription": "Rain on the Christmas Eve mail waiting at Berwick station above the Tweed, with wet platform lamps and one gold lamp at the carriage door: a short sleep story."
+    "metaDescription": "Rain on the Christmas Eve mail waiting at Berwick station above the Tweed, wet platform lamps and one gold lamp at the carriage door: a short sleep story."
   },
   {
     "youtubeId": "hVWSi69zPHI",
@@ -2892,10 +2894,10 @@
     "night": null,
     "slug": "short-winchester",
     "title": "Winchester Rain Sleep Story",
-    "seoTitle": "Winchester Rain | Victorian Sleep Story",
+    "seoTitle": "Winchester Library Rain | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-26",
-    "durationSeconds": null,
+    "durationSeconds": 34,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -2915,7 +2917,7 @@
     "public": true,
     "featured": false,
     "still": "/images/stills/short-winchester.webp",
-    "metaDescription": "Rain on a lending library beside the Cathedral Close in Winchester, with wet tall windows and one green-shaded lamp on the desk: a short Victorian sleep story."
+    "metaDescription": "Rain on a lending library beside the Cathedral Close in Winchester, wet tall windows and one green-shaded lamp on the desk: a short Victorian sleep story."
   },
   {
     "youtubeId": "GHHr9dxKRkM",
@@ -2923,10 +2925,10 @@
     "night": null,
     "slug": "short-harrogate",
     "title": "Harrogate Rain Sleep Story",
-    "seoTitle": "Harrogate Rain | Victorian Sleep Story",
+    "seoTitle": "Harrogate Tea Room Rain | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-23",
-    "durationSeconds": null,
+    "durationSeconds": 49,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -2953,10 +2955,10 @@
     "night": null,
     "slug": "short-plymouth",
     "title": "Plymouth Rain Sleep Story",
-    "seoTitle": "Plymouth Rain | Victorian Sleep Story",
+    "seoTitle": "Plymouth Ship's Cabin Rain | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-22",
-    "durationSeconds": null,
+    "durationSeconds": 56,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -2985,10 +2987,10 @@
     "night": null,
     "slug": "short-bristol",
     "title": "Bristol Rain Sleep Story",
-    "seoTitle": "Bristol Rain | Victorian Sleep Story",
+    "seoTitle": "Bristol Harbour Night Watch | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-14",
-    "durationSeconds": null,
+    "durationSeconds": 54,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -3007,7 +3009,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-bristol.webp"
+    "still": "/images/stills/short-bristol.webp",
+    "metaDescription": "Rain on a Bristol night-watch lodge by the Floating Harbour: a short Victorian sleep story in one soft British voice, with rain on the wet cobbles outside."
   },
   {
     "youtubeId": "MIy1iPGlgXs",
@@ -3015,10 +3018,10 @@
     "night": null,
     "slug": "short-norwich",
     "title": "Norwich Rain Sleep Story",
-    "seoTitle": "Norwich Rain | Victorian Sleep Story",
+    "seoTitle": "Norwich Bindery off Elm Hill | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-12",
-    "durationSeconds": null,
+    "durationSeconds": 50,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -3036,7 +3039,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-norwich.webp"
+    "still": "/images/stills/short-norwich.webp",
+    "metaDescription": "Rain on a bookbinder's workshop off Elm Hill in Norwich: a short Victorian sleep story in one soft British voice, with one gold lamp over the bench."
   },
   {
     "youtubeId": "aT2q6ImxBlA",
@@ -3044,10 +3048,10 @@
     "night": null,
     "slug": "short-scarborough",
     "title": "Scarborough Rain Sleep Story",
-    "seoTitle": "Scarborough Rain | Victorian Sleep Story",
+    "seoTitle": "Scarborough Bakehouse Rain | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-11-05",
-    "durationSeconds": null,
+    "durationSeconds": 59,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -3065,7 +3069,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-scarborough.webp"
+    "still": "/images/stills/short-scarborough.webp",
+    "metaDescription": "Rain on a small bakehouse on Quay Street above Scarborough harbour: a short Victorian sleep story in one soft British voice, warm oven light in the window."
   },
   {
     "youtubeId": "X4d8v2viMxk",
@@ -3073,10 +3078,10 @@
     "night": null,
     "slug": "short-whitby",
     "title": "Whitby Rain Sleep Story",
-    "seoTitle": "Whitby Rain | Victorian Sleep Story",
+    "seoTitle": "Whitby Pier Lighthouse Rain | Victorian Sleep Story",
     "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
     "published": "2026-10-28",
-    "durationSeconds": null,
+    "durationSeconds": 37,
     "lengthLabel": "Short",
     "themes": [
       "rain",
@@ -3095,6 +3100,7 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-whitby.webp"
+    "still": "/images/stills/short-whitby.webp",
+    "metaDescription": "A small white lighthouse at the end of Whitby's West Pier, and rain that never stops: a short Victorian sleep story in one soft British voice, no music."
   }
 ]

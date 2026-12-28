@@ -184,6 +184,19 @@ export function keywordLine(episode: Episode): string {
   return `Sleep story with ${withWhat} · soft British voice · no music · ${spokenLength(episode)}`;
 }
 
+/**
+ * Name shown on night pages. Older uploads still carry the retired "Fall Asleep to ..." YouTube title;
+ * for those, use the page's own search title instead.
+ */
+export function nightDisplayName(episode: Episode): string {
+  const retiredOpener = /^Fall Asleep to\s+/i;
+  if (!retiredOpener.test(episode.title) || !episode.seoTitle) return storyName(episode);
+  const head = episode.seoTitle.split("|")[0].trim().replace(retiredOpener, "");
+  const town = episode.place ? `, ${episode.place}` : "";
+  if (town && head.endsWith(town)) return head.slice(0, -town.length).trim();
+  return head;
+}
+
 /** The story name, without the YouTube suffix or a trailing town. */
 export function storyName(episode: Episode): string {
   const head = episode.title.split("|")[0].trim();
@@ -232,7 +245,7 @@ export function storyParagraphs(episode: Episode): string[] {
  * Built from the story name and its one-line summary, kept short and calm.
  */
 export function imageAlt(episode: Episode): string {
-  const name = storyName(episode).replace(/\s+/g, " ").trim();
+  const name = nightDisplayName(episode).replace(/\s+/g, " ").trim();
   let summary = (episode.summary || "").replace(/\s+/g, " ").trim();
   // A few Shorts carry upload boilerplate rather than a description of the picture.
   if (/^AI-narrated/i.test(summary) || summary.includes("•")) {
@@ -323,6 +336,8 @@ export const themeLabels: Record<string, string> = {
 };
 
 export function spokenLength(episode: Episode): string {
+  // Shorts keep their "Short" label even when the clip length in seconds is known (used for schema duration).
+  if (episode.kind === "short") return episode.lengthLabel || "Short";
   if (!episode.durationSeconds) return episode.lengthLabel || "a short listen";
   const hours = Math.floor(episode.durationSeconds / 3600);
   const minutes = Math.floor((episode.durationSeconds % 3600) / 60);

@@ -1,5 +1,5 @@
 ---
-import { cardImage, imageAlt, prettyLength, spokenLength, storyName, type Episode } from "../lib/episodes";
+import { cardImage, imageAlt, prettyLength, spokenLength, nightDisplayName, type Episode } from "../lib/episodes";
 import { nextNightHook, nextNightsFor } from "../lib/next-night";
 
 interface Props {
@@ -38,7 +38,7 @@ function badge(item: Episode): string {
               </span>
               <span class="next-night-body">
                 <span class="meta">{item.kind === "compilation" ? "Several rooms" : (item.place ?? "")}</span>
-                <span class="next-night-title">{storyName(item)}</span>
+                <span class="next-night-title">{nightDisplayName(item)}</span>
                 <span class="next-night-hook">{nextNightHook(item)}</span>
               </span>
             </a>
