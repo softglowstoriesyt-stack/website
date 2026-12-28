@@ -2,11 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import notes from "../../data/notes.json";
 
-export function getStaticPaths() {
-  return notes.map((note) => ({
-    params: { slug: note.slug },
-    props: { note },
-  }));
+interface Related {
+  href: string;
+  label: string;
 }
 
 interface Note {
@@ -14,18 +12,202 @@ interface Note {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   draft: boolean;
   paragraphs: string[];
+  related?: Related[];
+}
+
+export function getStaticPaths() {
+  return (notes as Note[]).map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
 }
 
 const { note } = Astro.props as { note: Note };
+const published = (notes as Note[]).filter((item) => !item.draft);
+const position = published.findIndex((item) => item.slug === note.slug);
+const previous = position > 0 ? published[position - 1] : undefined;
+const next = position >= 0 && position < published.length - 1 ? published[position + 1] : undefined;
+
+const pageUrl = new URL(`/notes/${note.slug}/`, Astro.site).href;
+const modified = note.updated ?? note.date;
+const longDate = (iso: string) =>
+  new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const plain = (text: string) => text.replace(/\[([^\]]+)\]\(\/[^)\s]*\)/g, "$1");
+const wordCount = note.paragraphs
+  .map(plain)
+  .join(" ")
+  .split(/\s+/)
+  .filter((word) => word && word !== "##").length;
+const minutes = Math.max(1, Math.round(wordCount / 180));
+
+const article = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: note.title,
+  description: note.description,
+  inLanguage: "en-GB",
+  datePublished: note.date,
+  dateModified: modified,
+  mainEntityOfPage: pageUrl,
+  url: pageUrl,
+  wordCount,
+  image: new URL("/images/og-home.jpg", Astro.site).href,
+  author: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  publisher: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  isPartOf: { "@type": "Blog", name: "Sleep notes", url: new URL("/notes/", Astro.site).href },
+};
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Sleep notes", item: new URL("/notes/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: note.title, item: pageUrl },
+  ],
+};
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Paragraphs may carry [label](/internal/path/) links; everything else is escaped text. */
+const renderParagraph = (text: string) =>
+  text
+    .split(/(\[[^\]]+\]\(\/[^)\s]*\))/g)
+    .map((part) => {
+      const match = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+      return match ? '<a href="' + escapeHtml(match[2]) + '">' + escapeHtml(match[1]) + "</a>" : escapeHtml(part);
+    })
+    .join("");
 ---
 
-<Base title={note.title} description={note.description} noindex={note.draft}>
-  <article class="wrap prose page-intro">
-    <p class="crumbs"><a href="/notes/">Sleep notes</a></p>
+<Base
+  title={note.title}
+  description={note.description}
+  noindex={note.draft}
+  ogType={note.draft ? "website" : "article"}
+  articlePublished={note.date}
+  articleModified={modified}
+  jsonLd={note.draft ? undefined : [article, crumbs]}
+>
+  <article class="wrap prose page-intro note-page">
+    <p class="crumbs"><a href="/">Tonight</a> / <a href="/notes/">Sleep notes</a></p>
     {note.draft && <p class="draft-flag">Draft</p>}
     <h1>{note.title}</h1>
-    {note.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    {
+      !note.draft && (
+        <p class="note-byline">
+          Written for Soft Glow Stories · <time datetime={note.date}>{longDate(note.date)}</time> · {minutes} min read
+        </p>
+      )
+    }
+    <div class="note-body">
+      {note.paragraphs.map((paragraph) => (paragraph.startsWith("## ") ? <h2>{paragraph.slice(3)}</h2> : <p set:html={renderParagraph(paragraph)} />))}
+    </div>
+    {
+      !note.draft && (
+        <footer class="note-end">
+          {
+            note.related && note.related.length > 0 && (
+              <nav class="note-related" aria-label="Related pages">
+                <h2>Continue quietly</h2>
+                <ul>
+                  {note.related.map((item) => (
+                    <li><a href={item.href}>{item.label}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            )
+          }
+          <nav class="note-turn" aria-label="More sleep notes">
+            {previous && (
+              <a href={`/notes/${previous.slug}/`} rel="prev">
+                <span>Previous note</span>
+                {previous.title}
+              </a>
+            )}
+            <a class="note-all" href="/notes/">All sleep notes</a>
+            {next && (
+              <a href={`/notes/${next.slug}/`} rel="next">
+                <span>Next note</span>
+                {next.title}
+              </a>
+            )}
+          </nav>
+        </footer>
+      )
+    }
   </article>
 </Base>
+
+<style>
+  .note-byline {
+    margin: -0.2rem 0 1.4rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+  }
+  .note-body h2 {
+    margin: 1.8rem 0 0.6rem;
+    font-size: clamp(1.3rem, 2.4vw, 1.5rem);
+    line-height: 1.3;
+  }
+  .note-end {
+    margin-top: 2.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .note-related h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+  .note-related ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .note-turn {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 0.8rem 1rem;
+    margin-top: 1.6rem;
+  }
+  .note-turn a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    line-height: 1.35;
+  }
+  .note-turn a:last-child {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .note-turn span {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .note-turn .note-all {
+    align-self: start;
+    white-space: nowrap;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    .note-turn {
+      grid-template-columns: 1fr;
+    }
+    .note-turn a:last-child {
+      text-align: left;
+      align-items: flex-start;
+    }
+    .note-turn .note-all {
+      order: 3;
+      align-self: flex-start;
+      text-align: left;
+    }
+  }
+</style>

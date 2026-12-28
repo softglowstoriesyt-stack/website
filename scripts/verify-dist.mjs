@@ -18,8 +18,11 @@ if (!robots.includes("Sitemap: https://softglowstories.com/sitemap-index.xml")) 
 if (!robots.includes("Sitemap: https://softglowstories.com/video-sitemap.xml")) {
   throw new Error("robots.txt is missing the video sitemap");
 }
-if (!robots.includes("Disallow: /notes/a-lamp-and-the-rain")) {
-  throw new Error("robots.txt should hide the draft note");
+const notes = JSON.parse(readFileSync(join(root, "src/data/notes.json"), "utf8"));
+for (const note of notes) {
+  const hidden = robots.includes(`Disallow: /notes/${note.slug}`);
+  if (note.draft && !hidden) throw new Error(`robots.txt should hide the draft note ${note.slug}`);
+  if (!note.draft && hidden) throw new Error(`robots.txt hides the published note ${note.slug}`);
 }
 
 const sitemapFiles = ["sitemap-index.xml", "sitemap-0.xml"].map((name) => join(dist, name));
@@ -28,7 +31,12 @@ const sitemap = sitemapFiles
   .map((file) => readFileSync(file, "utf8"))
   .join("\n");
 if (!sitemap.includes("softglowstories.com")) throw new Error("sitemap missing");
-if (sitemap.includes("a-lamp-and-the-rain")) throw new Error("draft note leaked into the sitemap");
+for (const note of notes) {
+  const listed = sitemap.includes(`softglowstories.com/notes/${note.slug}/`);
+  if (note.draft && listed) throw new Error(`draft note ${note.slug} leaked into the sitemap`);
+  if (!note.draft && !listed) throw new Error(`published note ${note.slug} is missing from the sitemap`);
+}
+if (!sitemap.includes("softglowstories.com/notes/</loc>")) throw new Error("sleep notes index is missing from the sitemap");
 
 for (const episode of episodes.filter((episode) => episode.public !== false)) {
   const file = join(dist, "nights", episode.slug, "index.html");
@@ -110,8 +118,14 @@ if (home.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into
 const builtJs = readFileSync(join(dist, "index.html"), "utf8");
 if (builtJs.includes("astro-dev-toolbar")) throw new Error("Dev toolbar leaked into production");
 
-const draft = readFileSync(join(dist, "notes/a-lamp-and-the-rain/index.html"), "utf8");
-if (!draft.includes("noindex")) throw new Error("Draft note should be noindex");
+for (const note of notes) {
+  const html = readFileSync(join(dist, "notes", note.slug, "index.html"), "utf8");
+  if (note.draft && !html.includes("noindex")) throw new Error(`Draft note ${note.slug} should be noindex`);
+  if (!note.draft && html.includes("noindex")) throw new Error(`Published note ${note.slug} should be indexable`);
+  if (!note.draft && !html.includes('"@type":"BlogPosting"')) throw new Error(`Published note ${note.slug} is missing BlogPosting JSON-LD`);
+}
+const notesIndex = readFileSync(join(dist, "notes/index.html"), "utf8");
+if (notesIndex.includes("still being written")) throw new Error("Sleep notes index still shows the empty placeholder");
 
 const imageRoot = join(root, "public", "images");
 const videoExt = new Set([".mp4", ".webm", ".mov", ".mkv"]);
@@ -193,4 +207,4 @@ for (const path of ["/guides/rain-sounds-for-sleep/", "/guides/calm-bedtime-stor
   if (!html.includes("youtube.com/watch?v=")) throw new Error(`${path} should link straight to a night on YouTube`);
 }
 
-console.log(`Dist ok: ${episodes.length} episode pages, Tonight is ${tonight.id}, draft kept out of the sitemap.`);
+console.log(`Dist ok: ${episodes.length} episode pages, Tonight is ${tonight.id}, notes checked.`);

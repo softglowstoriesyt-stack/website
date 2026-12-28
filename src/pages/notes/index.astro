@@ -2,33 +2,132 @@
 import Base from "../../layouts/Base.astro";
 import notes from "../../data/notes.json";
 
-const published = notes.filter((note) => !note.draft);
-const description = "Short notes on listening to Soft Glow Stories.";
+interface Note {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  draft: boolean;
+}
+
+const published = (notes as Note[])
+  .filter((note) => !note.draft)
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+const description = "Short notes from Soft Glow Stories on how the rainy Victorian nights are made and how they are meant to be heard: the lamp, the rain, the voice and the timer.";
+const longDate = (iso: string) =>
+  new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Sleep notes", item: new URL("/notes/", Astro.site).href },
+  ],
+};
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Sleep notes",
+  description,
+  url: new URL("/notes/", Astro.site).href,
+  inLanguage: "en-GB",
+  isPartOf: { "@type": "WebSite", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  publisher: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: published.length,
+    itemListElement: published.map((note, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: note.title,
+      url: new URL(`/notes/${note.slug}/`, Astro.site).href,
+    })),
+  },
+};
 ---
 
-<Base title="Sleep notes" description={description}>
-  <div class="wrap prose page-intro">
+<Base title="Sleep notes" description={description} jsonLd={[collection, crumbs]}>
+  <div class="wrap prose page-intro notes-index">
+    <p class="crumbs"><a href="/">Tonight</a> / Sleep notes</p>
     <p class="eyebrow">Listening</p>
     <h1>Sleep notes</h1>
     <p>
-      A small shelf of notes about how these nights are meant to be heard. Not reviews, and not a method.
-      Just the practical things: the lamp, the volume, the timer.
+      A small shelf of notes about how these nights are made and how they are meant to be heard. Not reviews, and not a method.
+      Just the practical things: the lamp, the rain, the voice, the timer.
     </p>
     {
       published.length > 0 ? (
-        <ul class="chapters">
+        <ol class="notes-list">
           {published.map((note) => (
             <li>
-              <time>{note.date}</time>
-              <span>
+              <p class="note-meta">
+                <time datetime={note.date}>{longDate(note.date)}</time>
+              </p>
+              <h2>
                 <a href={`/notes/${note.slug}/`}>{note.title}</a>
-              </span>
+              </h2>
+              <p class="note-excerpt">{note.description}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       ) : (
         <p>The first note is still being written.</p>
       )
     }
+    <p class="notes-foot">
+      Longer reading on listening is on <a href="/guides/">Guides</a>, and a first visit can begin at <a href="/start/">Start here</a>.
+    </p>
   </div>
 </Base>
+
+<style>
+  .notes-list {
+    list-style: none;
+    margin: 1.8rem 0 0;
+    padding: 0;
+  }
+  .notes-list li {
+    position: relative;
+    margin: 0;
+    padding: 1.15rem 0 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .notes-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .note-meta {
+    margin: 0 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+  }
+  .notes-list h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+    line-height: 1.25;
+  }
+  .notes-list h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .notes-list h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .notes-list h2 a:hover,
+  .notes-list h2 a:focus-visible {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .note-excerpt {
+    margin: 0.4rem 0 0;
+    max-width: 40rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .notes-foot {
+    margin-top: 1.8rem;
+  }
+</style>

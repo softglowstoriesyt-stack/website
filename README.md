@@ -54,7 +54,7 @@ Tonight is the newest public night, sorted by `published`. It is not pinned to a
 
 `opening` is optional. Leave it out, or set it to `null`, when there is no story opening to print.
 
-Sleep notes live in `src/data/notes.json`. A note with `"draft": true` is built so you can read it, marked noindex, left out of the sitemap, and disallowed in `robots.txt`.
+Sleep notes live in `src/data/notes.json`. Published notes (`"draft": false`) are indexable, listed on `/notes/` and included in the sitemap with BlogPosting schema. A note with `"draft": true` is built so you can read it, marked noindex, left out of the sitemap, and disallowed in `robots.txt`.
 
 The contact address for "Suggest a town" is `contact` in `src/data/links.json` (currently `hello@softglowstories.com`). TikTok, Instagram and Pinterest rows on `/links/` appear when those fields are filled in.
 

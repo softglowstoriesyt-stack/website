@@ -5,6 +5,9 @@ import { readFileSync } from "node:fs";
 
 const episodes = JSON.parse(readFileSync(new URL("./src/data/episodes.json", import.meta.url), "utf8"));
 // Real last-modified dates (YYYY-MM-DD) per sitemap path, from content and git history. Never stamped with the build date.
+const notes = JSON.parse(readFileSync(new URL("./src/data/notes.json", import.meta.url), "utf8"));
+// Draft sleep notes are built but kept out of the sitemap.
+const draftNotePaths = notes.filter((note) => note.draft).map((note) => "/notes/" + note.slug + "/");
 const lastmod = JSON.parse(readFileSync(new URL("./src/data/lastmod.json", import.meta.url), "utf8"));
 
 // Nights whose YouTube video is no longer public stay reachable but are kept out of the sitemap.
@@ -29,7 +32,7 @@ export default defineConfig({
         if (date) item.lastmod = date;
         return item;
       },
-      filter: (page) => !page.includes("/notes/a-lamp-and-the-rain") && !hiddenNightPaths.some((path) => page.endsWith(path)) && !page.includes("video-sitemap") && !page.endsWith("/links/"),
+      filter: (page) => !draftNotePaths.some((path) => page.endsWith(path)) && !hiddenNightPaths.some((path) => page.endsWith(path)) && !page.includes("video-sitemap") && !page.endsWith("/links/"),
     }),
   ],
 });
