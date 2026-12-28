@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import notes from "../../data/notes.json";
+import { episodeBySlug, storyName, kindLabel, prettyLength, cardImage, imageAlt } from "../../lib/episodes";
 
 interface Related {
   href: string;
@@ -16,6 +17,10 @@ interface Note {
   draft: boolean;
   paragraphs: string[];
   related?: Related[];
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  listen?: string;
 }
 
 export function getStaticPaths() {
@@ -31,8 +36,13 @@ const position = published.findIndex((item) => item.slug === note.slug);
 const previous = position > 0 ? published[position - 1] : undefined;
 const next = position >= 0 && position < published.length - 1 ? published[position + 1] : undefined;
 
+const listenPick = note.listen ? episodeBySlug(note.listen) : undefined;
+if (note.listen && (!listenPick || listenPick.public === false)) throw new Error(`Note listen night missing: ${note.listen}`);
+
 const pageUrl = new URL(`/notes/${note.slug}/`, Astro.site).href;
 const modified = note.updated ?? note.date;
+const imagePath = note.image ?? "/images/og-home.jpg";
+const imageUrl = new URL(imagePath, Astro.site).href;
 const longDate = (iso: string) =>
   new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const plain = (text: string) => text.replace(/\[([^\]]+)\]\(\/[^)\s]*\)/g, "$1");
@@ -43,6 +53,12 @@ const wordCount = note.paragraphs
   .filter((word) => word && word !== "##").length;
 const minutes = Math.max(1, Math.round(wordCount / 180));
 
+const author = {
+  "@type": "Person",
+  name: "Vesa",
+  jobTitle: "Creator of Soft Glow Stories",
+  url: "https://softglowstories.com/about/",
+};
 const article = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -54,8 +70,8 @@ const article = {
   mainEntityOfPage: pageUrl,
   url: pageUrl,
   wordCount,
-  image: new URL("/images/og-home.jpg", Astro.site).href,
-  author: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  image: imageUrl,
+  author,
   publisher: { "@type": "Organization", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
   isPartOf: { "@type": "Blog", name: "Sleep notes", url: new URL("/notes/", Astro.site).href },
 };
@@ -85,6 +101,8 @@ const renderParagraph = (text: string) =>
 <Base
   title={note.title}
   description={note.description}
+  image={note.draft ? undefined : imagePath}
+  imageAlt={note.draft ? undefined : note.imageAlt}
   noindex={note.draft}
   ogType={note.draft ? "website" : "article"}
   articlePublished={note.date}
@@ -98,8 +116,16 @@ const renderParagraph = (text: string) =>
     {
       !note.draft && (
         <p class="note-byline">
-          Written for Soft Glow Stories · <time datetime={note.date}>{longDate(note.date)}</time> · {minutes} min read
+          By <a href="/about/">Vesa, Creator of Soft Glow Stories</a> · <time datetime={note.date}>{longDate(note.date)}</time> · {minutes} min read
         </p>
+      )
+    }
+    {
+      !note.draft && note.image && (
+        <figure class="note-figure">
+          <img src={note.image} alt={note.imageAlt ?? ""} width="800" height="450" loading="eager" decoding="async" />
+          {note.imageCaption && <figcaption>{note.imageCaption}</figcaption>}
+        </figure>
       )
     }
     <div class="note-body">
@@ -108,6 +134,22 @@ const renderParagraph = (text: string) =>
     {
       !note.draft && (
         <footer class="note-end">
+          {
+            listenPick && (
+              <a class="guide-listen note-try" href={"/nights/" + listenPick.slug + "/"}>
+                <img src={cardImage(listenPick)} alt={imageAlt(listenPick)} width="480" height="270" loading="lazy" decoding="async" />
+                <span class="guide-listen-copy">
+                  <span class="kicker">Try tonight · {kindLabel(listenPick)} · {prettyLength(listenPick)}</span>
+                  <strong>{storyName(listenPick)}</strong>
+                  <span class="guide-listen-cta">Press play, lights down.</span>
+                </span>
+              </a>
+            )
+          }
+          <aside class="note-author" aria-label="About the author">
+            <p>Written by <a href="/about/">Vesa, Creator of Soft Glow Stories</a>.</p>
+            <p>These notes describe how the rainy Victorian nights are made and how they are meant to be heard. More about the series is on <a href="/about/">About</a>.</p>
+          </aside>
           {
             note.related && note.related.length > 0 && (
               <nav class="note-related" aria-label="Related pages">
@@ -143,10 +185,38 @@ const renderParagraph = (text: string) =>
 
 <style>
   .note-byline {
-    margin: -0.2rem 0 1.4rem;
+    margin: -0.2rem 0 1.2rem;
     color: var(--muted);
     font-size: 0.92rem;
     letter-spacing: 0.01em;
+  }
+  .note-byline a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(228, 184, 106, 0.45);
+    text-underline-offset: 0.15em;
+  }
+  .note-byline a:hover,
+  .note-byline a:focus-visible {
+    color: var(--gold);
+  }
+  .note-figure {
+    margin: 0 0 1.6rem;
+  }
+  .note-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.95rem;
+    border: 1px solid var(--line);
+  }
+  .note-figure figcaption {
+    margin-top: 0.45rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-style: italic;
   }
   .note-body h2 {
     margin: 1.8rem 0 0.6rem;
@@ -157,6 +227,23 @@ const renderParagraph = (text: string) =>
     margin-top: 2.4rem;
     padding-top: 1.4rem;
     border-top: 1px solid var(--line);
+  }
+  .note-try {
+    margin: 0 0 1.4rem;
+  }
+  .note-author {
+    margin: 0 0 1.5rem;
+    padding: 0.9rem 1rem;
+    border-left: 2px solid rgba(228, 184, 106, 0.45);
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .note-author p {
+    margin: 0;
+  }
+  .note-author p + p {
+    margin-top: 0.3rem;
   }
   .note-related h2 {
     margin: 0 0 0.5rem;

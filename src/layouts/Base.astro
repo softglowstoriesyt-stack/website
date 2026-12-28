@@ -28,8 +28,9 @@ const canonicalPath = Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.p
 const canonical = new URL(canonicalPath, Astro.site);
 const imageUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
 const youtubeStill = imageUrl.includes("i.ytimg.com");
-const imageWidth = youtubeStill ? "1280" : "1200";
-const imageHeight = youtubeStill ? "720" : "630";
+const cardStill = imageUrl.includes("/images/cards-16x9/");
+const imageWidth = youtubeStill ? "1280" : cardStill ? "800" : "1200";
+const imageHeight = youtubeStill ? "720" : cardStill ? "450" : "630";
 const fullTitle = documentTitle ?? (title === "Soft Glow Stories" ? "Soft Glow Stories · Rainy Victorian sleep stories" : `${title} · Soft Glow Stories`);
 const metaDescription = description.trim() || "Rainy Victorian sleep stories. One soft British voice, and no music.";
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";

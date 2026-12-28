@@ -31,7 +31,12 @@
         "href": "/nights/",
         "label": "All nights"
       }
-    ]
+    ],
+    "image": "/images/cards-16x9/rye-tea-room.webp",
+    "imageAlt": "The bow window of the tea room in Rye at dusk, warm lamplight inside and a lit street lamp on the wet cobbled lane.",
+    "imageCaption": "The tea room in Rye, lamplit behind its bow window.",
+    "listen": "lending-library",
+    "updated": "2026-12-28"
   },
   {
     "slug": "why-there-is-no-music",
@@ -63,7 +68,12 @@
         "href": "/nights/",
         "label": "All nights"
       }
-    ]
+    ],
+    "image": "/images/cards-16x9/winchester-library.webp",
+    "imageAlt": "A black cat asleep on a cushion by the tall arched windows of the Winchester library, rain falling outside.",
+    "imageCaption": "The Winchester library, rain on the tall windows.",
+    "listen": "keswick-pencil-works",
+    "updated": "2026-12-28"
   },
   {
     "slug": "rain-against-the-windowpane",
@@ -96,7 +106,12 @@
         "href": "/guides/rain-sounds-with-or-without-thunder/",
         "label": "Guide: rain with or without thunder"
       }
-    ]
+    ],
+    "image": "/images/cards-16x9/grasmere-cottage.webp",
+    "imageAlt": "Inside a cottage parlour in Grasmere, rain running down the window beside a lit oil lamp, a fire burning in the hearth.",
+    "imageCaption": "Rain on the cottage window in Grasmere, seen from the warm parlour.",
+    "listen": "plymouth-cabin",
+    "updated": "2026-12-28"
   },
   {
     "slug": "how-a-victorian-night-is-written",
@@ -129,7 +144,12 @@
         "href": "/guides/historical-sleep-stories/",
         "label": "Guide: historical sleep stories"
       }
-    ]
+    ],
+    "image": "/images/cards-16x9/lincoln-clockmaker.webp",
+    "imageAlt": "The clockmaker's shop on Steep Hill in Lincoln at night, warm light in the windows and rain on the cobbles.",
+    "imageCaption": "The clockmaker's shop on Steep Hill in Lincoln.",
+    "listen": "wimborne-chained-library",
+    "updated": "2026-12-28"
   },
   {
     "slug": "the-dark-screen-and-the-timer",
@@ -162,6 +182,11 @@
         "href": "/sleep-timer/",
         "label": "The sleep timer"
       }
-    ]
+    ],
+    "image": "/images/cards-16x9/norwich-bindery.webp",
+    "imageAlt": "A dim bookbinder's workshop in Norwich, one oil lamp glowing on the bench and rain on the window at night.",
+    "imageCaption": "One oil lamp in the Norwich bindery, late at night.",
+    "listen": "dark-screen-rainy-nights",
+    "updated": "2026-12-28"
   }
 ]
