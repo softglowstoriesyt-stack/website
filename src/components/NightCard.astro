@@ -1,5 +1,5 @@
 ---
-import { cardImage, imageAlt, kindLabel, prettyLength, type Episode } from "../lib/episodes";
+import { cardImage, imageAlt, kindLabel, prettyLength, storyName, type Episode } from "../lib/episodes";
 
 interface Props {
   episode: Episode;
@@ -52,7 +52,7 @@ const settings = [
     </div>
     <div class="card-body">
       <p class="meta">{episode.place ?? (episode.kind === "compilation" ? "Several rooms" : "A short listen")}</p>
-      <h3>{episode.title.split("|")[0].trim()}</h3>
+      <h3>{storyName(episode)}</h3>
       <p>{episode.summary}</p>
     </div>
   </a>

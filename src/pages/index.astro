@@ -21,6 +21,7 @@ import {
   spotifyHref,
   storyCard,
   startHereEpisodes,
+  storyName,
   subscribeHref,
   tonightEpisode,
   youtubeThumb,
@@ -40,7 +41,7 @@ const chooser = episodes
   .filter((episode) => (episode.kind === "night" || episode.kind === "compilation") && episode.public !== false)
   .map((episode) => ({
     slug: episode.slug,
-    title: episode.title,
+    title: storyName(episode),
     place: episode.place,
     themes: episode.themes,
     kind: episode.kind,

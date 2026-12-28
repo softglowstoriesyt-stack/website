@@ -67,7 +67,7 @@ const itemList = {
   itemListElement: nights.map((episode, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: episode.title,
+    name: episode.seoTitle || storyName(episode),
     url: new URL("/nights/" + episode.slug + "/", Astro.site).href,
   })),
 };

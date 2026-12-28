@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { episodes, youtubeThumb } from "../lib/episodes";
+import { episodes, storyName, youtubeThumb } from "../lib/episodes";
 
 export const prerender = true;
 
@@ -30,7 +30,7 @@ export const GET: APIRoute = () => {
     <loc>${xml(loc)}</loc>
     <video:video>
       <video:thumbnail_loc>${xml(thumb)}</video:thumbnail_loc>
-      <video:title>${xml(episode.title)}</video:title>
+      <video:title>${xml(episode.seoTitle || storyName(episode))}</video:title>
       <video:description>${xml(description)}</video:description>
       <video:player_loc>${xml(`https://www.youtube-nocookie.com/embed/${episode.youtubeId}`)}</video:player_loc>${duration}
       <video:publication_date>${xml(pubDate)}</video:publication_date>

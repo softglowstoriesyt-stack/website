@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
 import SuggestTown from "../../components/SuggestTown.astro";
-import { episodes, placeNames, shelves, siteLinks } from "../../lib/episodes";
+import { episodes, placeNames, shelves, siteLinks, storyName } from "../../lib/episodes";
 
 const groups = shelves(episodes.filter((episode) => episode.public !== false));
 const places = placeNames();
@@ -24,7 +24,7 @@ const collectionLd = {
     itemListElement: publicNights.map((episode, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: episode.title,
+      name: episode.seoTitle || storyName(episode),
       url: new URL(`/nights/${episode.slug}/`, Astro.site).href,
     })),
   },

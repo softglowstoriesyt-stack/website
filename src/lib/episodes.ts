@@ -189,17 +189,14 @@ export function keywordLine(episode: Episode): string {
  * for those, use the page's own search title instead.
  */
 export function nightDisplayName(episode: Episode): string {
-  const retiredOpener = /^Fall Asleep to\s+/i;
-  if (!retiredOpener.test(episode.title) || !episode.seoTitle) return storyName(episode);
-  const head = episode.seoTitle.split("|")[0].trim().replace(retiredOpener, "");
-  const town = episode.place ? `, ${episode.place}` : "";
-  if (town && head.endsWith(town)) return head.slice(0, -town.length).trim();
-  return head;
+  return storyName(episode);
 }
 
-/** The story name, without the YouTube suffix or a trailing town. */
+/** The story name, without the YouTube suffix or a trailing town. Older uploads still carry the retired "Fall Asleep to ..." YouTube title; for those, the page's own search title is used instead. */
 export function storyName(episode: Episode): string {
-  const head = episode.title.split("|")[0].trim();
+  const retiredOpener = /^Fall Asleep to\s+/i;
+  const source = retiredOpener.test(episode.title) && episode.seoTitle ? episode.seoTitle : episode.title;
+  const head = source.split("|")[0].trim().replace(retiredOpener, "");
   const town = episode.place ? `, ${episode.place}` : "";
   if (town && head.endsWith(town)) return head.slice(0, -town.length).trim();
   return head;
