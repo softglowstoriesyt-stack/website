@@ -1,5 +1,54 @@
 [
   {
+    "youtubeId": "ZEDHWszvFeo",
+    "kind": "compilation",
+    "night": null,
+    "slug": "dark-screen-rainy-nights",
+    "title": "Dark Screen Rainy Sleep Stories",
+    "seoTitle": "Dark Screen Rainy Sleep Stories | 8 Hour Compilation",
+    "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
+    "published": "2026-12-28",
+    "publishedAt": "2026-12-28T02:30:00+02:00",
+    "durationSeconds": 30160,
+    "lengthLabel": "8 hr 22 min",
+    "themes": [
+      "rain",
+      "sea",
+      "compilation"
+    ],
+    "place": "Winchester, Exeter, Scarborough, Plymouth",
+    "year": null,
+    "summary": "Eight hours of rainy Victorian sleep stories that fade to a dark screen after the opening minutes: Winchester, Exeter, Scarborough and a ship's cabin off Plymouth.",
+    "description": "Eight hours of rainy Victorian sleep stories that fade to a dark screen after the opening minutes, so the room stays dark through the night.\n\nFour full-length rainy Victorian sleep stories back to back: the Winchester lending library, an Exeter bookshop, the Scarborough bakehouse and a ship's cabin off Plymouth, with gentle rain carrying on after each narration fades so the night stays unbroken.\n\nThe stories are narrated by an AI British male voice over painted Victorian scenes with a recorded rain bed.",
+    "opening": null,
+    "voiceFadesAt": null,
+    "chapters": [
+      {
+        "at": "0:00:00",
+        "title": "The Winchester Lending Library"
+      },
+      {
+        "at": "2:09:40",
+        "title": "An Exeter Bookshop"
+      },
+      {
+        "at": "4:13:00",
+        "title": "The Scarborough Bakehouse"
+      },
+      {
+        "at": "6:12:40",
+        "title": "A Ship's Cabin off Plymouth"
+      }
+    ],
+    "id": "c12",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/dark-screen-rainy-nights.webp",
+    "metaDescription": "Eight hours of rainy Victorian sleep stories that fade to a dark screen: one soft British voice and steady rain at the windows, from Winchester to Plymouth."
+  },
+  {
     "youtubeId": "cM5epROTXRs",
     "kind": "night",
     "night": 38,
