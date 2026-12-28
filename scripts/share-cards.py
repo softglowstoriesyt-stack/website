@@ -56,6 +56,11 @@ def fetch_image(url: str) -> Image.Image | None:
 LOCAL_SLUG = {
     "plymouth-cabin": ROOT / "scripts/assets/plymouth-cabin-dry.jpg",
     "short-plymouth": ROOT / "scripts/assets/plymouth-cabin-dry.jpg",
+    "chester-rows-tavern": ROOT / "scripts/assets/chester-rows-tavern-dry.jpg",
+    "durham-bakehouse": ROOT / "scripts/assets/durham-bakehouse-dry.jpg",
+    "short-durham-christmas": ROOT / "scripts/assets/durham-bakehouse-dry.jpg",
+    "haworth-snowed-in": ROOT / "scripts/assets/haworth-snowed-in-dry.jpg",
+    "short-haworth-snow": ROOT / "scripts/assets/haworth-snowed-in-dry.jpg",
 }
 
 

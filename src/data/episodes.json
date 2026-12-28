@@ -761,7 +761,8 @@
     "featured": false,
     "still": "/images/stills/chester-rows-tavern.webp",
     "storyOpening": "The rain had come up the estuary of the Dee from the sea in the early evening, out of the north-west, soft and grey and steady, over the wide wet sands and the marshes where the curlews call, and over the low green fields of the Wirral, and the Welsh hills beyond the river had disappeared behind it one by one, until there was nothing to the west but a soft grey dark. Then it came on up the river to the city, and found it all lit up for Christmas, and settled down over it for the night.\n\nChester is a very old city, older than almost any in England. The Romans built it, long ago, on a low red sandstone hill in a bend of the river, and put a wall around it, and the wall is still there. It goes right round the old city in a great ring nearly two miles long, made of red stone gone dark with age, with a paved walk along the top of it where people go strolling on fine evenings, and old towers at its corners, and gates where the roads come in. Inside the wall, the four main streets of the city still run as the Romans laid them, north and south and east and west, and meet in the middle at a place called the Cross, where there is an old stone cross on steps and the church of Saint Peter on the corner.\n\nAnd along those four streets, on both sides, stand the Rows.",
-    "metaDescription": "Christmas at the tavern under the Rows in Chester: a rainy Victorian sleep story in one soft British voice, with holly on the beams and rain outside."
+    "metaDescription": "Christmas at the tavern under the Rows in Chester: a rainy Victorian sleep story in one soft British voice, with holly on the beams and rain outside.",
+    "keepStill": true
   },
   {
     "youtubeId": "yLX3ItEvvVo",
@@ -907,7 +908,8 @@
     "featured": false,
     "still": "/images/stills/durham-bakehouse.webp",
     "storyOpening": "The rain had come in from the west a little after three in the afternoon, when the light was already going, and it had settled over the city as though it meant to stay the whole night through. It was a soft rain and a steady one. It came down over the moors and the low green hills of the county, over the pit villages with their long grey rows of cottages and their winding wheels standing still for Christmas, over the farms and the hedges and the bare dark woods, and it came down at last over Durham, where the river Wear makes its great slow loop around a high rock, and the cathedral and the castle stand together on the top of it.\n\nIt fell on the cathedral first, because the cathedral was the highest thing for miles. It fell on the great central tower and on the two western towers, on the long roof of the nave and on the round stone windows, and it ran down the old carved stone in small dark threads and dripped from the gutters and the gargoyles into the green below. The cathedral had stood on its rock for very nearly eight hundred years, and it had seen a great many rainy Christmas Eves, and it stood in this one as it stood in all the others, broad and grey and patient, with a faint gold light behind some of its windows where the vergers were setting out the candles for the morning.\n\nIt fell on the castle beside it, on the round keep and the old walls and the great hall where the young gentlemen of the university ate their dinners, though most of them had gone home for Christmas now and the hall was dark.",
-    "metaDescription": "Durham at Christmas, the baker who kept the ovens warm: a rainy Victorian sleep story in one soft British voice, with rain on the cathedral towers."
+    "metaDescription": "Durham at Christmas, the baker who kept the ovens warm: a rainy Victorian sleep story in one soft British voice, with rain on the cathedral towers.",
+    "keepStill": true
   },
   {
     "youtubeId": "craTruyo31w",
@@ -975,7 +977,8 @@
     "featured": false,
     "still": "/images/stills/haworth-snowed-in.webp",
     "storyOpening": "The snow had begun a little after two in the afternoon, so softly that nobody could have said when. First there was one flake, drifting down past the church tower like a small white feather, and then another, and then a few more, and then the whole grey sky above the moor was full of them, turning and settling and turning again without any hurry at all. There was no wind to speak of. The flakes came straight down, slow and large and quiet, as though the clouds were being gently unpicked and let fall in pieces over the Yorkshire hills.\n\nThey fell on the high moor first, on the long brown back of the heather and the dark stone walls that run over it like old stitching. They fell on the sheep standing close together in the lee of the walls, with their thick wool already white along the shoulders. They fell on the bracken and the bog cotton and the lonely gate posts, and on the narrow road that climbs over the top from Keighley, that grey ribbon winding between the heather, which grew fainter and fainter under the white until it was only a soft pale line, and then not even that.\n\nThey fell on the valley of the Worth, where the little river ran dark and quick between its stones, and the mill chimneys stood with their smoke going straight up into the snow. They fell on Oxenhope and on the sleeping fields, and on the small railway that wound along the valley floor, with its one red lamp at the station, and its one engine put to bed for the holiday.",
-    "metaDescription": "Haworth, snowed in: Christmas at a village inn by the fire. A snowy Victorian sleep story in one soft British voice, with snow falling on the cobbles."
+    "metaDescription": "Haworth, snowed in: Christmas at a village inn by the fire. A snowy Victorian sleep story in one soft British voice, with snow falling on the cobbles.",
+    "keepStill": true
   },
   {
     "youtubeId": "B2sqmTYQoIw",
@@ -2819,7 +2822,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-durham-christmas.webp"
+    "still": "/images/stills/short-durham-christmas.webp",
+    "keepStill": true
   },
   {
     "youtubeId": "3CSn8fkH62E",
@@ -2848,7 +2852,8 @@
     "spotifyNote": "show",
     "public": true,
     "featured": false,
-    "still": "/images/stills/short-haworth-snow.webp"
+    "still": "/images/stills/short-haworth-snow.webp",
+    "keepStill": true
   },
   {
     "youtubeId": "WVuT_GVTGVE",
