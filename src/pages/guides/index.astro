@@ -1,6 +1,9 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Base from "../../layouts/Base.astro";
-import { guides } from "../../data/guides";
+import { guides, type Guide } from "../../data/guides";
+import { cardImage, episodeBySlug } from "../../lib/episodes";
 
 const description = "Short guides for listening at night: rain sounds for sleep, calm bedtime stories, lighthouse, bookshop, inn, Christmas and Scottish nights.";
 const crumbs = {
@@ -11,23 +14,614 @@ const crumbs = {
     { "@type": "ListItem", position: 2, name: "Guides", item: new URL("/guides/", Astro.site).href },
   ],
 };
+
+const bySlug = new Map(guides.map((guide) => [guide.slug, guide]));
+const placed = new Set<string>();
+const take = (slug: string): Guide => {
+  const guide = bySlug.get(slug);
+  if (!guide) throw new Error(`Guides index: unknown guide ${slug}`);
+  if (placed.has(slug)) throw new Error(`Guides index: duplicate guide ${slug}`);
+  placed.add(slug);
+  return guide;
+};
+const local = (src: string | undefined): src is string =>
+  Boolean(src && src.startsWith("/images/") && src.endsWith(".webp") && existsSync(join(process.cwd(), "public", src)));
+
+const featuredPicks = [
+  { slug: "rain-sounds-for-sleep", label: "Rain & Soundscapes", image: "/images/cards-16x9/hawes-dairy.webp" },
+  { slug: "calm-bedtime-stories", label: "Bedtime Stories", image: "/images/cards-16x9/rye-tea-room.webp" },
+  { slug: "wind-down", label: "Screen-Off & Sleep Habits", image: "/images/cards-16x9/grasmere-cottage.webp" },
+  { slug: "library-and-bookshop-sleep-stories", label: "Victorian Places", image: "/images/cards-16x9/exeter-bookshop.webp" },
+  { slug: "sleep-stories-without-music", label: "Voice & No Music", image: "/images/cards-16x9/chandlers-back-room.webp" },
+  { slug: "a-sleep-story", label: "Bedtime Stories", image: "/images/cards-16x9/york-coaching-inn.webp" },
+];
+const featured = featuredPicks.map((pick) => {
+  if (!local(pick.image)) throw new Error(`Guides index: missing image ${pick.image}`);
+  return { ...pick, guide: take(pick.slug) };
+});
+
+const categoryDefs = [
+  {
+    id: "rain-and-soundscapes",
+    title: "Rain & Soundscapes",
+    short: "Rain & Sound",
+    intro: "Steady rain, an even voice, and nothing sudden to pull you back from sleep.",
+    slugs: [
+      "rain-sounds",
+      "rain-sounds-with-or-without-thunder",
+      "why-rain-sounds-seem-to-restart",
+      "sudden-loud-moments-in-a-sleep-story",
+      "sleep-stories-with-a-british-voice",
+      "stories-to-listen-to-while-falling-asleep",
+    ],
+  },
+  {
+    id: "victorian-places",
+    title: "Victorian Places & Settings",
+    short: "Victorian Places",
+    intro: "Choose a warm, dry room for tonight: a lighthouse, a coaching inn, a workshop or a seat by the fire.",
+    slugs: [
+      "lighthouse-and-harbour-sleep-stories",
+      "coaching-inn-and-tavern-sleep-stories",
+      "night-train-sleep-stories",
+      "fireside-and-hearth-sleep-stories",
+      "victorian-workshop-and-craft-sleep-stories",
+      "tea-room-sleep-stories",
+      "bakehouse-sleep-stories",
+      "night-watch-sleep-stories",
+      "historical-sleep-stories",
+      "village-sleep-stories",
+      "christmas-sleep-stories",
+      "snowy-sleep-stories",
+    ],
+  },
+  {
+    id: "regions-of-britain",
+    title: "Regions of Britain",
+    short: "British Regions",
+    intro: "Rainy nights across Scotland, the north, the Midlands and the south of England.",
+    slugs: [
+      "uk-sleep-stories-by-region",
+      "scottish-and-northern-sleep-stories",
+      "lake-district-sleep-stories",
+      "yorkshire-sleep-stories",
+      "cathedral-and-minster-town-sleep-stories",
+      "midlands-and-lincolnshire-sleep-stories",
+      "east-anglia-sleep-stories",
+      "southern-england-sleep-stories",
+    ],
+  },
+  {
+    id: "bedtime-and-sleep-habits",
+    title: "Bedtime Stories & Sleep Habits",
+    short: "Bedtime & Sleep",
+    intro: "Gentle ways to settle down, whether your mind is busy or you wake in the night.",
+    slugs: [
+      "sleep-stories-for-falling-asleep",
+      "sleep-stories-for-a-busy-mind",
+      "sleep-stories-for-waking-in-the-night",
+      "sleep-stories-for-shift-workers",
+      "sleep-story-or-audiobook",
+      "sleep-story-or-sleep-meditation",
+    ],
+  },
+  {
+    id: "screen-off-listening",
+    title: "Screen-Off Listening & Devices",
+    short: "Devices & Timers",
+    intro: "Where to listen, how long a night to choose, and how to dim the screen and set a timer.",
+    slugs: [
+      "dark-screen-sleep-stories",
+      "how-to-use-a-sleep-timer",
+      "sleep-stories-on-a-tv",
+      "stop-youtube-autoplay-after-a-sleep-story",
+      "free-sleep-stories-on-youtube-and-spotify",
+      "sleep-stories-on-apple-podcasts",
+      "sleep-stories-on-amazon-music",
+      "shorter-sleep-stories",
+      "three-hour-sleep-stories",
+      "long-sleep-story-compilations",
+    ],
+  },
+];
+
+const preferredImages: Record<string, string> = {
+  "rain-sounds": "/images/cards-16x9/exeter-bookshop-rain.webp",
+  "rain-sounds-with-or-without-thunder": "/images/cards-16x9/dundee-lighthouse.webp",
+  "why-rain-sounds-seem-to-restart": "/images/cards-16x9/plymouth-cabin.webp",
+  "sleep-stories-with-a-british-voice": "/images/cards-16x9/oxford-bookshop.webp",
+  "lighthouse-and-harbour-sleep-stories": "/images/cards-16x9/whitby-lighthouse.webp",
+  "night-watch-sleep-stories": "/images/cards-16x9/leeds-mill-watch.webp",
+  "christmas-sleep-stories": "/images/cards-16x9/chester-rows-tavern.webp",
+  "uk-sleep-stories-by-region": "/images/cards-16x9/nine-hours.webp",
+  "cathedral-and-minster-town-sleep-stories": "/images/cards-16x9/gloucestershire-choir-vestry.webp",
+  "how-to-use-a-sleep-timer": "/images/cards-16x9/lincoln-clockmaker.webp",
+};
+
+const withImages = (items: Guide[]) => {
+  const used = new Set<string>();
+  return items.map((guide) => {
+    const candidates = [
+      preferredImages[guide.slug],
+      ...guide.nights.map((slug) => {
+        const episode = episodeBySlug(slug);
+        return episode ? cardImage(episode) : undefined;
+      }),
+    ].filter(local);
+    const image = candidates.find((src) => !used.has(src)) ?? candidates[0];
+    if (image) used.add(image);
+    return { guide, image };
+  });
+};
+
+const categories = categoryDefs.map((category) => ({
+  ...category,
+  items: withImages(category.slugs.map(take)),
+}));
+const remaining = guides.filter((guide) => !placed.has(guide.slug));
+if (remaining.length > 0) {
+  categories.push({
+    id: "more-guides",
+    title: "More Guides",
+    short: "More Guides",
+    intro: "Further quiet reading for the evening.",
+    slugs: remaining.map((guide) => guide.slug),
+    items: withImages(remaining),
+  });
+}
+
+const readMinutes = (guide: Guide) => {
+  const words = guide.paragraphs
+    .map((text) => text.replace(/\[([^\]]+)\]\(\/[^)\s]*\)/g, "$1"))
+    .join(" ")
+    .split(/\s+/)
+    .filter((word) => word && word !== "##").length;
+  return Math.max(1, Math.round(words / 180));
+};
+
+const ordered = [...featured.map((item) => item.guide), ...categories.flatMap((category) => category.items.map((item) => item.guide))];
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Guides",
+  description,
+  url: new URL("/guides/", Astro.site).href,
+  inLanguage: "en-GB",
+  isPartOf: { "@type": "WebSite", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: ordered.length,
+    itemListElement: ordered.map((guide, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: guide.title,
+      url: new URL(`/guides/${guide.slug}/`, Astro.site).href,
+    })),
+  },
+};
 ---
 
-<Base title="Guides" description={description} jsonLd={crumbs}>
-  <div class="wrap prose page-intro guides-index">
+<Base title="Guides" description={description} jsonLd={[collection, crumbs]}>
+  <div class="wrap prose page-intro guides-index" id="guides-top">
     <p class="crumbs"><a href="/">Tonight</a> / Guides</p>
     <p class="eyebrow">Listening</p>
     <h1>Guides</h1>
     <p class="lede">Quiet reading for the evening: where to begin, how long to listen, and which rainy room suits tonight. Then a night, if you want one.</p>
-    <ul class="guide-index guide-cards">
-      {
-        guides.map((guide) => (
-          <li>
-            <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
-            <p>{guide.description}</p>
+
+    <nav class="gi-nav" aria-label="Guide themes">
+      <ul>
+        <li><a href="#start-here">Start here <span>{featured.length}</span></a></li>
+        {categories.map((category) => (
+          <li><a href={`#${category.id}`}>{category.short} <span>{category.items.length}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <section class="gi-section gi-start" id="start-here" aria-labelledby="start-here-title">
+      <div class="gi-heading">
+        <div>
+          <h2 id="start-here-title">Start here</h2>
+          <p>Six featured guides to help you choose your first night.</p>
+        </div>
+      </div>
+      <ul class="gi-featured">
+        {featured.map((item, i) => (
+          <li class="gi-card gi-feature">
+            <span class="gi-thumb">
+              <img
+                src={item.image}
+                alt=""
+                width="800"
+                height="450"
+                loading={i < 3 ? "eager" : "lazy"}
+                fetchpriority={i === 0 ? "high" : undefined}
+                decoding="async"
+              />
+            </span>
+            <div class="gi-copy">
+              <p class="gi-meta"><span class="gi-topic">{item.label}</span> · {readMinutes(item.guide)} min read</p>
+              <h3><a href={`/guides/${item.guide.slug}/`}>{item.guide.title}</a></h3>
+              <p class="gi-excerpt">{item.guide.description}</p>
+            </div>
           </li>
-        ))
-      }
-    </ul>
+        ))}
+      </ul>
+    </section>
+
+    {categories.map((category) => (
+      <section class="gi-section" id={category.id} aria-labelledby={`${category.id}-title`}>
+        <div class="gi-heading">
+          <div>
+            <h2 id={`${category.id}-title`}>{category.title}</h2>
+            <p>{category.intro}</p>
+          </div>
+          <p class="gi-count">{category.items.length} guides</p>
+        </div>
+        <ul class="gi-list">
+          {category.items.map(({ guide, image }) => (
+            <li class:list={["gi-card", "gi-entry", { "gi-no-image": !image }]}>
+              {image && (
+                <span class="gi-thumb">
+                  <img src={image} alt="" width="800" height="450" loading="lazy" decoding="async" />
+                </span>
+              )}
+              <div class="gi-copy">
+                <p class="gi-meta">{readMinutes(guide)} min read</p>
+                <h3><a href={`/guides/${guide.slug}/`}>{guide.title}</a></h3>
+                <p class="gi-excerpt">{guide.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="gi-back"><a href="#guides-top"><span aria-hidden="true">↑</span> Back to all themes</a></p>
+      </section>
+    ))}
+
+    <p class="gi-foot">
+      Ready to listen? Browse <a href="/nights/">all nights</a>, or find shorter reading on <a href="/notes/">Sleep notes</a>.
+    </p>
   </div>
 </Base>
+
+<style>
+  :global(body:has(.guides-index) .site-header) {
+    background: #1b1d27;
+  }
+  .guides-index {
+    padding-bottom: 1rem;
+  }
+  .gi-nav {
+    margin: 1.5rem 0 0;
+  }
+  .guides-index .gi-nav ul,
+  .guides-index .gi-featured,
+  .guides-index .gi-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .guides-index .gi-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .guides-index .gi-nav li {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .gi-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(14, 22, 38, 0.62);
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .gi-nav a span {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .gi-nav a:hover,
+  .gi-nav a:focus-visible {
+    border-color: var(--gold-line);
+    color: var(--gold);
+  }
+  .gi-section {
+    margin-top: 3.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 5.5rem;
+  }
+  .gi-start {
+    margin-top: 2rem;
+  }
+  .gi-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .gi-heading > div {
+    min-width: 0;
+  }
+  .guides-index .gi-heading h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.4vw, 2.3rem);
+    line-height: 1.1;
+  }
+  .guides-index .gi-heading p {
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .guides-index .gi-heading .gi-count {
+    flex: none;
+    margin: 0;
+    color: var(--gold);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .guides-index .gi-featured {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .guides-index .gi-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .guides-index .gi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: rgba(14, 22, 38, 0.62);
+    transition: border-color 0.2s ease;
+    overflow-wrap: anywhere;
+  }
+  .guides-index .gi-card:hover,
+  .guides-index .gi-card:focus-within {
+    border-color: var(--gold-line);
+  }
+  .guides-index .gi-card:has(a:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .gi-thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: 0.65rem;
+    aspect-ratio: 16 / 9;
+    background: #0e1626;
+  }
+  .gi-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .gi-card:hover .gi-thumb img {
+    transform: scale(1.025);
+  }
+  .gi-copy {
+    min-width: 0;
+    padding: 0.9rem 0.35rem 0.35rem;
+  }
+  .guides-index .gi-meta {
+    margin: 0 0 0.4rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+  }
+  .gi-topic {
+    color: var(--gold);
+  }
+  .gi-card h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.18;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .gi-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .gi-card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+  }
+  .gi-card h3 a:focus-visible {
+    outline: none;
+  }
+  .gi-card:hover h3 a,
+  .gi-card h3 a:focus-visible {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .guides-index .gi-excerpt {
+    margin: 0.55rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .guides-index .gi-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .guides-index .gi-no-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gi-entry .gi-copy {
+    padding: 0.1rem 0.25rem 0.15rem 0;
+  }
+  .gi-entry h3 {
+    font-size: 1.32rem;
+    line-height: 1.2;
+  }
+  .guides-index .gi-back {
+    margin: 0.65rem 0 0;
+    text-align: right;
+    font-size: 0.86rem;
+  }
+  .gi-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .gi-back a:hover,
+  .gi-back a:focus-visible {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .guides-index {
+    scroll-margin-top: 5.5rem;
+  }
+  .guides-index .gi-foot {
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 1080px) {
+    .guides-index .gi-entry {
+      grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+      gap: 0.8rem;
+    }
+  }
+  @media (max-width: 960px) {
+    .guides-index .gi-featured {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .guides-index .gi-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .guides-index .gi-entry {
+      grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: center;
+    }
+  }
+  @media (max-width: 640px) {
+    .gi-nav {
+      margin-top: 1.2rem;
+    }
+    .guides-index .gi-nav ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .gi-nav a {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      gap: 0.35rem;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.86rem;
+    }
+    .gi-section {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      scroll-margin-top: 10.5rem;
+    }
+    .guides-index {
+      scroll-margin-top: 10.5rem;
+    }
+    .gi-start {
+      margin-top: 1.6rem;
+    }
+    .guides-index .gi-featured,
+    .guides-index .gi-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+    .guides-index .gi-card {
+      padding: 0.65rem;
+    }
+    .gi-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      margin-bottom: 1rem;
+    }
+    .guides-index .gi-heading .gi-count {
+      display: none;
+    }
+    .gi-card h3 {
+      font-size: 1.45rem;
+    }
+    .guides-index .gi-entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 0.9rem 1rem 1rem;
+    }
+    .gi-entry .gi-thumb {
+      display: none;
+    }
+    .gi-entry .gi-copy {
+      padding: 0;
+    }
+    .guides-index .gi-entry .gi-meta {
+      margin: 0 0 0.2rem;
+    }
+    .gi-entry h3 {
+      font-size: 1.32rem;
+    }
+  }
+  @media (min-width: 641px) and (max-width: 1080px) {
+    .guides-index,
+    .gi-section {
+      scroll-margin-top: 10.5rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .gi-nav a {
+      padding-inline: 0.35rem;
+      font-size: 0.8rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gi-nav a,
+    .guides-index .gi-card,
+    .gi-thumb img {
+      transition: none;
+    }
+    .gi-card:hover .gi-thumb img {
+      transform: none;
+    }
+  }
+</style>
