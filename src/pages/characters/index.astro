@@ -67,18 +67,20 @@ const jsonLd = [
     </header>
 
     <div class="char-filter" role="toolbar" aria-label="Filter characters by setting">
-      {
-        CHARACTER_CATEGORIES.map((cat) => (
-          <button
-            type="button"
-            class="char-chip"
-            data-char-filter={cat.id}
-            aria-pressed={cat.id === "all" ? "true" : "false"}
-          >
-            {cat.label}
-          </button>
-        ))
-      }
+      <div class="char-chips">
+        {
+          CHARACTER_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              class="char-chip"
+              data-char-filter={cat.id}
+              aria-pressed={cat.id === "all" ? "true" : "false"}
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
       <span class="char-count" data-char-count aria-live="polite">
         Showing {entries.length} characters
       </span>
@@ -164,6 +166,9 @@ const jsonLd = [
     border-radius: 0.95rem;
     background: rgba(18, 21, 32, 0.72);
     backdrop-filter: blur(8px);
+  }
+  .char-chips {
+    display: contents;
   }
   .char-chip {
     font: inherit;
@@ -301,6 +306,30 @@ const jsonLd = [
     }
     .char-chip {
       min-height: 44px;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+    /* Phones: one swipeable line of setting chips instead of three stacked lines; the count stays below. */
+    .char-chips {
+      display: flex;
+      flex: 1 1 100%;
+      flex-wrap: nowrap;
+      gap: 0.45rem;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 1.6rem 2px 2px;
+      margin: -2px;
+      -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 1.6rem), transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 1.6rem), transparent 100%);
+    }
+    .char-chips::-webkit-scrollbar {
+      display: none;
     }
   }
 </style>

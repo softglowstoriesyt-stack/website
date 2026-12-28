@@ -3465,3 +3465,81 @@ body:not(.page-home) .site-header {
   min-width: 0;
   max-width: 100%;
 }
+
+/* 12. UX polish toward 9.7 (28 Dec 2026, MAS-121) */
+
+/* All nights filters on phones: each chip row is one swipeable line instead of stacking
+   two or three lines tall. The row scrolls inside itself, so the page never gets wider. */
+.quick-scroll {
+  display: contents;
+}
+@media (max-width: 720px) {
+  .quick-filter .quick-row {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .quick-filter .quick-label {
+    flex: 0 0 auto;
+    min-width: 3.6rem;
+  }
+  .quick-filter .quick-scroll {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0.2rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 1.6rem 2px 2px;
+    margin: -2px 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 1.6rem), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 1.6rem), transparent 100%);
+  }
+  .quick-filter .quick-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .quick-filter .quick-scroll button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+}
+
+/* Homepage street scene on phones: run edge to edge like on desktop, so the scene is wider
+   and the side gutters no longer frame it as a narrow strip. */
+@media (max-width: 720px) {
+  .page-home .cinema-track {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
+
+/* Homepage street scene on sharp screens: phones and tablets with 2x or denser pixels get the
+   1280 px street instead of the 960 px one, which the tall phone crop would otherwise upscale. */
+@media (max-width: 1099px) and (min-resolution: 2dppx) {
+  .cine-plate {
+    background-image: url("/images/street/street-1280.webp");
+    background-image: image-set(
+      url("/images/street/street-1280.avif") type("image/avif"),
+      url("/images/street/street-1280.webp") type("image/webp")
+    );
+  }
+}
+
+/* The shop-window still sits inside a <picture>; keep the wrapper out of layout. */
+.cine-far picture {
+  display: contents;
+}
+
+/* "New here? Start here" under the gold play button: give the link a full 44 px tap height. */
+.cine-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.4rem;
+}

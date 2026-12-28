@@ -1,6 +1,7 @@
 # build output
 dist/
 public/images/cards/
+public/images/stills/window/
 # generated types
 .astro/
 

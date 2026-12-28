@@ -32,6 +32,11 @@ import {
 const tonight = tonightEpisode();
 const startHere = startHereEpisodes();
 const still = heroImage(tonight) || youtubeThumb(tonight);
+// The street-scene shop window is tiny (at most ~215 CSS px wide), so use the 400 px copy when one exists.
+const stillWindow =
+  still && still.startsWith("/images/stills/") && still.endsWith(".webp")
+    ? still.replace("/images/stills/", "/images/stills/window/")
+    : still;
 const tonightPoster = tonight.slug === "keswick-pencil-works" ? "/images/stills/keswick-pencil-works-window.webp" : still;
 
 const description = "Rainy Victorian sleep stories in British towns: coaching inns, bookshops, bakehouses and lighthouses, in one soft British voice, with rain at the windows.";
@@ -107,7 +112,10 @@ if (duration) video.duration = duration;
       <div class="cinema-sticky">
         <div class="cinema-stage" data-cinema-stage aria-hidden="true">
           <div class="cine-plate cine-far">
-            <img class="cine-still" src={still} alt={imageAlt(tonight)} width="1280" height="720" fetchpriority="high" decoding="sync" />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/images/cine-blank.webp" />
+              <img class="cine-still" src={stillWindow} alt="" width="400" height="108" decoding="async" />
+            </picture>
             <span class="cine-signglow"></span>
           </div>
           <div class="cine-plate cine-mid"></div>

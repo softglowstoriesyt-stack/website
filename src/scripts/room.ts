@@ -925,8 +925,10 @@ function requestMotion() {
 }
 
 function bindMotion() {
+  if (!document.querySelector("[data-cinema]")) return;
   const hero = new Image();
-  hero.src = window.matchMedia("(min-width: 1100px)").matches
+  hero.src = (window.matchMedia("(min-width: 1100px)").matches ||
+      window.matchMedia("(min-resolution: 2dppx)").matches)
     ? "/images/street/street-1280.avif"
     : "/images/street/street-960.avif";
   hero.decode?.().catch(() => undefined);

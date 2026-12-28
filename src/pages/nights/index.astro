@@ -66,20 +66,24 @@ const collectionLd = {
     <div class="quick-filter" data-quick-filter>
       <div class="quick-row" role="group" aria-label="Length">
         <span class="quick-label" aria-hidden="true">Length</span>
-        <button type="button" data-length-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-length-filter="long" aria-pressed="false">8–9 hours</button>
-        <button type="button" data-length-filter="three" aria-pressed="false">3 hours</button>
-        <button type="button" data-length-filter="under2" aria-pressed="false">Under 2 hours</button>
-        <button type="button" data-length-filter="short" aria-pressed="false">Shorts</button>
+        <div class="quick-scroll">
+          <button type="button" data-length-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-length-filter="long" aria-pressed="false">8–9 hours</button>
+          <button type="button" data-length-filter="three" aria-pressed="false">3 hours</button>
+          <button type="button" data-length-filter="under2" aria-pressed="false">Under 2 hours</button>
+          <button type="button" data-length-filter="short" aria-pressed="false">Shorts</button>
+        </div>
       </div>
       <div class="quick-row" role="group" aria-label="Setting">
         <span class="quick-label" aria-hidden="true">Setting</span>
-        <button type="button" data-setting-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-setting-filter="rain" aria-pressed="false">Rain</button>
-        <button type="button" data-setting-filter="snow" aria-pressed="false">Snow</button>
-        <button type="button" data-setting-filter="sea" aria-pressed="false">Sea &amp; Coast</button>
-        <button type="button" data-setting-filter="train" aria-pressed="false">Trains</button>
-        <button type="button" data-setting-filter="inns" aria-pressed="false">Inns &amp; Bookshops</button>
+        <div class="quick-scroll">
+          <button type="button" data-setting-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-setting-filter="rain" aria-pressed="false">Rain</button>
+          <button type="button" data-setting-filter="snow" aria-pressed="false">Snow</button>
+          <button type="button" data-setting-filter="sea" aria-pressed="false">Sea &amp; Coast</button>
+          <button type="button" data-setting-filter="train" aria-pressed="false">Trains</button>
+          <button type="button" data-setting-filter="inns" aria-pressed="false">Inns &amp; Bookshops</button>
+        </div>
       </div>
       <p class="quick-status">
         <span data-filter-count aria-live="polite">Showing {publicNights.length} of {publicNights.length} nights</span>
