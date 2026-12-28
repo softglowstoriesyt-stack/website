@@ -1253,6 +1253,31 @@ function bindTimerToggle() {
   });
 }
 
+/** Night pages: the "Play this night" button beside the title starts the player below. */
+function bindPlayHere() {
+  document.querySelectorAll<HTMLButtonElement>("[data-play-here]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const panel = document.querySelector<HTMLElement>(".listen-panel");
+      const poster = panel?.querySelector<HTMLButtonElement>(".play-poster");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      if (poster) {
+        window.setTimeout(() => poster.click(), reduce ? 0 : 350);
+        silenceReadingRain();
+        return;
+      }
+      const iframe = panel?.querySelector("iframe");
+      if (!iframe) return;
+      if (!iframe.id) iframe.id = "yt-night";
+      iframe.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: iframe.id, channel: "widget" }), "*");
+      iframe.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func: "playVideo", args: [], id: iframe.id, channel: "widget" }),
+        "*",
+      );
+    });
+  });
+}
+
 bindPreview();
 bindRain();
 bindCopy();
@@ -1269,4 +1294,5 @@ bindCanvasRain();
 bindMotion();
 watchEmbedPlay();
 bindPlayTonight();
+bindPlayHere();
 markReadyFrames();

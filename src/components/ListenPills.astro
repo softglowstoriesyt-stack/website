@@ -1,0 +1,30 @@
+---
+import { siteLinks } from "../lib/episodes";
+
+interface Props {
+  /** Where the YouTube pill leads (this night's video, or the channel). */
+  youtube: string;
+  /** Where the Spotify pill leads (this night's episode, or the show). */
+  spotify?: string;
+  label?: string;
+  class?: string;
+}
+const { youtube, spotify = siteLinks.spotify, label = "Or listen on", class: className } = Astro.props;
+const pills = [
+  { href: youtube, label: "YouTube" },
+  { href: spotify, label: "Spotify" },
+  { href: siteLinks.apple, label: "Apple Podcasts" },
+  { href: siteLinks.amazon, label: "Amazon Music" },
+];
+---
+
+<nav class:list={["listen-pills", className]} aria-label="Where to listen">
+  <span class="listen-pills-label">{label}</span>
+  {
+    pills.map((pill) => (
+      <a class="listen-pill" href={pill.href} rel="noopener noreferrer">
+        {pill.label}
+      </a>
+    ))
+  }
+</nav>

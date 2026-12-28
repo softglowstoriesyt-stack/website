@@ -326,9 +326,10 @@ export function spokenLength(episode: Episode): string {
   if (!episode.durationSeconds) return episode.lengthLabel || "a short listen";
   const hours = Math.floor(episode.durationSeconds / 3600);
   const minutes = Math.floor((episode.durationSeconds % 3600) / 60);
-  if (hours && minutes) return `${hours} h ${minutes} min`;
-  if (hours) return `${hours} h`;
-  return `${minutes} min`;
+  // Non-breaking spaces keep a length such as "1 h 40 min" on one line instead of leaving "min" alone.
+  if (hours && minutes) return `${hours} h ${minutes} min`;
+  if (hours) return `${hours} h`;
+  return `${minutes} min`;
 }
 
 export function prettyLength(episode: Episode): string {

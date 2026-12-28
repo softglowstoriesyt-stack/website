@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import LiteYouTube from "../../components/LiteYouTube.astro";
 import NightScene from "../../components/NightScene.astro";
+import ListenPills from "../../components/ListenPills.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import AwakeStrip from "../../components/AwakeStrip.astro";
 import NightCard from "../../components/NightCard.astro";
@@ -227,6 +228,16 @@ const themeLine = episode.themes
         {themeLine ? ` · ${themeLine}` : ""}
       </p>
       {episode.voiceFadesAt && <p class="voice-note">The voice fades at {episode.voiceFadesAt}. The rain carries on.</p>}
+      {
+        isPublic && (
+          <div class="night-start">
+            <button class="btn btn-gold night-play" type="button" data-play-here>
+              Play this night
+            </button>
+            <ListenPills youtube={youtubeWatchUrl(episode.youtubeId)} spotify={episode.rainOnly ? siteLinks.spotify : spotify} />
+          </div>
+        )
+      }
     </header>
 
     <div class="panel listen-panel">

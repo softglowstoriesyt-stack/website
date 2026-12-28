@@ -3072,3 +3072,209 @@ body:not(.page-home) .site-header {
     padding-top: 9.1rem;
   }
 }
+
+/* 8. Visual and conversion pass (28 Dec 2026, MAS-111) */
+
+/* Calm platform pills: one quiet row of places to listen, never louder than the gold play action. */
+.listen-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.45rem;
+  margin: 0.8rem 0 0;
+}
+.listen-pills-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-right: 0.2rem;
+}
+.listen-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(212, 180, 122, 0.34);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.2;
+  text-decoration: none;
+  background: rgba(14, 22, 38, 0.45);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.listen-pill:hover,
+.listen-pill:focus-visible {
+  border-color: var(--gold);
+  background: rgba(228, 184, 106, 0.12);
+  color: var(--ink);
+}
+.pin-night {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+}
+
+/* Homepage street scene: the platform row sits under the two existing actions. */
+.cine-actions .cine-pills {
+  flex-basis: 100%;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+.cine-actions .cine-pills .listen-pills-label {
+  color: #f3eadc;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.cine-actions .cine-pills .listen-pill {
+  background: rgba(8, 12, 20, 0.62);
+  border-color: rgba(228, 184, 106, 0.5);
+  color: #f6efe2;
+}
+
+/* Phones with motion on: keep the Tonight poster and its Play button, as on desktop and with reduced motion. */
+@media (max-width: 720px) {
+  .cinema-card .embed img,
+  .cinema-card .still-frame .lamp-glow {
+    display: block;
+  }
+}
+
+/* Night pages: a clear play action and the platform row right under the title. */
+.night-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+}
+.night-start .listen-pills {
+  margin: 0;
+}
+.night-play {
+  min-height: 46px;
+}
+
+/* The story opening reads as a warm lamplit page, not a bright white sheet on a dark night. */
+.reading {
+  background: #e9dcc4;
+  border: 1px solid rgba(212, 180, 122, 0.35);
+  border-radius: 0.9rem;
+}
+.reading h2,
+.reading p {
+  color: #241d16;
+}
+
+/* /nights/: towns in the same row share one card height, so rows end on a straight line. */
+@media (min-width: 720px) {
+  .shelves {
+    align-items: stretch;
+  }
+  .shelves .place-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .shelves .place-group .grid {
+    flex: 1;
+    align-content: stretch;
+  }
+  .shelves .place-group .grid > li {
+    display: flex;
+  }
+  .shelves .place-group .grid > li > .card {
+    width: 100%;
+  }
+}
+
+/* Pick a night on phones: chips sit in one sideways row per choice, so the first night shows without scrolling. */
+@media (max-width: 679px) {
+  .pick-intro {
+    margin-bottom: 0.5rem;
+  }
+  .pick-panel {
+    padding: 0.65rem 0.8rem 0.6rem;
+  }
+  .pick-row {
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-bottom: 0.4rem;
+  }
+  .pick-row .pick-label {
+    flex: 0 0 auto;
+    margin: 0 0.2rem 0 0;
+    min-width: 3.9rem;
+  }
+  .pick-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 3px 1.2rem 3px 3px;
+    margin: -3px;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 1.6rem), transparent);
+  }
+  .pick-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .pick-chip {
+    flex: 0 0 auto;
+  }
+  .pick-pills {
+    margin-top: 0.6rem;
+  }
+}
+
+/* Guides index: a calm card grid instead of a long underlined list. */
+.guides-index {
+  max-width: none;
+}
+.guides-index > .lede {
+  max-width: 40rem;
+  color: var(--ink-soft, var(--muted));
+  font-size: 1.08rem;
+}
+.guide-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+@media (min-width: 720px) {
+  .guide-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1080px) {
+  .guide-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.guide-cards li {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1.1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: rgba(14, 22, 38, 0.62);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.guide-cards li:hover,
+.guide-cards li:focus-within {
+  border-color: rgba(228, 184, 106, 0.55);
+  box-shadow: 0 0 28px rgba(228, 184, 106, 0.14);
+}
+.guide-cards a {
+  font-size: 1.22rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.guide-cards a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.guide-cards a:hover {
+  color: var(--gold);
+}
+.guide-cards p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

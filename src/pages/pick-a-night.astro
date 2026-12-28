@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import ListenPills from "../components/ListenPills.astro";
 import { cardImage, episodes, siteLinks, prettyLength, kindLabel, youtubeWatchUrl, storyName } from "../lib/episodes";
 
 // Only nights that are public on YouTube. Hidden (public: false) nights and Shorts stay out.
@@ -165,6 +166,7 @@ const jsonLd = [
       <p class="lede">
         Choose a setting and length to find tonight's quiet room. Every night below is published and ready to play.
       </p>
+      <ListenPills class="pick-pills" youtube={siteLinks.youtube} label="Listen on" />
     </header>
 
     <form class="pick-panel" data-pick-form aria-label="Choose a setting and a length">
@@ -213,7 +215,7 @@ const jsonLd = [
           <li class="pick-card" data-pick-card data-settings={settings.join(" ")} data-length={length} id={`pick-${episode.slug}`}>
             <a class="pick-media" href={`/nights/${episode.slug}/`} tabindex="-1" aria-hidden="true">
               <img src={image} alt="" width="960" height="540" loading="lazy" decoding="async" />
-              <span class="badge">{kindLabel(episode)} · {prettyLength(episode)}</span>
+              <span class="badge">{kindLabel(episode) === prettyLength(episode) ? kindLabel(episode) : `${kindLabel(episode)} · ${prettyLength(episode)}`}</span>
             </a>
             <div class="pick-body">
               <p class="pick-chosen" data-pick-flag hidden>Tonight's quiet pick</p>
@@ -567,5 +569,43 @@ const jsonLd = [
   }
   .empty .pick-reset {
     margin-left: 0.3rem;
+  }
+  @media (max-width: 679px) {
+    .pick-intro {
+      margin-bottom: 0.5rem;
+    }
+    .pick-panel {
+      padding: 0.65rem 0.8rem 0.6rem;
+    }
+    .pick-row {
+      flex-wrap: nowrap;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .pick-row .pick-label {
+      flex: 0 0 auto;
+      float: none;
+      margin: 0 0.2rem 0 0;
+      min-width: 3.9rem;
+    }
+    .pick-chips {
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 3px 1.2rem 3px 3px;
+      -webkit-overflow-scrolling: touch;
+      mask-image: linear-gradient(90deg, #000 calc(100% - 1.6rem), transparent);
+    }
+    .pick-chips::-webkit-scrollbar {
+      display: none;
+    }
+    .pick-chip {
+      flex: 0 0 auto;
+    }
+    .pick-pills {
+      margin-top: 0.6rem;
+    }
   }
 </style>

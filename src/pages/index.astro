@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import AwakeStrip from "../components/AwakeStrip.astro";
+import ListenPills from "../components/ListenPills.astro";
 import NightCard from "../components/NightCard.astro";
 import LiteYouTube from "../components/LiteYouTube.astro";
 import ShareBar from "../components/ShareBar.astro";
@@ -138,6 +139,7 @@ if (duration) video.duration = duration;
         <div class="cine-actions">
           <button class="btn btn-gold" type="button" data-play-tonight>Play tonight's story</button>
           <a class="cine-start" href="/start/">New here? Start here</a>
+          <ListenPills class="cine-pills" youtube={youtubeWatchUrl(tonight.youtubeId)} spotify={spotifyHref(tonight)} label="Tonight's story on" />
           <a class="advent-promo" data-advent-promo href="/advent/">The advent calendar</a>
           <script is:inline>
             (function () {
@@ -181,14 +183,10 @@ if (duration) video.duration = duration;
         <p class="voice-links">
           <a href={`/nights/${tonight.slug}/`}>The night begins</a>
         </p>
-        <details class="more-ways">
-          <summary>More ways to listen</summary>
-          <p class="voice-links">
-            <a href={youtubeWatchUrl(tonight.youtubeId)}>YouTube</a>
-            <a href={spotifyHref(tonight)}>Spotify</a>
-            <a href={pin} rel="noopener noreferrer">Pin this night</a>
-          </p>
-        </details>
+        <ListenPills youtube={youtubeWatchUrl(tonight.youtubeId)} spotify={spotifyHref(tonight)} />
+        <p class="voice-links pin-night">
+          <a href={pin} rel="noopener noreferrer">Pin this night</a>
+        </p>
       </div>
         </article>
     </div>
