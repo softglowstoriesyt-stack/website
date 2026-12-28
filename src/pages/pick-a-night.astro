@@ -1,0 +1,539 @@
+---
+import Base from "../layouts/Base.astro";
+import { episodes, siteLinks, prettyLength, kindLabel, youtubeWatchUrl, storyName } from "../lib/episodes";
+
+// Only nights that are public on YouTube. Hidden (public: false) nights and Shorts stay out.
+const published = episodes
+  .filter((episode) => episode.public !== false && episode.kind !== "short")
+  .sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
+
+type Setting = "train" | "books" | "harbour" | "inn" | "rain";
+
+// Setting / mood for each published night, from its themes, title and the rooms it visits.
+const settingsBySlug: Record<string, Setting[]> = {
+  "dark-screen-rainy-nights": ["books", "harbour"],
+  "exeter-colour-plates": ["books"],
+  "wimborne-chained-library": ["books"],
+  "winchester-library": ["books"],
+  "norwich-bindery": ["books"],
+  "exeter-bookshop": ["books"],
+  "oxford-bookshop": ["books"],
+  "lending-library": ["books"],
+  "rainy-victorian-rooms": ["books", "harbour"],
+  "exeter-bookshop-rain": ["rain", "books"],
+  "ripon-coaching-inn": ["inn"],
+  "chester-rows-tavern": ["inn"],
+  "rye-tea-room": ["inn"],
+  "haworth-snowed-in": ["inn"],
+  "harrogate-tea-room": ["inn"],
+  "cambridge-tavern": ["inn"],
+  "york-coaching-inn": ["inn"],
+  "nine-hours": ["inn", "harbour", "train"],
+  "victorian-christmas-nights": ["train", "inn"],
+  "edinburgh-mail-at-berwick": ["train"],
+  "bath-night-mail": ["train"],
+  "plymouth-cabin": ["harbour"],
+  "bristol-harbour": ["harbour"],
+  "dundee-lighthouse": ["harbour"],
+  "whitby-lighthouse": ["harbour"],
+  "essex-tide-mill": ["harbour"],
+  "chandlers-back-room": ["harbour"],
+  "scarborough-bakehouse": ["harbour"],
+};
+
+// A calm one-line atmosphere for each night.
+const atmosphereBySlug: Record<string, string> = {
+  "dark-screen-rainy-nights": "Four rainy rooms back to back, and the picture fades to a dark screen after the opening minutes.",
+  "keswick-pencil-works": "Rain on the slates of a small pencil works by the River Greta, the water wheel stopped for the night.",
+  "stamford-schoolhouse": "Rain on a limestone schoolhouse in Stamford, the stove still warm in the empty room.",
+  "exeter-colour-plates": "Rain in the Cathedral Close at Exeter, and a green-shaded lamp over a table of colour plates.",
+  "edinburgh-late-letter-window": "Rain on the late letter window of the General Post Office in Edinburgh, after the night mail has gone.",
+  "wimborne-chained-library": "Rain on the lead roof over the chained library in Wimborne Minster, one small lamp by the desk.",
+  "ripon-coaching-inn": "Rain on the Market Place in Ripon, the last coach gone and one lamp in the coffee room window.",
+  "hawes-dairy": "Rain on a stone farm dairy by the beck at Hawes, cheeses turned by one gold lantern.",
+  "leeds-mill-watch": "Rain on a woollen mill by the river Aire in Leeds, the looms still and one lantern on its rounds.",
+  "chester-rows-tavern": "Rain on an old tavern under the Rows in Chester, holly on the beams and one gold lamp in the window.",
+  "rye-tea-room": "Rain on a tea room with a bow window on Lion Street in Rye, one gold lamp in the window.",
+  "durham-bakehouse": "Rain on a bakehouse in a lane below Durham Cathedral, the ovens warm and one gold lamp lit.",
+  "haworth-snowed-in": "Snow on a coaching inn on Haworth's cobbled Main Street, one gold lantern at the door.",
+  "edinburgh-mail-at-berwick": "Rain on the Christmas Eve mail waiting at Berwick station above the Tweed, one gold lamp at the carriage door.",
+  "winchester-library": "Rain on a lending library beside the Cathedral Close in Winchester, one green-shaded lamp on the desk.",
+  "plymouth-cabin": "Rain on the stern windows of a ship's cabin at anchor off Plymouth, one gold lamp over the chart table.",
+  "grasmere-cottage": "Rain on the slate of a small cottage parlour in Grasmere, one gold lamp by the settle.",
+  "lincoln-clockmaker": "Rain on the panes of a clockmaker's workshop on Steep Hill in Lincoln, one gold lamp over the bench.",
+  "harrogate-tea-room": "Rain on the glass of a quiet tea room off Montpellier Hill in Harrogate, one gold lamp on the mantel.",
+  "bristol-harbour": "Rain on the wet cobbles by the Floating Harbour in Bristol, one gold lamp in the night-watch lodge.",
+  "norwich-bindery": "Rain on a bookbinder's workshop down a flagged passage off Elm Hill in Norwich, one gold lamp over the bench.",
+  "dundee-lighthouse": "Rain on a lighthouse at the mouth of the Tay below Dundee, one gold lamp turning in the lantern.",
+  "exeter-bookshop": "Rain on a small bookshop near the cathedral close in Exeter, one gold lamp in the window.",
+  "scarborough-bakehouse": "Rain on the stones above Scarborough harbour, warm oven light in the bakehouse window.",
+  "cambridge-tavern": "Rain on the cobbles outside a tavern just off Trumpington Street in Cambridge, one gold lamp in the window.",
+  "whitby-lighthouse": "Rain on the lighthouse on the pier at Whitby, one gold lamp in the window above the harbour.",
+  "oxford-bookshop": "Rain on a small bookshop near the covered market in Oxford, one gold lamp in the window.",
+  "bath-night-mail": "Rain on the windows of a sorting carriage on the night mail to Bath, lamps soft on the letters.",
+  "york-coaching-inn": "Rain on a coaching inn just inside Micklegate Bar in York, the last coach in and the parlour stove banked.",
+  "essex-tide-mill": "Rain on a tide mill kitchen on the Hythe, the tide gates closed and bread set to rise for morning.",
+  "glove-makers-window": "Rain on a glove maker's window on Needle Row in Brindleford, the lamps low.",
+  "dyers-loft": "Rain over a dyer's drying loft in Aldermere, quiet cloth and a low lamp.",
+  "gloucestershire-choir-vestry": "Rain on a choir vestry in Thurlbridge after evensong, the candles put out one by one.",
+  "chandlers-back-room": "Rain on a ship chandler's shop at Sallow Wharf in Kestlemouth, rope and lamplight in the back room.",
+  "lending-library": "Rain running softly down the window of the lending library on Bell Lane, the card drawers shut.",
+  "rainy-victorian-rooms": "Four quiet rooms through the night: an Exeter bookshop, a Winchester library, a Scarborough bakehouse and a cabin off Plymouth.",
+  "nine-hours": "Four rainy nights back to back: a York coaching inn, the Whitby lighthouse, the Edinburgh night mail and a Cambridge tavern.",
+  "victorian-christmas-nights": "Four Victorian Christmas nights back to back, from the Christmas Eve mail at Berwick to a holly-hung tavern in Chester.",
+  "exeter-bookshop-rain": "Nine hours of rain on an Exeter bookshop window, one lamp lit inside and no spoken story.",
+};
+
+function lengthBucket(seconds: number | null, kind: string): "short" | "mid" | "long" {
+  if (kind === "compilation" || (seconds ?? 0) >= 28800) return "long";
+  if ((seconds ?? 0) < 7200) return "short";
+  return "mid";
+}
+
+const nights = published.map((episode) => ({
+  episode,
+  settings: settingsBySlug[episode.slug] ?? [],
+  length: lengthBucket(episode.durationSeconds, episode.kind),
+  atmosphere: atmosphereBySlug[episode.slug] ?? episode.summary,
+  image: episode.still ?? `/images/share/${episode.slug}.webp`,
+}));
+
+const missing = published.filter((episode) => !atmosphereBySlug[episode.slug]).map((episode) => episode.slug);
+if (missing.length) console.warn("pick-a-night: using summary for", missing.join(", "));
+
+const settings: { id: Setting | "any"; label: string }[] = [
+  { id: "any", label: "Any setting" },
+  { id: "train", label: "Night Train" },
+  { id: "books", label: "Bookshop & Library" },
+  { id: "harbour", label: "Lighthouse & Harbour" },
+  { id: "inn", label: "Coaching Inn & Tea Room" },
+  { id: "rain", label: "Rain Only (no voice)" },
+];
+
+const lengths: { id: "any" | "short" | "mid" | "long"; label: string }[] = [
+  { id: "any", label: "Any length" },
+  { id: "short", label: "~1 hour" },
+  { id: "mid", label: "~3 hours" },
+  { id: "long", label: "8+ hours" },
+];
+
+const pageUrl = new URL("/pick-a-night/", Astro.site).href;
+const title = "Pick a Night: Choose a Rainy Victorian Sleep Story";
+const description =
+  "Pick a night by setting and length: night trains, bookshops and libraries, lighthouses and harbours, coaching inns and tea rooms, or rain only, from about an hour to eight hours and more.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Pick a Night",
+    description,
+    url: pageUrl,
+    inLanguage: "en-GB",
+    isPartOf: { "@type": "WebSite", name: "Soft Glow Stories", url: new URL("/", Astro.site).href },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Published Soft Glow Stories nights",
+      numberOfItems: nights.length,
+      itemListOrder: "https://schema.org/ItemListOrderDescending",
+      itemListElement: nights.map(({ episode, atmosphere }, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: storyName(episode).replace(/\s+/g, " ").trim(),
+        description: atmosphere,
+        url: new URL(`/nights/${episode.slug}/`, Astro.site).href,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: "All nights", item: new URL("/nights/", Astro.site).href },
+      { "@type": "ListItem", position: 3, name: "Pick a night", item: pageUrl },
+    ],
+  },
+];
+---
+
+<Base title={title} documentTitle={`${title} · Soft Glow Stories`} description={description} jsonLd={jsonLd}>
+  <div class="wrap" data-pick>
+    <header class="page-intro">
+      <p class="crumbs"><a href="/">Tonight</a> / <a href="/nights/">All nights</a> / Pick a night</p>
+      <p class="eyebrow">Setting and length</p>
+      <h1>Pick a night</h1>
+      <p class="lede">
+        Choose the kind of room you would like to fall asleep in, and how long the night should last.
+        Every night below is published and ready to play, here, on YouTube, or in your podcast app.
+      </p>
+    </header>
+
+    <form class="pick-panel" data-pick-form aria-label="Choose a setting and a length">
+      <fieldset class="pick-row">
+        <legend class="pick-label">Setting</legend>
+        <div class="pick-chips">
+          {
+            settings.map((setting) => (
+              <label class="pick-chip">
+                <input type="radio" name="setting" value={setting.id} checked={setting.id === "any"} />
+                <span>{setting.label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <fieldset class="pick-row">
+        <legend class="pick-label">Length</legend>
+        <div class="pick-chips">
+          {
+            lengths.map((length) => (
+              <label class="pick-chip">
+                <input type="radio" name="length" value={length.id} checked={length.id === "any"} />
+                <span>{length.label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <p class="pick-note">
+        About 1 hour covers the shorter nights, under two hours. About 3 hours covers a single night of two to three
+        hours. 8+ hours is a long compilation, including the dark screen night.
+      </p>
+      <div class="pick-actions">
+        <button type="button" class="btn btn-gold pick-choose" data-pick-choose>Choose a quiet night for me</button>
+        <button type="button" class="pick-reset" data-pick-reset>Show every night</button>
+      </div>
+      <p class="pick-status" data-pick-status aria-live="polite">Showing all {nights.length} published nights</p>
+    </form>
+
+    <noscript>
+      <p class="pick-note">Every published night is listed below. Open any night to listen.</p>
+    </noscript>
+
+    <ul class="pick-grid" data-pick-grid>
+      {
+        nights.map(({ episode, settings, length, atmosphere, image }) => (
+          <li class="pick-card" data-pick-card data-settings={settings.join(" ")} data-length={length} id={`pick-${episode.slug}`}>
+            <a class="pick-media" href={`/nights/${episode.slug}/`} tabindex="-1" aria-hidden="true">
+              <img src={image} alt="" width="1280" height="346" loading="lazy" decoding="async" />
+              <span class="badge">{kindLabel(episode)} · {prettyLength(episode)}</span>
+            </a>
+            <div class="pick-body">
+              <p class="pick-chosen" data-pick-flag hidden>Tonight's quiet pick</p>
+              <p class="meta">{episode.place ?? "Several rooms"}{episode.rainOnly ? " · Rain only, no voice" : ""}</p>
+              <h2><a href={`/nights/${episode.slug}/`}>{storyName(episode).replace(/\s+/g, " ").trim()}</a></h2>
+              <p class="pick-atmosphere">{atmosphere}</p>
+              <p class="pick-links">
+                <a class="pick-main" href={`/nights/${episode.slug}/`}>Open this night</a>
+                <a href={youtubeWatchUrl(episode.youtubeId)} rel="noopener noreferrer">YouTube</a>
+                <a href={siteLinks.spotify} rel="noopener noreferrer">Spotify</a>
+                <a href={siteLinks.apple} rel="noopener noreferrer">Apple Podcasts</a>
+                <a href={siteLinks.amazon} rel="noopener noreferrer">Amazon Music</a>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="empty" data-pick-empty hidden>
+      No published night matches both choices yet. Try another length, or <button type="button" class="pick-reset" data-pick-reset>show every night</button>.
+    </p>
+
+    <nav class="guide-more" aria-label="More ways to choose">
+      <h2>More ways to choose</h2>
+      <ul class="guide-list">
+        <li><a href="/nights/">All nights, by town and theme</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/guides/shorter-sleep-stories/">Shorter sleep stories under two hours</a></li>
+        <li><a href="/guides/three-hour-sleep-stories/">Three hour sleep stories</a></li>
+        <li><a href="/guides/long-sleep-story-compilations/">Long sleep story compilations</a></li>
+        <li><a href="/guides/dark-screen-sleep-stories/">Dark screen sleep stories</a></li>
+        <li><a href="/sleep-timer/">Sleep timer</a></li>
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-pick]");
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>("[data-pick-form]");
+    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-pick-card]"));
+    const status = root.querySelector<HTMLElement>("[data-pick-status]");
+    const empty = root.querySelector<HTMLElement>("[data-pick-empty]");
+    const choose = root.querySelector<HTMLButtonElement>("[data-pick-choose]");
+    const total = cards.length;
+    let picked: HTMLElement | null = null;
+
+    const value = (name: string) =>
+      form?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? "any";
+
+    const matches = (card: HTMLElement) => {
+      const setting = value("setting");
+      const length = value("length");
+      const settings = (card.dataset.settings ?? "").split(" ").filter(Boolean);
+      return (setting === "any" || settings.includes(setting)) && (length === "any" || card.dataset.length === length);
+    };
+
+    const clearPick = () => {
+      if (!picked) return;
+      picked.classList.remove("is-picked");
+      const flag = picked.querySelector<HTMLElement>("[data-pick-flag]");
+      if (flag) flag.hidden = true;
+      picked = null;
+    };
+
+    const apply = (announce = true) => {
+      clearPick();
+      let shown = 0;
+      for (const card of cards) {
+        const ok = matches(card);
+        card.hidden = !ok;
+        if (ok) shown += 1;
+      }
+      if (empty) empty.hidden = shown !== 0;
+      if (status && announce) {
+        status.textContent = shown === total ? `Showing all ${total} published nights` : `Showing ${shown} of ${total} published nights`;
+      }
+      if (choose) choose.disabled = shown === 0;
+    };
+
+    // Optional deep links such as /pick-a-night/?setting=train&length=long
+    const params = new URLSearchParams(location.search);
+    for (const name of ["setting", "length"]) {
+      const wanted = params.get(name);
+      if (!wanted) continue;
+      const input = form?.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(wanted)}"]`);
+      if (input) input.checked = true;
+    }
+
+    form?.addEventListener("change", () => apply());
+    form?.addEventListener("submit", (event) => event.preventDefault());
+
+    root.querySelectorAll<HTMLButtonElement>("[data-pick-reset]").forEach((button) => {
+      button.addEventListener("click", () => {
+        form?.querySelectorAll<HTMLInputElement>('input[value="any"]').forEach((input) => (input.checked = true));
+        apply();
+      });
+    });
+
+    choose?.addEventListener("click", () => {
+      const pool = cards.filter((card) => !card.hidden);
+      if (!pool.length) return;
+      clearPick();
+      const card = pool[Math.floor(Math.random() * pool.length)];
+      picked = card;
+      card.classList.add("is-picked");
+      const flag = card.querySelector<HTMLElement>("[data-pick-flag]");
+      if (flag) flag.hidden = false;
+      const name = card.querySelector("h2")?.textContent?.trim() ?? "a quiet night";
+      if (status) status.textContent = `A quiet night for you: ${name}`;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      card.querySelector<HTMLAnchorElement>("h2 a")?.focus({ preventScroll: true });
+    });
+
+    apply(false);
+  }
+</script>
+
+<style>
+  .pick-panel {
+    margin: 1.6rem 0 1.4rem;
+    padding: 1rem 1.1rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: rgba(14, 22, 38, 0.45);
+  }
+  .pick-row {
+    border: 0;
+    margin: 0 0 0.8rem;
+    padding: 0;
+    min-width: 0;
+  }
+  .pick-label {
+    padding: 0;
+    margin: 0 0 0.45rem;
+    color: var(--gold);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .pick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .pick-chip {
+    position: relative;
+    display: inline-flex;
+  }
+  .pick-chip input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .pick-chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .pick-chip input:checked + span {
+    background: var(--gold);
+    color: var(--gold-ink);
+    border-color: var(--gold);
+  }
+  .pick-chip input:focus-visible + span {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .pick-chip:hover span {
+    border-color: var(--gold);
+  }
+  .pick-note {
+    margin: 0.2rem 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 44rem;
+  }
+  .pick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+  }
+  .pick-choose[disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .pick-reset {
+    font: inherit;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0.3rem 0.95rem;
+    cursor: pointer;
+  }
+  .pick-reset:hover {
+    border-color: var(--gold);
+  }
+  .pick-status {
+    margin: 0.7rem 0 0;
+    min-height: 1.6rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .pick-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 680px) {
+    .pick-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1040px) {
+    .pick-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .pick-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--card);
+  }
+  .pick-card[hidden] {
+    display: none;
+  }
+  .pick-card.is-picked {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--gold), 0 0 28px rgba(228, 184, 106, 0.25);
+  }
+  .pick-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #10192b;
+  }
+  .pick-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .pick-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.9rem 1rem 1.05rem;
+  }
+  .pick-body .meta {
+    margin: 0 0 0.3rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .pick-chosen {
+    margin: 0 0 0.4rem;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .pick-body h2 {
+    margin: 0 0 0.45rem;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .pick-body h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pick-body h2 a:hover,
+  .pick-body h2 a:focus-visible {
+    color: var(--gold);
+  }
+  .pick-atmosphere {
+    margin: 0 0 0.8rem;
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+  }
+  .pick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    margin: auto 0 0;
+    font-size: 0.92rem;
+  }
+  .pick-links a {
+    color: var(--muted);
+    text-underline-offset: 0.2em;
+  }
+  .pick-links a.pick-main {
+    color: var(--gold);
+  }
+  .pick-links a:hover,
+  .pick-links a:focus-visible {
+    color: var(--ink);
+  }
+  .empty .pick-reset {
+    margin-left: 0.3rem;
+  }
+</style>

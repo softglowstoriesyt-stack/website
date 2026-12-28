@@ -8,6 +8,7 @@ Soft Glow Stories is a series of slow bedtime stories. Each night is one quiet r
 
 - [Tonight](https://softglowstories.com/): the newest night, ready to play
 - [All nights](https://softglowstories.com/nights/): every night by town and theme
+- [Pick a night](https://softglowstories.com/pick-a-night/): choose a published night by setting (night train, bookshop and library, lighthouse and harbour, coaching inn and tea room, or rain only) and length (about 1 hour, about 3 hours, or 8 hours and more)
 - [Start here](https://softglowstories.com/start/): where to begin, and answers to common questions
 - [About](https://softglowstories.com/about/): the series, the voice, and what is real
 - [Guides](https://softglowstories.com/guides/): short guides for listening at night
