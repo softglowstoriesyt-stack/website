@@ -1,0 +1,50 @@
+---
+import { cardImage, imageAlt, prettyLength, spokenLength, storyName, type Episode } from "../lib/episodes";
+import { nextNightHook, nextNightsFor } from "../lib/next-night";
+
+interface Props {
+  episode: Episode;
+}
+const { episode } = Astro.props;
+const picks = nextNightsFor(episode, 3);
+
+function badge(item: Episode): string {
+  if (item.kind === "compilation") return `Long night · ${spokenLength(item)}`;
+  return prettyLength(item);
+}
+---
+
+{
+  picks.length > 0 && (
+    <section class="next-night" aria-labelledby="next-night-title">
+      <div class="section-head next-night-head">
+        <h2 id="next-night-title">Next Night to Listen To</h2>
+        <p class="next-night-lead">Quiet rooms that share this night's weather, town or trade.</p>
+      </div>
+      <ul class="next-night-grid">
+        {picks.map((item) => (
+          <li>
+            <a class="next-night-card" href={`/nights/${item.slug}/`}>
+              <span class="next-night-media">
+                <img
+                  src={cardImage(item)}
+                  alt={imageAlt(item)}
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="badge">{badge(item)}</span>
+              </span>
+              <span class="next-night-body">
+                <span class="meta">{item.kind === "compilation" ? "Several rooms" : (item.place ?? "")}</span>
+                <span class="next-night-title">{storyName(item)}</span>
+                <span class="next-night-hook">{nextNightHook(item)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

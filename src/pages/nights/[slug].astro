@@ -6,6 +6,7 @@ import ListenPills from "../../components/ListenPills.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import AwakeStrip from "../../components/AwakeStrip.astro";
 import NightCard from "../../components/NightCard.astro";
+import NextNightCards from "../../components/NextNightCards.astro";
 import SubscribeButton from "../../components/SubscribeButton.astro";
 import { guides } from "../../data/guides";
 import {
@@ -481,5 +482,6 @@ const themeLine = episode.themes
     </p>
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
     <AwakeStrip />
+    <NextNightCards episode={episode} />
   </article>
 </Base>

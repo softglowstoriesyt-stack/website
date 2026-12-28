@@ -3314,3 +3314,111 @@ body:not(.page-home) .site-header {
     flex-wrap: wrap;
   }
 }
+
+/* 9. "Next Night to Listen To" cards at the foot of every /nights/ page (28 Dec 2026, MAS-115). */
+.next-night {
+  margin-top: 2.2rem;
+}
+.next-night-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+.next-night-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.next-night-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.next-night-grid > li {
+  display: flex;
+  min-width: 0;
+}
+.next-night-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(35, 35, 46, 0.92), rgba(20, 22, 32, 0.92));
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.next-night-card:hover,
+.next-night-card:focus-visible {
+  color: inherit;
+  border-color: rgba(228, 184, 106, 0.55);
+  box-shadow: 0 0 28px rgba(228, 184, 106, 0.16);
+}
+.next-night-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #10192b;
+}
+.next-night-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.next-night-media .badge {
+  white-space: nowrap;
+}
+.next-night-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  padding: 0.85rem 1rem 1.05rem;
+}
+.next-night-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.next-night-card:hover .next-night-title,
+.next-night-card:focus-visible .next-night-title {
+  color: var(--gold);
+}
+.next-night-hook {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+@media (min-width: 760px) {
+  .next-night-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 320px phones: the first nav line (Tonight to Characters) ran past the right edge. Tighten its gaps only below 360px. */
+@media (max-width: 359px) {
+  .site-header .nav {
+    gap: 0 0.5rem;
+  }
+}
+
+/* Stacked phone cards: one shared minimum height keeps every card equal without gaps inside the text. */
+@media (max-width: 759px) {
+  .next-night-card {
+    min-height: 22.5rem;
+  }
+}
+@media (max-width: 359px) {
+  .next-night-card {
+    min-height: 21.5rem;
+  }
+}
