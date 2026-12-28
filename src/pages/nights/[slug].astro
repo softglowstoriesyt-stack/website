@@ -5,7 +5,6 @@ import NightScene from "../../components/NightScene.astro";
 import ListenPills from "../../components/ListenPills.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import AwakeStrip from "../../components/AwakeStrip.astro";
-import NightCard from "../../components/NightCard.astro";
 import NextNightCards from "../../components/NextNightCards.astro";
 import SubscribeButton from "../../components/SubscribeButton.astro";
 import { guides } from "../../data/guides";
@@ -383,19 +382,6 @@ const themeLine = episode.themes
               </li>
             ))}
           </ol>
-        </section>
-      )
-    }
-
-    {
-      related.length > 0 && (
-        <section class="related">
-          <div class="section-head">
-            <h2>Other nights</h2>
-          </div>
-          <ul class="grid">
-            {related.map((item) => <NightCard episode={item} />)}
-          </ul>
         </section>
       )
     }

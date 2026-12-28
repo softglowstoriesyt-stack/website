@@ -616,6 +616,20 @@ const jsonLd = [
     .pick-chip {
       flex: 0 0 auto;
     }
+    /* 28 Dec 2026 (MAS-119): on phones the filter chips are wrapped onto calm rows
+       instead of a sideways scroll whose right-edge fade cut a chip mid-word. */
+    .pick-row {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .pick-chips,
+    .pick-chips.pick-chips-fit {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      padding: 3px;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
     .pick-pills {
       margin-top: 0.6rem;
     }

@@ -3422,3 +3422,36 @@ body:not(.page-home) .site-header {
     min-height: 21.5rem;
   }
 }
+
+/* 10. 320px phones (28 Dec 2026, MAS-119): the "Soft rain" button ran past the right edge of the header.
+       Below 360px only, tighten the header paddings, gaps and button padding so the brand and both
+       buttons fit with the labels intact. 360px and wider are unchanged. */
+@media (max-width: 359px) {
+  .site-header {
+    padding-left: 0.45rem;
+    padding-right: 0.5rem;
+    column-gap: 0.3rem;
+  }
+  .site-header .brand {
+    gap: 0.4rem;
+  }
+  .site-header .lamp {
+    width: 24px;
+    height: 24px;
+  }
+  .site-header .brand-name {
+    font-size: 0.8rem;
+  }
+  .site-header .header-tools {
+    gap: 0.3rem;
+  }
+  .site-header .icon-btn {
+    gap: 0.25rem;
+    padding-left: 0.36rem;
+    padding-right: 0.36rem;
+  }
+  .site-header .icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
