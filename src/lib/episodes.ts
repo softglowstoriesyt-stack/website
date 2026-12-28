@@ -253,8 +253,13 @@ export function imageAlt(episode: Episode): string {
   return text;
 }
 
+/** Clean, textless 16:9 WebP card artwork generated from each episode's own still. */
 export function cardImage(episode: Episode): string {
-  return `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`;
+  if (episode.kind === "short" && episode.fullNightId) {
+    const parent = byId.get(episode.fullNightId);
+    if (parent) return `/images/cards-16x9/${parent.slug}.webp`;
+  }
+  return `/images/cards-16x9/${episode.slug}.webp`;
 }
 
 export function youtubeWatchUrl(id: string): string {

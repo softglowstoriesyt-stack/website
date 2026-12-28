@@ -30,15 +30,7 @@ const collectionLd = {
   },
 };
 
-const filters = [
-  { id: "all", label: "All" },
-  { id: "rain", label: "Rain" },
-  { id: "sea", label: "Sea" },
-  { id: "train", label: "Train" },
-  { id: "snow", label: "Snow" },
-  { id: "long", label: "Long nights" },
-  { id: "shorts", label: "Shorts" },
-];
+
 ---
 
 <Base title="All nights" description={description} jsonLd={collectionLd}>
@@ -47,20 +39,10 @@ const filters = [
       <p class="eyebrow">By place and theme</p>
       <h1>All nights</h1>
       <p class="lede">
-        The shelf is the town, then the kind of night. Rain, sea, a train, or snow. Dates are on the night itself,
-        not the way through the list.
+        Browse every published night by town, length, or setting — rain, snow, sea, or a night train. One soft British
+        voice, no music.
       </p>
     </header>
-
-    <div class="filters" role="toolbar" aria-label="Theme">
-      {
-        filters.map((filter) => (
-          <button type="button" id={filter.id === "all" ? undefined : filter.id} data-filter={filter.id} aria-pressed={filter.id === "all" ? "true" : "false"}>
-            {filter.label}
-          </button>
-        ))
-      }
-    </div>
 
     <label class="place-label">
       Place
@@ -88,6 +70,7 @@ const filters = [
         <button type="button" data-length-filter="long" aria-pressed="false">8–9 hours</button>
         <button type="button" data-length-filter="three" aria-pressed="false">3 hours</button>
         <button type="button" data-length-filter="under2" aria-pressed="false">Under 2 hours</button>
+        <button type="button" data-length-filter="short" aria-pressed="false">Shorts</button>
       </div>
       <div class="quick-row" role="group" aria-label="Setting">
         <span class="quick-label" aria-hidden="true">Setting</span>

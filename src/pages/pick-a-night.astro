@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { episodes, siteLinks, prettyLength, kindLabel, youtubeWatchUrl, storyName } from "../lib/episodes";
+import { cardImage, episodes, siteLinks, prettyLength, kindLabel, youtubeWatchUrl, storyName } from "../lib/episodes";
 
 // Only nights that are public on YouTube. Hidden (public: false) nights and Shorts stay out.
 const published = episodes
@@ -95,7 +95,7 @@ const nights = published.map((episode) => ({
   settings: settingsBySlug[episode.slug] ?? [],
   length: lengthBucket(episode.durationSeconds, episode.kind),
   atmosphere: atmosphereBySlug[episode.slug] ?? episode.summary,
-  image: episode.still ?? `/images/share/${episode.slug}.webp`,
+  image: cardImage(episode),
 }));
 
 const missing = published.filter((episode) => !atmosphereBySlug[episode.slug]).map((episode) => episode.slug);
@@ -159,13 +159,11 @@ const jsonLd = [
 
 <Base title={title} documentTitle={`${title} · Soft Glow Stories`} description={description} jsonLd={jsonLd}>
   <div class="wrap" data-pick>
-    <header class="page-intro">
+    <header class="page-intro pick-intro">
       <p class="crumbs"><a href="/">Tonight</a> / <a href="/nights/">All nights</a> / Pick a night</p>
-      <p class="eyebrow">Setting and length</p>
       <h1>Pick a night</h1>
       <p class="lede">
-        Choose the kind of room you would like to fall asleep in, and how long the night should last.
-        Every night below is published and ready to play, here, on YouTube, or in your podcast app.
+        Choose a setting and length to find tonight's quiet room. Every night below is published and ready to play.
       </p>
     </header>
 
@@ -196,15 +194,13 @@ const jsonLd = [
           }
         </div>
       </fieldset>
-      <p class="pick-note">
-        About 1 hour covers the shorter nights, under two hours. About 3 hours covers a single night of two to three
-        hours. 8+ hours is a long compilation, including the dark screen night.
-      </p>
-      <div class="pick-actions">
-        <button type="button" class="btn btn-gold pick-choose" data-pick-choose>Choose a quiet night for me</button>
-        <button type="button" class="pick-reset" data-pick-reset>Show every night</button>
+      <div class="pick-bar-foot">
+        <div class="pick-actions">
+          <button type="button" class="btn btn-gold pick-choose" data-pick-choose>Choose a quiet night for me</button>
+          <button type="button" class="pick-reset" data-pick-reset>Show every night</button>
+        </div>
+        <p class="pick-status" data-pick-status aria-live="polite">Showing all {nights.length} published nights</p>
       </div>
-      <p class="pick-status" data-pick-status aria-live="polite">Showing all {nights.length} published nights</p>
     </form>
 
     <noscript>
@@ -216,7 +212,7 @@ const jsonLd = [
         nights.map(({ episode, settings, length, atmosphere, image }) => (
           <li class="pick-card" data-pick-card data-settings={settings.join(" ")} data-length={length} id={`pick-${episode.slug}`}>
             <a class="pick-media" href={`/nights/${episode.slug}/`} tabindex="-1" aria-hidden="true">
-              <img src={image} alt="" width="1280" height="346" loading="lazy" decoding="async" />
+              <img src={image} alt="" width="960" height="540" loading="lazy" decoding="async" />
               <span class="badge">{kindLabel(episode)} · {prettyLength(episode)}</span>
             </a>
             <div class="pick-body">
@@ -339,31 +335,47 @@ const jsonLd = [
 </script>
 
 <style>
+  .pick-intro {
+    margin-bottom: 0.8rem;
+  }
+  .pick-intro h1 {
+    margin: 0.15rem 0 0.35rem;
+  }
+  .pick-intro .lede {
+    margin: 0;
+  }
   .pick-panel {
-    margin: 1.6rem 0 1.4rem;
-    padding: 1rem 1.1rem 0.8rem;
+    margin: 0.85rem 0 1.15rem;
+    padding: 0.8rem 1rem 0.75rem;
     border: 1px solid var(--line);
-    border-radius: 1rem;
-    background: rgba(14, 22, 38, 0.45);
+    border-radius: 0.95rem;
+    background: rgba(18, 21, 32, 0.76);
+    backdrop-filter: blur(8px);
   }
   .pick-row {
     border: 0;
-    margin: 0 0 0.8rem;
+    margin: 0 0 0.55rem;
     padding: 0;
     min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
   }
   .pick-label {
+    float: left;
     padding: 0;
-    margin: 0 0 0.45rem;
+    margin: 0 0.65rem 0 0;
+    min-width: 4.5rem;
     color: var(--gold);
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
   .pick-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.35rem;
   }
   .pick-chip {
     position: relative;
@@ -379,8 +391,9 @@ const jsonLd = [
   .pick-chip span {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0.4rem 0.95rem;
+    min-height: 36px;
+    font-size: 0.9rem;
+    padding: 0.28rem 0.82rem;
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--ink);
@@ -427,11 +440,30 @@ const jsonLd = [
   .pick-reset:hover {
     border-color: var(--gold);
   }
+  .pick-bar-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-top: 0.45rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid rgba(212, 180, 122, 0.18);
+  }
   .pick-status {
-    margin: 0.7rem 0 0;
-    min-height: 1.6rem;
+    margin: 0;
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 720px) {
+    .pick-chip span {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+    }
+    .pick-label {
+      float: none;
+      margin: 0 0 0.35rem;
+    }
   }
   .pick-grid {
     list-style: none;

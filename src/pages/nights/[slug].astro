@@ -18,6 +18,7 @@ import {
   themesFor,
   townFor,
   formatDate,
+  cardImage,
   heroImage,
   isoDuration,
   keywordLine,
@@ -65,7 +66,7 @@ const banner = heroImage(episode) ?? "/images/street/street-960.webp";
 const sceneArt: Record<string, string> = {
   "keswick-pencil-works": "/images/stills/keswick-pencil-works-window.webp",
 };
-const scene = sceneArt[episode.slug] ?? banner;
+const scene = cardImage(episode) || sceneArt[episode.slug] || banner;
 /** Mobile banner crops (the banner is a wide strip): keep the warm window and building in frame instead of the river. */
 const bannerFocus: Record<string, string> = {
   "keswick-pencil-works": "30% 58%",
@@ -300,7 +301,7 @@ const themeLine = episode.themes
       title={episode.title}
       url={pageUrl}
       card={ogCard(episode)}
-      thumb={sharePreview(episode)}
+      thumb={cardImage(episode)}
       media={new URL(pinCard(episode), Astro.site).href}
       storyImage={storyCard(episode)}
       pinImage={pinCard(episode)}

@@ -465,13 +465,13 @@ function bindCatalogue() {
   // Quick filter state (length + setting). The older theme buttons and their #rain/#sea/#train links stay in charge of the theme.
   let length = "all";
   let setting = "all";
-  const lengths = new Set(["all", "long", "three", "under2"]);
+  const lengths = new Set(["all", "long", "three", "under2", "short"]);
   const settings = new Set(["all", "rain", "snow", "sea", "train", "inns"]);
 
   const themeFromHash = () => {
     const hash = location.hash.replace("#", "");
     // The quick filter below owns rain, sea, train and snow, so those older links simply preselect its setting.
-    if (quick && (hash === "rain" || hash === "sea" || hash === "train" || hash === "snow")) return "all";
+    if (quick && (hash === "rain" || hash === "sea" || hash === "train" || hash === "snow" || hash === "long" || hash === "shorts")) return "all";
     return hash || "all";
   };
 
@@ -485,6 +485,7 @@ function bindCatalogue() {
     const hash = location.hash.replace("#", "");
     if (hash === "rain" || hash === "sea" || hash === "train" || hash === "snow") setting = hash;
     if (hash === "long") length = "long";
+    if (hash === "shorts") length = "short";
   };
 
   const writeUrl = () => {

@@ -5,6 +5,7 @@ import NightCard from "../components/NightCard.astro";
 import LiteYouTube from "../components/LiteYouTube.astro";
 import ShareBar from "../components/ShareBar.astro";
 import {
+  cardImage,
   episodes,
   heroImage,
   isoDuration,
@@ -217,6 +218,7 @@ if (duration) video.duration = duration;
         <a href="/nights/oxford-bookshop/">Oxford bookshop, 3 hr</a>
         <a href="/guides/long-sleep-story-compilations/">About the long compilations</a>
         <a href="/pick-a-night/">Pick a night by setting and length</a>
+        <a href="/characters/">Meet the people behind the lamps</a>
       </p>
     </section>
 
@@ -250,7 +252,7 @@ if (duration) video.duration = duration;
       title={tonight.title}
       url={shareUrl}
       card={ogCard(tonight)}
-      thumb={sharePreview(tonight)}
+      thumb={cardImage(tonight)}
       media={new URL(pinCard(tonight), Astro.site).href}
       storyImage={storyCard(tonight)}
       pinImage={pinCard(tonight)}

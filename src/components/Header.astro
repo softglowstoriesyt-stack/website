@@ -5,7 +5,8 @@ const path = Astro.url.pathname;
 const items = [
   { href: "/", label: "Tonight" },
   { href: "/nights/", label: "Nights" },
-  { href: "/start/", label: "Start here" },
+  { href: "/pick-a-night/", label: "Pick a night" },
+  { href: "/characters/", label: "Characters" },
   { href: "/guides/", label: "Guides" },
   { href: "/notes/", label: "Notes" },
   { href: "/about/", label: "About" },
@@ -22,6 +23,15 @@ function current(href: string) {
     <BrandMark />
     <span class="brand-name">Soft Glow Stories</span>
   </a>
+  <nav class="nav" aria-label="Primary">
+    {
+      items.map((item) => (
+        <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
   <div class="header-tools">
     <button class="lights icon-btn" type="button" data-lights aria-pressed="false" aria-label="Lights down">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -40,15 +50,4 @@ function current(href: string) {
       <span class="rain-hint">Soft rain while you read</span>
     </span>
   </div>
-  <nav class="nav" aria-label="Primary">
-    {
-      items.map((item) => (
-        <>
-        <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
-          {item.label}
-        </a>
-        </>
-      ))
-    }
-  </nav>
 </header>

@@ -10,13 +10,15 @@ const themes = episode.themes.join(" ");
 // Quick filter on /nights/: length bucket and setting, read from the night's own kind, length and themes.
 const seconds = episode.durationSeconds ?? 0;
 const lengthBucket =
-  episode.kind === "compilation"
-    ? "long"
-    : episode.kind === "short" || (seconds > 0 && seconds < 7200)
-      ? "under2"
-      : seconds >= 10500 && seconds < 12600
-        ? "three"
-        : "mid";
+  episode.kind === "short"
+    ? "short"
+    : episode.kind === "compilation"
+      ? "long"
+      : seconds > 0 && seconds < 7200
+        ? "under2"
+        : seconds >= 10500 && seconds < 12600
+          ? "three"
+          : "mid";
 const haystack = `${episode.title} ${episode.slug} ${episode.summary ?? ""}`;
 const settings = [
   episode.themes.includes("rain") ? "rain" : "",
@@ -41,8 +43,8 @@ const settings = [
       <img
         src={cardImage(episode)}
         alt={imageAlt(episode)}
-        width="480"
-        height="360"
+        width="960"
+        height="540"
         loading="lazy"
         decoding="async"
       />
