@@ -32,7 +32,7 @@ const still = heroImage(tonight) || youtubeThumb(tonight);
 const tonightPoster = tonight.slug === "keswick-pencil-works" ? "/images/stills/keswick-pencil-works-window.webp" : still;
 
 const description = "Rainy Victorian sleep stories in British towns: coaching inns, bookshops, bakehouses and lighthouses, in one soft British voice, with rain at the windows.";
-const brandTitle = "Soft Glow Stories | Cosy Rainy Sleep Stories";
+const brandTitle = "Soft Glow Stories | Rainy Victorian Sleep Stories";
 const image = youtubeThumb(tonight);
 const chooser = episodes
   .filter((episode) => (episode.kind === "night" || episode.kind === "compilation") && episode.public !== false)
@@ -61,7 +61,7 @@ const organization = {
   "@type": "Organization",
   name: "Soft Glow Stories",
   url: "https://softglowstories.com/",
-  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon, siteLinks.tiktok, siteLinks.instagram, siteLinks.pinterest].filter(Boolean),
+  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon, siteLinks.pocketCasts, siteLinks.castbox, siteLinks.podchaser, siteLinks.goodpods, siteLinks.tiktok, siteLinks.instagram, siteLinks.pinterest].filter(Boolean),
 };
 
 const podcast = {
@@ -69,13 +69,13 @@ const podcast = {
   "@type": "PodcastSeries",
   name: "Soft Glow Stories",
   alternateName: "Soft Glow Stories: Rainy Victorian Sleep Stories",
-  description: "Rainy Victorian sleep stories. One soft British voice, and no music. Press play, lights down.",
+  description: "Rainy Victorian sleep stories in a soft British accent, set in real British places, with rain at the windows. AI-narrated by Arthur Keel. Press play, lights down.",
   url: "https://softglowstories.com/",
   inLanguage: "en-GB",
   webFeed: siteLinks.rss,
   image: "https://softglowstories.com/images/og-home.jpg",
   author: { "@type": "Organization", name: "Soft Glow Stories" },
-  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon],
+  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon, siteLinks.pocketCasts, siteLinks.castbox, siteLinks.podchaser, siteLinks.goodpods],
 };
 
 const video: Record<string, unknown> = {
