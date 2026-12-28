@@ -179,6 +179,70 @@ const readMinutes = (guide: Guide) => {
   return Math.max(1, Math.round(words / 180));
 };
 
+
+// Index-only summaries: individual guide pages keep their own search descriptions.
+const cardSummaries: Record<string, string> = {
+  "rain-sounds-for-sleep": "Set a comfortable volume, dim the screen and choose when the audio stops after the narration ends.",
+  "calm-bedtime-stories": "Read a few unhurried pages in dim light, then close your eyes and continue listening.",
+  "wind-down": "Follow five simple steps, from lowering the lamps to putting your phone face down before bed.",
+  "library-and-bookshop-sleep-stories": "Choose among six quiet rooms after closing, from Exeter to the chained library at Wimborne.",
+  "sleep-stories-without-music": "Learn what each recording contains and how to check for a soundtrack before you press play.",
+  "a-sleep-story": "Give your attention to one ordinary room, with no need to stay awake for the ending.",
+  "rain-sounds": "Discover how an even background masks sudden noises, and decide how quietly and how long to play it.",
+  "rain-sounds-with-or-without-thunder": "Compare an even downpour with distant rumbles to find what suits light sleep or a love of storms.",
+  "why-rain-sounds-seem-to-restart": "Recognise audible joins between loops and repeating drips, and choose a recording that flows smoothly.",
+  "sudden-loud-moments-in-a-sleep-story": "Find out where changes in volume come from and how to keep the audio even until morning.",
+  "sleep-stories-with-a-british-voice": "Learn about Arthur Keel, the AI voice that reads every night, and what happens as the narration fades.",
+  "stories-to-listen-to-while-falling-asleep": "Choose a recording with no plot to follow, and set it up so you can put the book down.",
+  "lighthouse-and-harbour-sleep-stories": "Visit six coastal rooms, including the Dundee and Whitby towers and a cabin at anchor off Plymouth.",
+  "coaching-inn-and-tavern-sleep-stories": "Stay after closing in York, Ripon, Cambridge, Chester or Haworth while the last lamps are trimmed.",
+  "night-train-sleep-stories": "Settle into a sorting carriage or post office at Berwick, Bath or Edinburgh, with a choice of lengths.",
+  "fireside-and-hearth-sleep-stories": "Pick a peat fire, kitchen range, bakehouse oven or schoolroom stove to keep you company.",
+  "victorian-workshop-and-craft-sleep-stories": "See how pencils, clocks, bound books, gloves and candles fill the end of a working day.",
+  "tea-room-sleep-stories": "Compare two rooms after the last customer leaves, one beside a bow window in Rye and one in Harrogate.",
+  "bakehouse-sleep-stories": "Spend the evening beside warm ovens in Durham at Christmas or above the harbour in Scarborough.",
+  "night-watch-sleep-stories": "Join the rounds among silent Leeds looms or sit by a warm kettle near Bristol's Floating Harbour.",
+  "historical-sleep-stories": "See which details come from real towns of the 1870s to 1890s and which people and events are imagined.",
+  "village-sleep-stories": "Compare evenings in the Dales with small river towns, and decide between the countryside and a larger town.",
+  "christmas-sleep-stories": "Choose one of five December evenings in the 1880s, or play them together as a single eight-hour recording.",
+  "snowy-sleep-stories": "Find the Haworth inn where the roads are blocked, followed by other warm rooms for a winter evening.",
+  "uk-sleep-stories-by-region": "Browse every night in one place, arranged from Scotland to the south coast, and pick somewhere to visit.",
+  "scottish-and-northern-sleep-stories": "Travel from Edinburgh and Dundee through the Lakes to the Yorkshire Dales and the North Sea coast.",
+  "lake-district-sleep-stories": "Choose between a pencil works by the River Greta and a cottage parlour with the peat fire kept in.",
+  "yorkshire-sleep-stories": "Explore eight evenings across coaching towns, Wensleydale dairies, mills, a spa town and two harbours.",
+  "cathedral-and-minster-town-sleep-stories": "Visit a choir vestry after evensong and the libraries, shops and kitchens near old church closes.",
+  "midlands-and-lincolnshire-sleep-stories": "Choose between winding clocks on Steep Hill and a limestone schoolhouse on the first evening of the holidays.",
+  "east-anglia-sleep-stories": "Step into a bookbinder's workshop or the Red Boar tavern, then follow three smaller towns by the water.",
+  "southern-england-sleep-stories": "Explore nine evenings across university towns, cathedral closes, a mail carriage and south-west harbours.",
+  "sleep-stories-for-falling-asleep": "See what makes a recording easy to drift off to and what you hear once the narration fades.",
+  "sleep-stories-for-a-busy-mind": "Rest your thoughts on small tasks at a clockmaker's bench, in a library or in a closed tea room.",
+  "sleep-stories-for-waking-in-the-night": "Find gentle steps for the small hours that keep the room dim and leave the clock unchecked.",
+  "sleep-stories-for-shift-workers": "Make a bright daytime room feel like evening and keep a familiar routine when your hours change.",
+  "sleep-story-or-audiobook": "Compare recordings built around a plot with ones you can leave midway, and see how to use either at bedtime.",
+  "sleep-story-or-sleep-meditation": "Compare guided attention to breathing with an imagined room, and learn how to combine the two.",
+  "dark-screen-sleep-stories": "Use Lights down on this site to dim the page, and choose a long recording that needs no watching.",
+  "how-to-use-a-sleep-timer": "Follow the steps for YouTube, Spotify, iPhone, Android and this site to stop playback when you choose.",
+  "sleep-stories-on-a-tv": "Lower the brightness, choose a darker picture mode and avoid bright menus before you lie down.",
+  "stop-youtube-autoplay-after-a-sleep-story": "Switch off the next suggested video on your phone, computer or television before the current one ends.",
+  "free-sleep-stories-on-youtube-and-spotify": "Find every episode, playlist and compilation, and see which days new recordings are published.",
+  "sleep-stories-on-apple-podcasts": "Follow the show, save an episode for offline listening and play it with your phone locked.",
+  "sleep-stories-on-amazon-music": "Play an episode on your phone or through Alexa, and set it to pause automatically.",
+  "shorter-sleep-stories": "Compare six recordings lasting 1 hour 30 minutes to 1 hour 55 minutes, starting with Stamford and Ripon.",
+  "three-hour-sleep-stories": "Spend one continuous evening at a coaching inn, a bookshop counter or a mail-sorting carriage.",
+  "long-sleep-story-compilations": "Compare three collections of full stories and a nine-hour recording of rain alone, each lasting until morning.",
+};
+const summary = (guide: Guide) => cardSummaries[guide.slug] ?? guide.description;
+const searchText = (guide: Guide, category: string) =>
+  [guide.title, summary(guide), guide.description, category, ...guide.paragraphs.filter((text) => text.startsWith("## ")).map((text) => text.slice(3))]
+    .join(" ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+
+const filters = [
+  { id: "all", label: "All", count: guides.length },
+  { id: "start-here", label: "Start here", count: featured.length },
+  ...categories.map((category) => ({ id: category.id, label: category.short, count: category.items.length })),
+];
+
 const ordered = [...featured.map((item) => item.guide), ...categories.flatMap((category) => category.items.map((item) => item.guide))];
 const collection = {
   "@context": "https://schema.org",
@@ -208,16 +272,59 @@ const collection = {
     <h1>Guides</h1>
     <p class="lede">Quiet reading for the evening: where to begin, how long to listen, and which rainy room suits tonight. Then a night, if you want one.</p>
 
-    <nav class="gi-nav" aria-label="Guide themes">
-      <ul>
-        <li><a href="#start-here">Start here <span>{featured.length}</span></a></li>
-        {categories.map((category) => (
-          <li><a href={`#${category.id}`}>{category.short} <span>{category.items.length}</span></a></li>
-        ))}
-      </ul>
-    </nav>
+    <div class="gi-filter" id="guides-filters" data-guide-filter>
+      <div class="gi-enhanced">
+        <div class="gi-tools">
+          <div class="gi-search" role="search" aria-label="Guides">
+            <label class="gi-sr" for="guides-search">Filter guides by keyword</label>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+            <input
+              id="guides-search"
+              type="search"
+              placeholder="Filter guides…"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              aria-controls="guides-results"
+              maxlength="120"
+            />
+          </div>
+          <div class="gi-status">
+            <p id="guides-count" role="status" aria-live="polite" aria-atomic="true">Showing {ordered.length} of {ordered.length} guides</p>
+            <button type="button" class="gi-reset" data-guide-reset disabled>Show all</button>
+          </div>
+        </div>
+        <div class="gi-nav" role="group" aria-label="Filter guides by theme">
+          <ul>
+            {filters.map((filter) => (
+              <li>
+                <button
+                  type="button"
+                  class="gi-pill"
+                  data-filter={filter.id}
+                  aria-pressed={filter.id === "all" ? "true" : "false"}
+                  aria-controls="guides-results"
+                >{filter.label} <span>({filter.count})</span></button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <nav class="gi-nav gi-fallback" aria-label="Guide themes">
+        <ul>
+          <li><a class="gi-pill" href="#start-here">Start here <span>({featured.length})</span></a></li>
+          {categories.map((category) => (
+            <li><a class="gi-pill" href={`#${category.id}`}>{category.short} <span>({category.items.length})</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
 
-    <section class="gi-section gi-start" id="start-here" aria-labelledby="start-here-title">
+    <div id="guides-results">
+    <section class="gi-section gi-start" id="start-here" aria-labelledby="start-here-title" data-guide-section="start-here">
       <div class="gi-heading">
         <div>
           <h2 id="start-here-title">Start here</h2>
@@ -226,7 +333,7 @@ const collection = {
       </div>
       <ul class="gi-featured">
         {featured.map((item, i) => (
-          <li class="gi-card gi-feature">
+          <li class="gi-card gi-feature" data-guide-card data-search={searchText(item.guide, "Start here " + item.label)}>
             <span class="gi-thumb">
               <img
                 src={item.image}
@@ -241,7 +348,7 @@ const collection = {
             <div class="gi-copy">
               <p class="gi-meta"><span class="gi-topic">{item.label}</span> · {readMinutes(item.guide)} min read</p>
               <h3><a href={`/guides/${item.guide.slug}/`}>{item.guide.title}</a></h3>
-              <p class="gi-excerpt">{item.guide.description}</p>
+              <p class="gi-excerpt">{summary(item.guide)}</p>
             </div>
           </li>
         ))}
@@ -249,17 +356,17 @@ const collection = {
     </section>
 
     {categories.map((category) => (
-      <section class="gi-section" id={category.id} aria-labelledby={`${category.id}-title`}>
+      <section class="gi-section" id={category.id} data-guide-section={category.id} aria-labelledby={`${category.id}-title`}>
         <div class="gi-heading">
           <div>
             <h2 id={`${category.id}-title`}>{category.title}</h2>
             <p>{category.intro}</p>
           </div>
-          <p class="gi-count">{category.items.length} guides</p>
+          <p class="gi-count" data-section-count>{category.items.length} guides</p>
         </div>
         <ul class="gi-list">
           {category.items.map(({ guide, image }) => (
-            <li class:list={["gi-card", "gi-entry", { "gi-no-image": !image }]}>
+            <li class:list={["gi-card", "gi-entry", { "gi-no-image": !image }]} data-guide-card data-search={searchText(guide, category.title)}>
               {image && (
                 <span class="gi-thumb">
                   <img src={image} alt="" width="800" height="450" loading="lazy" decoding="async" />
@@ -268,20 +375,143 @@ const collection = {
               <div class="gi-copy">
                 <p class="gi-meta">{readMinutes(guide)} min read</p>
                 <h3><a href={`/guides/${guide.slug}/`}>{guide.title}</a></h3>
-                <p class="gi-excerpt">{guide.description}</p>
+                <p class="gi-excerpt">{summary(guide)}</p>
               </div>
             </li>
           ))}
         </ul>
-        <p class="gi-back"><a href="#guides-top"><span aria-hidden="true">↑</span> Back to all themes</a></p>
+        <p class="gi-back"><a href="#guides-filters"><span aria-hidden="true">↑</span> Back to filters</a></p>
       </section>
     ))}
+
+      <div class="gi-empty" id="guides-empty" hidden>
+        <h2>No matching guides</h2>
+        <p>Try a shorter word, such as “rain”, “York” or “timer”, or choose another theme.</p>
+        <button type="button" class="gi-pill" data-guide-reset>Show all</button>
+      </div>
+    </div>
 
     <p class="gi-foot">
       Ready to listen? Browse <a href="/nights/">all nights</a>, or find shorter reading on <a href="/notes/">Sleep notes</a>.
     </p>
   </div>
 </Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".guides-index");
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+    const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-guide-section]"));
+    const input = root.querySelector<HTMLInputElement>("#guides-search");
+    const count = root.querySelector<HTMLElement>("#guides-count");
+    const empty = root.querySelector<HTMLElement>("#guides-empty");
+    const resets = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-guide-reset]"));
+    const toolbarReset = root.querySelector<HTMLButtonElement>(".gi-status [data-guide-reset]");
+
+    if (input && count && empty && toolbarReset) {
+      const normalize = (value: string) =>
+        value
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/['’]/g, "")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+
+      const index = sections.map((section) => ({
+        section,
+        count: section.querySelector<HTMLElement>("[data-section-count]"),
+        cards: Array.from(section.querySelectorAll<HTMLElement>("[data-guide-card]")).map((card) => ({
+          card,
+          text: normalize(card.dataset.search ?? card.textContent ?? ""),
+        })),
+      }));
+      const total = index.reduce((sum, section) => sum + section.cards.length, 0);
+      let active = "all";
+
+      const matches = (text: string, term: string) => {
+        if (text.includes(term)) return true;
+        // Accept simple plurals, such as "bookshops", when the guide uses the singular.
+        if (term.length > 4 && term.endsWith("ies")) return text.includes(term.slice(0, -3) + "y");
+        if (term.length > 3 && term.endsWith("s") && !term.endsWith("ss")) return text.includes(term.slice(0, -1));
+        return false;
+      };
+
+      const apply = () => {
+        const query = normalize(input.value);
+        const terms = query ? query.split(" ") : [];
+        let visible = 0;
+        for (const item of index) {
+          let shown = 0;
+          const inCategory = active === "all" || item.section.dataset.guideSection === active;
+          for (const entry of item.cards) {
+            const show = inCategory && terms.every((term) => matches(entry.text, term));
+            entry.card.hidden = !show;
+            if (show) shown += 1;
+          }
+          item.section.hidden = shown === 0;
+          if (item.count) item.count.textContent = shown + (shown === 1 ? " guide" : " guides");
+          visible += shown;
+        }
+        for (const button of buttons) {
+          button.setAttribute("aria-pressed", String(button.dataset.filter === active));
+        }
+        const message = "Showing " + visible + " of " + total + " guides";
+        if (count.textContent !== message) count.textContent = message;
+        empty.hidden = visible !== 0;
+        toolbarReset.disabled = active === "all" && input.value.length === 0;
+      };
+
+      const reset = (focus: "search" | "button" = "button") => {
+        active = "all";
+        input.value = "";
+        apply();
+        if (focus === "search") input.focus({ preventScroll: true });
+        else buttons.find((button) => button.dataset.filter === "all")?.focus({ preventScroll: true });
+      };
+
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          active = button.dataset.filter ?? "all";
+          apply();
+        });
+      }
+      input.addEventListener("input", apply);
+      input.addEventListener("search", apply);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && input.value) {
+          event.preventDefault();
+          input.value = "";
+          apply();
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          input.blur();
+        }
+      });
+      for (const button of resets) {
+        button.addEventListener("click", () => {
+          reset(button === toolbarReset ? "button" : "search");
+          if (button !== toolbarReset) {
+            root.querySelector("#guides-filters")?.scrollIntoView({ block: "start" });
+          }
+        });
+      }
+
+      // Preserve direct links to the original themed sections.
+      window.addEventListener("hashchange", () => {
+        const target = sections.find((section) => "#" + section.id === window.location.hash);
+        if (target && target.hidden) {
+          active = "all";
+          input.value = "";
+          apply();
+          target.scrollIntoView({ block: "start" });
+        }
+      });
+      window.addEventListener("pageshow", apply);
+      apply();
+    }
+  }
+</script>
 
 <style>
   :global(body:has(.guides-index) .site-header) {
@@ -310,8 +540,11 @@ const collection = {
     min-width: 0;
     max-width: 100%;
   }
-  .gi-nav a {
+  .gi-nav .gi-pill,
+  .gi-empty .gi-pill {
     display: inline-flex;
+    font-family: inherit;
+    cursor: pointer;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
@@ -328,13 +561,13 @@ const collection = {
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease;
   }
-  .gi-nav a span {
+  .gi-nav .gi-pill span {
     color: var(--gold);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
   }
-  .gi-nav a:hover,
-  .gi-nav a:focus-visible {
+  .gi-nav .gi-pill:hover,
+  .gi-nav .gi-pill:focus-visible {
     border-color: var(--gold-line);
     color: var(--gold);
   }
@@ -545,7 +778,7 @@ const collection = {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.45rem;
     }
-    .gi-nav a {
+    .gi-nav .gi-pill {
       display: flex;
       width: 100%;
       height: 100%;
@@ -609,19 +842,246 @@ const collection = {
     }
   }
   @media (max-width: 359px) {
-    .gi-nav a {
+    .gi-nav .gi-pill {
       padding-inline: 0.35rem;
       font-size: 0.8rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gi-nav a,
+    .gi-nav .gi-pill,
     .guides-index .gi-card,
     .gi-thumb img {
       transition: none;
     }
     .gi-card:hover .gi-thumb img {
       transform: none;
+    }
+  }
+
+  .guides-index [hidden] {
+    display: none !important;
+  }
+  .gi-filter {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: rgba(14, 22, 38, 0.38);
+    scroll-margin-top: 5.5rem;
+  }
+  .gi-nav {
+    margin: 0;
+  }
+  .gi-fallback {
+    display: none;
+  }
+  :global(html:not(.js)) .gi-enhanced {
+    display: none;
+  }
+  :global(html:not(.js)) .gi-fallback {
+    display: block;
+  }
+  .gi-nav .gi-pill {
+    gap: 0.3rem;
+    padding-inline: 0.8rem;
+    transition: border-color 0.2s ease;
+  }
+  .gi-nav .gi-pill[aria-pressed="true"],
+  .gi-nav .gi-pill[aria-pressed="true"]:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--gold-ink);
+  }
+  .gi-nav .gi-pill[aria-pressed="true"] span {
+    color: var(--gold-ink);
+  }
+  .gi-filter button:focus-visible,
+  .gi-empty button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .gi-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 0.8rem;
+  }
+  .gi-search {
+    position: relative;
+    flex: 1 1 24rem;
+    min-width: 0;
+  }
+  .gi-search svg {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .gi-search input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.5rem 0.85rem 0.5rem 2.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    background: rgba(14, 22, 38, 0.8);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .gi-search input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .gi-search input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-color: var(--gold);
+  }
+  .gi-status {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .guides-index .gi-status p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  .gi-reset {
+    flex: none;
+    min-height: 44px;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--gold-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gold);
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .gi-reset:hover:not(:disabled) {
+    background: rgba(228, 184, 106, 0.12);
+  }
+  .gi-reset:disabled {
+    border-color: var(--line);
+    color: var(--muted);
+    opacity: 0.55;
+    cursor: default;
+  }
+  .gi-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .gi-empty {
+    margin-top: 1.5rem;
+    padding: 2rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: rgba(14, 22, 38, 0.62);
+    text-align: center;
+  }
+  .guides-index .gi-empty h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.6rem;
+  }
+  .guides-index .gi-empty p {
+    margin: 0 0 1.2rem;
+    color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    .guides-index > .lede {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+    }
+    .guides-index > .crumbs {
+      margin-top: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .guides-index > .eyebrow {
+      display: none;
+    }
+    .gi-filter {
+      margin-top: 1rem;
+      padding: 0.65rem;
+      scroll-margin-top: 10.5rem;
+    }
+    .gi-enhanced {
+      display: flex;
+      flex-direction: column;
+    }
+    .gi-tools {
+      display: contents;
+    }
+    .gi-search {
+      flex: none;
+      width: 100%;
+      margin-bottom: 0.65rem;
+    }
+    .gi-status {
+      order: 1;
+      justify-content: space-between;
+      margin-top: 0.35rem;
+    }
+    .guides-index .gi-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .guides-index .gi-nav li {
+      flex: 1 1 auto;
+    }
+    .gi-nav .gi-pill {
+      padding-inline: 0.55rem;
+      gap: 0.25rem;
+    }
+    .guides-index .gi-section:first-of-type {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+    }
+  }
+  @media (min-width: 641px) and (max-width: 1080px) {
+    .gi-filter {
+      scroll-margin-top: 10.5rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .gi-filter {
+      padding: 0.5rem;
+    }
+    .gi-nav .gi-pill {
+      padding-inline: 0.4rem;
+    }
+    .gi-status {
+      gap: 0.4rem;
+    }
+    .guides-index .gi-status p {
+      font-size: 0.82rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gi-thumb img {
+      transition: none;
     }
   }
 </style>
