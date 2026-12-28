@@ -3278,3 +3278,17 @@ body:not(.page-home) .site-header {
   font-size: 0.95rem;
   line-height: 1.5;
 }
+
+/* Phones: the platform row sits under tonight's title, before the poster, so it is on the first screen even with reduced motion. */
+.tonight-copy-pills {
+  display: none;
+}
+@media (max-width: 720px) {
+  .tonight-copy-pills {
+    display: flex;
+    margin-top: 0.7rem;
+  }
+  .tonight-more > .listen-pills {
+    display: none;
+  }
+}

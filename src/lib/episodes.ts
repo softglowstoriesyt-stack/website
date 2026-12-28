@@ -173,7 +173,7 @@ export function longListenFor(episode: Episode): { href: string; title: string; 
 }
 
 export function keywordLine(episode: Episode): string {
-  if (episode.rainOnly) return `Rain sounds for sleeping · no spoken story · no music · ${spokenLength(episode)}`;
+  if (episode.rainOnly) return `Rain sounds for sleeping · no spoken story · no music · ${spokenLength(episode)}`;
   const withWhat = episode.themes.includes("snow")
     ? "snow"
     : episode.themes.includes("sea")
@@ -181,7 +181,7 @@ export function keywordLine(episode: Episode): string {
       : episode.themes.includes("train")
         ? "a train"
         : "rain";
-  return `Sleep story with ${withWhat} · soft British voice · no music · ${spokenLength(episode)}`;
+  return `Sleep story with ${withWhat} · soft British voice · no music · ${spokenLength(episode)}`;
 }
 
 /** The story name, without the YouTube suffix or a trailing town. */

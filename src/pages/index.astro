@@ -160,6 +160,7 @@ if (duration) video.duration = duration;
         <p class="kicker">Tonight · {kindLabel(tonight)} · {tonight.place}</p>
         <h1>{tonight.title.split("|")[0].trim()}</h1>
         <p class="keyword">{keywordLine(tonight)}</p>
+        <ListenPills class="tonight-copy-pills" youtube={youtubeWatchUrl(tonight.youtubeId)} spotify={spotifyHref(tonight)} />
       </div>
       <div class="tonight-media">
         <div class="still-frame">
