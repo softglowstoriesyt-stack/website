@@ -8,6 +8,8 @@ import { ANALYTICS_PROVIDER, ANALYTICS_TOKEN } from "../config";
 interface Props {
   title: string;
   description: string;
+  /** Optional shorter search-snippet description when the visible description is long. */
+  metaDescription?: string;
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
@@ -23,7 +25,7 @@ interface Props {
   articleModified?: string;
 }
 
-const { title, description, image = "/images/og-home.jpg", imageAlt = "Soft Glow Stories", noindex = false, documentTitle, jsonLd, preloadImage, ogType = "website", articlePublished, articleModified } = Astro.props;
+const { title, description, metaDescription: metaDescriptionProp, image = "/images/og-home.jpg", imageAlt = "Soft Glow Stories", noindex = false, documentTitle, jsonLd, preloadImage, ogType = "website", articlePublished, articleModified } = Astro.props;
 const canonicalPath = Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname;
 const canonical = new URL(canonicalPath, Astro.site);
 const imageUrl = image.startsWith("http") ? image : new URL(image, Astro.site).href;
@@ -33,7 +35,7 @@ const noteStill = imageUrl.includes("/images/notes/");
 const imageWidth = youtubeStill ? "1280" : cardStill ? "800" : "1200";
 const imageHeight = youtubeStill ? "720" : cardStill ? "450" : noteStill ? "675" : "630";
 const fullTitle = documentTitle ?? (title === "Soft Glow Stories" ? "Soft Glow Stories · Rainy Victorian sleep stories" : `${title} · Soft Glow Stories`);
-const metaDescription = description.trim() || "Rainy Victorian sleep stories. One soft British voice, and no music.";
+const metaDescription = (metaDescriptionProp ?? description).trim() || "Rainy Victorian sleep stories. One soft British voice, and no music.";
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 const analyticsProvider = ANALYTICS_PROVIDER;
 const analyticsToken = ANALYTICS_TOKEN.trim();

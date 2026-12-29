@@ -120,6 +120,7 @@ const lengths: { id: "any" | "short" | "mid" | "long"; label: string }[] = [
 
 const pageUrl = new URL("/pick-a-night/", Astro.site).href;
 const title = "Pick a Night: Choose a Rainy Victorian Sleep Story";
+const documentTitle = "Pick a Night: A Rainy Victorian Sleep Story";
 const description =
   "Pick a night by setting and length: night trains, bookshops and libraries, lighthouses and harbours, coaching inns and tea rooms, or rain only, from about an hour to eight hours and more.";
 
@@ -158,7 +159,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} documentTitle={`${title} · Soft Glow Stories`} description={description} jsonLd={jsonLd}>
+<Base title={title} documentTitle={documentTitle} description={description} metaDescription="Choose a rainy Victorian sleep story by setting and length: night trains, bookshops, lighthouses, coaching inns, tea rooms or rain only, from one hour to eight." jsonLd={jsonLd}>
   <div class="wrap" data-pick>
     <header class="page-intro pick-intro">
       <p class="crumbs"><a href="/">Tonight</a> / <a href="/nights/">All nights</a> / Pick a night</p>

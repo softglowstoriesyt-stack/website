@@ -37,6 +37,10 @@ const description =
   `Rainy Victorian sleep stories set in ${town.name}${info ? `, ${info.county}` : ""}: ` +
   allTownNights.length + (allTownNights.length === 1 ? " calm night" : " calm nights") +
   (titles ? `, including ${titles}` : "") + ". One soft British voice, steady rain, no music.";
+const metaDescription =
+  `Rainy Victorian sleep stories set in ${town.name}${info ? `, ${info.county}` : ""}: ` +
+  allTownNights.length + (allTownNights.length === 1 ? " calm night" : " calm nights") +
+  ". One soft British voice, steady rain, no music.";
 
 const crumbs = {
   "@context": "https://schema.org",
@@ -79,7 +83,7 @@ const itemList = allTownNights.length
 const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
 ---
 
-<Base title={town.name} documentTitle={documentTitle} description={description} jsonLd={jsonLd}>
+<Base title={town.name} documentTitle={documentTitle} description={description} metaDescription={metaDescription} jsonLd={jsonLd}>
   <div class="wrap page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / <a href="/places/">Places</a> / {town.name}</p>
     {info && <p class="eyebrow">{info.county} · {info.region}</p>}
