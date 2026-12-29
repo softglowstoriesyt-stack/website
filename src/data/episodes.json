@@ -1,5 +1,82 @@
 [
   {
+    "youtubeId": "NsfESGL5mxw",
+    "kind": "night",
+    "night": 40,
+    "slug": "devizes-locks",
+    "title": "The Lock-Keeper of Devizes on a Rainy Night | Victorian Sleep Story",
+    "seoTitle": "The Lock-Keeper of Devizes on a Rainy Night | Sleep Story",
+    "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
+    "published": "2026-12-29",
+    "publishedAt": "2026-12-29T02:30:25+02:00",
+    "durationSeconds": 6600,
+    "lengthLabel": "1 h 50 min",
+    "themes": [
+      "rain"
+    ],
+    "place": "Devizes",
+    "year": 1889,
+    "summary": "Rain on the lock cottage at the top of the Caen Hill flight on the Kennet and Avon Canal at Devizes, the last narrowboat gone, one lamp in the cottage window.",
+    "description": "Wiltshire, 1889. Devizes, the Market Cross, the Kennet and Avon, Caen Hill, Foxhangers, John Rennie and the town wharf are real; the lock cottage, George and Martha Giddings, Harry Whatley and the boat Morning Star are invented. This is not any real Devizes house or keeper.\n\nThe last narrowboat seen down the flight, paddles felt home, side ponds lying along the slope, a pie kept warm in the range, oilskins dripping in the porch, a window looking over the dark locks, the Market Cross in the wet town, and a flight left in good order until morning. The voice fades at 01:00:30 and the rain carries on alone to 1:50.",
+    "opening": "Rain on the lock cottage at the top of the Caen Hill flight on the Kennet and Avon Canal at Devizes, the last narrowboat gone, one lamp in the cottage window.\n\nTonight on the Kennet and Avon at Devizes: soft January rain on the Caen Hill flight, the last narrowboat gone down, and a lock-keeper puts the sixteen locks and a small cottage to bed.",
+    "settle": "Devizes, 1889. Soft January rain on the lock cottage above the Caen Hill flight. The last narrowboat gone down. Set the phone face down.",
+    "voiceFadesAt": "01:00:30",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "The Locks at Devizes"
+      },
+      {
+        "at": "07:37",
+        "title": "The Last Boat Has Gone"
+      },
+      {
+        "at": "13:12",
+        "title": "The Flight at Caen Hill"
+      },
+      {
+        "at": "19:46",
+        "title": "The Lock Gates and the Beams"
+      },
+      {
+        "at": "26:23",
+        "title": "The Kettle and the Range"
+      },
+      {
+        "at": "32:59",
+        "title": "The Window over the Flight"
+      },
+      {
+        "at": "38:43",
+        "title": "Oilskins and the Porch"
+      },
+      {
+        "at": "43:43",
+        "title": "Devizes in the Rain"
+      },
+      {
+        "at": "48:43",
+        "title": "The Town Wharf"
+      },
+      {
+        "at": "54:08",
+        "title": "A Flight Gone to Sleep"
+      },
+      {
+        "at": "01:00:30",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n40",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/devizes-locks.webp",
+    "storyOpening": "Rain falls tonight on the lock cottage above the canal in Devizes, January rain on the dark water, and one gold lamp burning in the cottage window.\n\nDevizes is a market town in Wiltshire, set on a rise of chalk and greensand, with a wide market place in the middle of it, and streets that run down from the market towards the old castle mound on one side and towards the canal on the other. It is not a large town, and it has never tried to be. On market days the square fills with carts and stalls and the smell of cheese and wet wool, and the old Market Cross stands in the middle of it, stone and patient, with the rain running off its roof. On an ordinary winter evening the square is nearly empty, and the shops have their shutters up, and the lamps make long, quiet marks on the wet setts, and a person walking home can hear his own boots, and the rain, and not much else.\n\nThe canal reaches the town from the west after a long, slow climb. It is the Kennet and Avon, which runs from the Thames at Reading to the Avon near Bath, eighty-seven miles of water, and for most of those miles it is a gentle, level thing, moving through meadows and cuttings and short tunnels, with a lock here and there where the land asks for one. But at Devizes the land does not ask politely. It rises two hundred and thirty-seven feet in a little more than two miles, and the canal has to rise with it, lock after lock after lock, twenty-nine of them in all, packed into that short distance, so that from the bottom of the hill a person looking up can see the water climbing the slope in a straight, shining staircase, each step a lock, each lock a pair of gates and a chamber of brick, and beside the steep middle stretch the long rectangles of the side ponds, dark and still, holding the water that the flight cannot hold for itself.",
+    "metaDescription": "A rainy night at the locks in Devizes: a Victorian lock-keeper puts the Caen Hill flight to bed, with soft rain on the canal and one lamp in the cottage."
+  },
+  {
     "youtubeId": "ZEDHWszvFeo",
     "kind": "compilation",
     "night": null,
