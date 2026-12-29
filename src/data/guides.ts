@@ -212,8 +212,8 @@ export const guides: Guide[] = [
     ],
     paragraphs: [
       "The best stories to read to fall asleep are quiet ones, with no mystery to solve and no cliffhanger. Read a few pages in dim light, then let the same room carry on as a sleep story while the rain falls at the window.",
-      "## Reading a calm story to fall asleep before you press play",
-      "Stories to read to sleep can be just five quiet minutes before the screen goes face down. On the page, the same rules apply as in audio: short, unhurried sentences, one warm room, and no cliffhanger. Every night page includes its opening pages in quiet type, with a lights-down toggle.",
+      "## Stories to read to fall asleep before you press play",
+      "Stories to read to sleep can be five quiet minutes before the screen goes face down. On the page, the same rules apply as in audio: short, unhurried sentences, one warm room, and no cliffhanger. Every night page includes its opening pages in quiet type, with a lights-down toggle.",
       "Try [the opening of the Wimborne chained library story](/nights/wimborne-chained-library/#story-opening), [the opening of the Ripon coaching inn story](/nights/ripon-coaching-inn/#story-opening) or [the opening of the Rye tea room story](/nights/rye-tea-room/#story-opening). Read until your eyes grow heavy, then press play, and the same soft British voice and the rain at the glass carry on.",
       "## One voice, one room, nothing to follow",
       "A single narrator is easier to settle into than a cast. Look for an even pace, without sudden emphasis or dramatic pauses. On Soft Glow Stories it is always the same soft British voice, familiar from one night to the next.",

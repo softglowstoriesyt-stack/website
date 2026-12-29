@@ -1,5 +1,7 @@
 ---
+import { existsSync } from "node:fs";
 import Base from "../../layouts/Base.astro";
+import lastmod from "../../data/lastmod.json";
 import LiteYouTube from "../../components/LiteYouTube.astro";
 import NightScene from "../../components/NightScene.astro";
 import ListenPills from "../../components/ListenPills.astro";
@@ -65,6 +67,10 @@ const description = episode.metaDescription || episode.summary;
 const publicName = episode.seoTitle || nightDisplayName(episode);
 const pageUrl = new URL(`/nights/${episode.slug}/`, Astro.site).href;
 const thumb = youtubeThumb(episode);
+/** Pinterest Article Rich Pins: share the site's own 1200x630 card when it exists, and fall back to the YouTube thumbnail. */
+const ownCard = ogCard(episode);
+const shareImage = existsSync(new URL(`../../../public${ownCard}`, import.meta.url)) ? ownCard : thumb;
+const nightModified = (lastmod as Record<string, string>)[`/nights/${episode.slug}/`];
 const banner = heroImage(episode) ?? "/images/street/street-960.webp";
 /** Banner and poster art that keeps the warm window in frame (the wide still crops to the river on phones). */
 const sceneArt: Record<string, string> = {
@@ -206,10 +212,13 @@ const themeLine = episode.themes
   title={episode.title}
   documentTitle={documentTitle(episode)}
   description={description}
-  image={thumb}
+  image={shareImage}
   imageAlt={publicName}
   jsonLd={jsonLd}
   noindex={episode.public === false}
+  ogType="article"
+  articlePublished={episode.publishedAt ?? episode.published}
+  articleModified={nightModified}
 >
   <article class="wrap">
     <NightScene image={scene} focus={bannerFocus[episode.slug]} />
@@ -373,6 +382,30 @@ const themeLine = episode.themes
       )
     }
 
+    {
+      episode.slug === "edinburgh-late-letter-window" && (
+        <p class="voice-note">
+          More quiet nights for the same kind of evening:{" "}
+          <a href="/nights/edinburgh-mail-at-berwick/">Christmas Eve on the Edinburgh Mail at Berwick</a>,{" "}
+          <a href="/nights/bath-night-mail/">The Night Mail Sorting Carriage to Bath</a>, and the town's other rooms on{" "}
+          <a href="/places/edinburgh/">Edinburgh nights</a>. For longer listening, see the{" "}
+          <a href="/guides/night-train-sleep-stories/">night train sleep stories</a> and the{" "}
+          <a href="/guides/scottish-and-northern-sleep-stories/">Scottish and northern sleep stories</a>.
+        </p>
+      )
+    }
+    {
+      episode.slug === "durham-bakehouse" && (
+        <p class="voice-note">
+          More warm rooms for a winter night:{" "}
+          <a href="/nights/scarborough-bakehouse/">The Scarborough Baker Who Kept the Oven Warm on a Wet Night</a>,{" "}
+          <a href="/nights/victorian-christmas-nights/">Victorian Christmas Sleep Stories</a>, and the town's other rooms on{" "}
+          <a href="/places/durham/">Durham nights</a>. For more on these rooms, see the{" "}
+          <a href="/guides/bakehouse-sleep-stories/">bakehouse sleep stories</a> and the{" "}
+          <a href="/guides/christmas-sleep-stories/">Christmas sleep stories</a>.
+        </p>
+      )
+    }
     {
       episode.chapters.length > 0 && (
         <section class="prose">

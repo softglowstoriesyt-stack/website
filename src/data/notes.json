@@ -15,6 +15,9 @@
       "The stories are written for a room that is already dim. A small lamp, or none at all, is enough. On this website, Lights down in the header dims the page itself if the room is dark and the screen is the brightest thing in it.",
       "## When the voice fades",
       "On most nights the voice fades a little after an hour, sometimes a little later, and on a few of the shorter recent nights it fades earlier, at around three quarters of an hour. The time is written on each night's page. After that the rain keeps going, at the same level, until the end of the recording. If you want silence once the voice has gone, set a sleep timer for about ninety minutes. If you want the rain to carry on, leave it. Both are fine.",
+      "## If you wake in the night",
+      "Some people wake after an hour or two, when the story has long finished. If the rain is still playing, there is nothing to do: leave it, and let it be the sound you fall back into. If the sound has stopped and the room feels too quiet, a long compilation is the gentlest choice, because it does not begin with a new voice straight away. [Rainy Victorian Rooms](/nights/rainy-victorian-rooms/) joins several quiet rooms and runs for 8 hours 22 minutes.",
+      "There is no need to find the place where you stopped listening. These stories have no plot, so nothing is lost by missing a part, and starting again from the beginning is just as restful.",
       "Listen only when it is safe to fall asleep. Not while you are driving, and not while you are meant to be watching anything else.",
       "New long nights are published on Monday and Friday, with a long compilation every Sunday. Press play, lights down."
     ],
@@ -36,7 +39,7 @@
     "imageAlt": "A small brass oil lamp glowing on a dark oak bedside table beside a leaded-glass window, with steady rain on the dark glass outside.",
     "imageCaption": "A bedside oil lamp, and rain on the leaded glass outside.",
     "listen": "lending-library",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   {
     "slug": "why-there-is-no-music",
@@ -53,7 +56,10 @@
       "A story with music underneath often uses it to tell you how to feel: a swell for a tender moment, a hush before something happens. These nights have no plot to follow, so there is nothing for music to underline. The voice describes small, ordinary work being finished for the day, such as a ledger closed, a stove banked or a lamp turned down, and the rain stays level behind it. Without music, there is no cue that something is about to change.",
       "## The voice, and then the rain",
       "On most nights the voice fades gently a little after an hour, and on a few of the shorter recent nights at around three quarters of an hour. The exact time is written on each night's page. The fade is slow, so the end of the story is not a sudden stop. What remains is the rain, alone and unchanged, until the recording ends. If music had been playing, it would have had to end too, and an ending is a change.",
-      "If you would like to hear how it sounds, any night on [All nights](/nights/) will do. For nights when you want no voice at all, [Rain on an Exeter Bookshop Window](/nights/exeter-bookshop-rain/) is nine hours of rain only, with no music there either."
+      "If you would like to hear how it sounds, any night on [All nights](/nights/) will do. For nights when you want no voice at all, [Rain on an Exeter Bookshop Window](/nights/exeter-bookshop-rain/) is nine hours of rain only, with no music there either.",
+      "## What the rain does instead",
+      "Without music, the rain takes on the small job that music usually does: it fills the quiet between sentences. It is there under the first words and still there after the last, so the voice never starts or stops against silence. Because the rain does not change, the ear learns it quickly and then lets it go, which is what a bedtime sound should do.",
+      "The same choice shapes the endings. When the voice fades, there is no final chord and no closing theme, only the rain continuing at the level it has kept all along. For anyone who finds that music keeps the mind a little too alert at night, this is the reason these rooms are left with just the voice and the weather."
     ],
     "related": [
       {
@@ -73,7 +79,7 @@
     "imageAlt": "A hushed Victorian study at night: an open blank journal on a wooden desk under a warm shaded oil lamp, beside a window with rain falling outside.",
     "imageCaption": "A quiet study corner, an open journal and one shaded lamp.",
     "listen": "keswick-pencil-works",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   {
     "slug": "rain-against-the-windowpane",
@@ -91,7 +97,10 @@
       "Rain can be recorded in a way that sounds sharp, with a hiss on top that draws attention to itself. The rain in these nights is kept soft, so that it sits under the voice without competing with it. The voice itself is kept slow and even, with no raised lines, so the two sounds stay close together in level from start to finish.",
       "## The same level at the bedside",
       "Each night is finished to a consistent loudness, so that moving from one room to another, or from a single night into a long compilation, does not bring a jump in volume. That is why a compilation such as [Dark Screen Rainy Sleep Stories](/nights/dark-screen-rainy-nights/) can join four rooms, from Winchester to a ship's cabin off Plymouth, and still sound like one unbroken night.",
-      "When the voice fades, the rain does not change. It carries on at the same level until the end of the recording, which is the point: by then there should be nothing left to notice."
+      "When the voice fades, the rain does not change. It carries on at the same level until the end of the recording, which is the point: by then there should be nothing left to notice.",
+      "## Rain on glass, slate and stone",
+      "Rain sounds different depending on what it falls on. On a windowpane it is a soft, close patter. On slate roofs and stone sills it is a little duller and rounder, and in a lane or a yard it becomes a quiet trickle along the gutters. In these nights the rain is heard through the window of the room, so those small differences stay blended and gentle rather than sharp.",
+      "A few nights have snow instead of rain, such as [the snowed-in inn in Haworth](/nights/haworth-snowed-in/). Snow is quieter still: it softens the town outside, and the room inside stays warm by the fire. Whether it is rain or snow, the weather stays outside, and the room stays dry."
     ],
     "related": [
       {
@@ -111,7 +120,7 @@
     "imageAlt": "A dark leaded-glass window streaked with night rain, seen from inside, with a small oil lamp glowing on the dry wooden sill.",
     "imageCaption": "Rain on leaded glass, seen from the dry side of the window.",
     "listen": "plymouth-cabin",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   {
     "slug": "how-a-victorian-night-is-written",
@@ -129,6 +138,9 @@
       "The story follows the order of closing up. The last customer or reader leaves. Shutters are drawn, a stove is banked, cups are washed, a ledger is ruled off, and a lamp is carried upstairs. Because the order is familiar and unhurried, there is nothing to keep track of. Oil lamps, coals, linen, bread dough and rain on the roof give the senses something plain to rest on.",
       "## No cliffhangers",
       "Nothing goes wrong. There is no danger, no surprise and no question left open at the end. The voice simply slows, the work is done, and the room is left ready for morning. Then the voice fades, and the rain carries on.",
+      "## Slow sentences, and room to breathe",
+      "The sentences are written to be heard, not skimmed. They are often long, but they move in a steady rhythm, listing small things one after another: the rain on the roof, the lamp on the sill, the cups on the shelf. A listener does not need to hold the beginning of a sentence in mind to understand the end, so attention can loosen without any worry of losing the thread.",
+      "The opening of each night is printed on its page, under The story opening, so anyone who prefers to read before sleep can see how the sentences look on the page. The same calm pace carries on in the voice.",
       "The people behind the lamps are gathered on [the characters page](/characters/), and what is real in each town is explained on [About](/about/)."
     ],
     "related": [
@@ -149,7 +161,7 @@
     "imageAlt": "A Victorian wooden desk under a warm oil lamp, with an old folded map, a brass pocket watch and a stoneware teacup, and a rainy window behind.",
     "imageCaption": "A lamp, an old map, a pocket watch and a cup of tea.",
     "listen": "wimborne-chained-library",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   {
     "slug": "the-dark-screen-and-the-timer",
@@ -167,6 +179,9 @@
       "Set the volume before you lie down, low enough that the voice sits beside the rain. A small speaker across the room is kinder than earbuds if you turn over in the night. If you share a room, a low volume keeps the rain with you and not with anyone else.",
       "## A timer, or the rain all night",
       "On this website the timer beside the player offers 30, 60 or 90 minutes, or stopping when the story ends. Ninety minutes suits most single nights: on most of them the voice has faded a little after an hour, so the timer lets the story finish and some rain follow before the sound stops. If you would rather the rain be there if you wake later, choose a long compilation and leave the timer off. [Rainy Victorian Rooms](/nights/rainy-victorian-rooms/) runs for 8 hours 22 minutes, so on many nights the rain is still going in the small hours.",
+      "## Headphones, speakers and shared rooms",
+      "Earbuds are fine if they are comfortable to lie on, but many people prefer a small speaker set across the room, so the rain seems to come from the room itself rather than from inside the head. If you share a bed or a room, agree the volume together before the night starts, and keep it low enough that the voice is a murmur to anyone who is not listening for it.",
+      "If you use a phone, turning on a sleep or do-not-disturb mode before you press play keeps a late message from lighting the screen or sounding a chime. It is one more small thing decided in advance, so the night can be left alone.",
       "Decide before you lie down, so there is nothing left to think about in the dark. Listen only when it is safe to fall asleep."
     ],
     "related": [
@@ -187,6 +202,6 @@
     "imageAlt": "A dim Victorian bedroom at midnight, with low embers in a small grate, heavy curtains parted to show rain on the window, and a small oil lamp by the bed.",
     "imageCaption": "A dim bedroom at midnight, low embers and rain on the window.",
     "listen": "dark-screen-rainy-nights",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   }
 ]

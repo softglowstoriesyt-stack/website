@@ -69,7 +69,7 @@ const organization = {
   "@type": "Organization",
   name: "Soft Glow Stories",
   url: "https://softglowstories.com/",
-  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon, siteLinks.pocketCasts, siteLinks.castbox, siteLinks.podchaser, siteLinks.goodpods, siteLinks.tiktok, siteLinks.instagram, siteLinks.pinterest].filter(Boolean),
+  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon, siteLinks.pocketCasts, siteLinks.castbox, siteLinks.podchaser, siteLinks.goodpods, siteLinks.tunein, siteLinks.tiktok, siteLinks.instagram, siteLinks.pinterest].filter(Boolean),
 };
 
 const podcast = {
@@ -83,7 +83,7 @@ const podcast = {
   webFeed: siteLinks.rss,
   image: "https://softglowstories.com/images/og-home.jpg",
   author: { "@type": "Organization", name: "Soft Glow Stories" },
-  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon, siteLinks.pocketCasts, siteLinks.castbox, siteLinks.podchaser, siteLinks.goodpods],
+  sameAs: [siteLinks.youtube, siteLinks.spotify, siteLinks.apple, siteLinks.amazon, siteLinks.pocketCasts, siteLinks.castbox, siteLinks.podchaser, siteLinks.goodpods, siteLinks.tunein],
 };
 
 const video: Record<string, unknown> = {
@@ -227,6 +227,7 @@ if (duration) video.duration = duration;
         <a href="/guides/long-sleep-story-compilations/">About the long compilations</a>
         <a href="/pick-a-night/">Pick a night by setting and length</a>
         <a href="/characters/">Meet the people behind the lamps</a>
+        <a href="/notes/">Sleep notes on the lamp, the rain and the timer</a>
       </p>
     </section>
 

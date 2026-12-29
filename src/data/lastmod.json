@@ -1,5 +1,5 @@
 {
-  "/": "2026-12-28",
+  "/": "2026-12-29",
   "/about/": "2026-12-29",
   "/advent/": "2026-12-26",
   "/guides/": "2026-12-29",
@@ -47,6 +47,7 @@
   "/guides/wind-down/": "2026-12-29",
   "/guides/yorkshire-sleep-stories/": "2026-12-27",
   "/nights/": "2026-12-28",
+  "/nights/devizes-locks/": "2026-12-29",
   "/nights/bath-night-mail/": "2026-12-28",
   "/nights/bristol-harbour/": "2026-12-27",
   "/nights/cambridge-tavern/": "2026-12-27",
@@ -96,7 +97,7 @@
   "/nights/wimborne-chained-library/": "2026-12-27",
   "/nights/winchester-library/": "2026-12-28",
   "/nights/york-coaching-inn/": "2026-12-28",
-  "/notes/": "2026-12-28",
+  "/notes/": "2026-12-29",
   "/places/": "2026-12-27",
   "/places/bath/": "2026-12-27",
   "/places/berwick-upon-tweed/": "2026-12-27",
@@ -137,9 +138,9 @@
   "/characters/": "2026-12-28",
   "/guides/stories-to-listen-to-while-falling-asleep/": "2026-12-28",
   "/guides/snowy-sleep-stories/": "2026-12-28",
-  "/notes/a-lamp-and-the-rain/": "2026-12-28",
-  "/notes/why-there-is-no-music/": "2026-12-28",
-  "/notes/rain-against-the-windowpane/": "2026-12-28",
-  "/notes/how-a-victorian-night-is-written/": "2026-12-28",
-  "/notes/the-dark-screen-and-the-timer/": "2026-12-28"
+  "/notes/a-lamp-and-the-rain/": "2026-12-29",
+  "/notes/why-there-is-no-music/": "2026-12-29",
+  "/notes/rain-against-the-windowpane/": "2026-12-29",
+  "/notes/how-a-victorian-night-is-written/": "2026-12-29",
+  "/notes/the-dark-screen-and-the-timer/": "2026-12-29"
 }
