@@ -232,7 +232,7 @@ const themeLine = episode.themes
       {" "}/ {kindLabel(episode)}
     </p>
     <header class="page-intro">
-      <h1>{nightDisplayName(episode)}</h1>
+      <h1>{episode.slug === "durham-bakehouse" ? "Historic Durham Christmas Baking: The Baker Who Kept the Ovens Warm" : nightDisplayName(episode)}</h1>
       {(episode.place || episode.year) && <p class="place-line">{[episode.place, episode.year].filter(Boolean).join(" · ")}</p>}
       <p class="keyword">{keywordLine(episode)}</p>
       <p class="voice-note">

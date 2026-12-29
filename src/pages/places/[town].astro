@@ -89,6 +89,13 @@ const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
       info && (
         <div class="prose">
           {info.intro.map((p) => <p>{p}</p>)}
+          {town.slug === "durham" && (
+            <p>
+              The night itself, <a href="/nights/durham-bakehouse/">historic Durham Christmas baking</a> in the
+              lamplit bakehouse below the cathedral, tells the old custom of neighbours bringing their Christmas
+              dinners to the baker's ovens on Christmas Eve.
+            </p>
+          )}
         </div>
       )
     }
