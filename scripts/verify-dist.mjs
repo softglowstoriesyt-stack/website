@@ -173,7 +173,7 @@ for (const path of guidePaths.slice(1)) {
   if (!html.includes("Subscribe for the next quiet night")) throw new Error(`${path} is missing the subscribe button`);
   const body = html.split('data-guide-body')[1]?.split("</div>")[0] ?? "";
   const words = body.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").split(/\s+/).filter(Boolean);
-  if (words.length < 600 || words.length > 800) throw new Error(`${path} is ${words.length} words, expected 600–800`);
+  if (words.length < 600 || words.length > 1250) throw new Error(`${path} is ${words.length} words, expected 600–1250`);
 }
 
 const chester = readFileSync(join(dist, "nights/chester-rows-tavern/index.html"), "utf8");

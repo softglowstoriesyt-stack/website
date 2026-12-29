@@ -5,7 +5,10 @@ import { featuredEpisodes, startPlaylist } from "../lib/episodes";
 
 const featured = featuredEpisodes();
 
-const description = "Where to begin with Soft Glow Stories, and answers to the questions people ask before the first night.";
+const documentTitle = "Start Here: How to Listen to Soft Glow Stories";
+const description =
+  "Where to begin with Soft Glow Stories: rainy Victorian sleep stories in one soft British voice with no music, plus answers to common bedtime questions.";
+const pageUrl = new URL("/start/", Astro.site).href;
 
 const questions = [
   {
@@ -41,9 +44,27 @@ const questions = [
     a: "The same nights are on YouTube, Spotify, Apple Podcasts and Amazon Music. Links are in the footer.",
   },
 ];
+
+const webPage = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: documentTitle,
+  description,
+  url: pageUrl,
+  inLanguage: "en-GB",
+};
+
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Start here", item: pageUrl },
+  ],
+};
 ---
 
-<Base title="Start here" description={description}>
+<Base title="Start here" documentTitle={documentTitle} description={description} jsonLd={[webPage, crumbs]}>
   <div class="wrap prose page-intro">
     <p class="eyebrow">First visit</p>
     <h1>Start here</h1>
@@ -56,7 +77,9 @@ const questions = [
       <a class="btn btn-gold" href="/">Play tonight</a>
     </p>
     <p>
-      Or begin with <a href="/nights/lending-library/">the lending library</a>, the first room in the series.
+      Or begin with <a href="/nights/lending-library/">the lending library</a>, the first room in the series, or try
+      two recent nights: <a href="/nights/devizes-locks/">the lock cottage at Devizes</a> and
+      <a href="/nights/edinburgh-late-letter-window/">the late letter window in Edinburgh</a>.
       The whole shelf, sorted by town, is on <a href="/nights/#places">All nights</a>.
     </p>
     <p>
@@ -70,8 +93,10 @@ const questions = [
     <p>
       Volume low enough that the voice sits beside the rain. A lamp is enough. Lights down, in the header,
       dims the page if the room is already dark. The timer is beside the player.
-      A slower walk through the same small routine is in the sleep note
-      <a href="/notes/a-lamp-and-the-rain/">A lamp, and the rain</a>.
+      For a slower walk through the same small routine, read the sleep notes
+      <a href="/notes/a-lamp-and-the-rain/">A lamp, and the rain</a>,
+      <a href="/notes/rain-against-the-windowpane/">Rain against the windowpane</a>, and
+      <a href="/notes/the-dark-screen-and-the-timer/">The dark screen and the timer</a>.
     </p>
     <h2 id="faq">Questions</h2>
     {

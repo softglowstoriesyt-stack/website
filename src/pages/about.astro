@@ -5,11 +5,50 @@ import SuggestTown from "../components/SuggestTown.astro";
 import { CONTACT_EMAIL } from "../config";
 import { siteLinks } from "../lib/episodes";
 
+const documentTitle = "About Soft Glow Stories: Rainy Victorian Sleep Stories";
 const description =
-  "Soft Glow Stories is a series of slow bedtime stories: rainy British towns, one soft voice, and no music.";
+  "Soft Glow Stories is a series of calm Victorian sleep stories set in real British towns: one soft British voice, steady rain on the glass, and no music.";
+const pageUrl = new URL("/about/", Astro.site).href;
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vesa",
+  jobTitle: "Creator of Soft Glow Stories",
+  url: pageUrl,
+  worksFor: {
+    "@type": "Organization",
+    name: "Soft Glow Stories",
+    url: "https://softglowstories.com/",
+  },
+};
+
+const aboutPage = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: documentTitle,
+  description,
+  url: pageUrl,
+  inLanguage: "en-GB",
+  mainEntity: {
+    "@type": "Organization",
+    name: "Soft Glow Stories",
+    url: "https://softglowstories.com/",
+    founder: { "@type": "Person", name: "Vesa", jobTitle: "Creator of Soft Glow Stories", url: pageUrl },
+  },
+};
+
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "About", item: pageUrl },
+  ],
+};
 ---
 
-<Base title="About" description={description}>
+<Base title="About" documentTitle={documentTitle} description={description} jsonLd={[aboutPage, person, crumbs]}>
   <div class="wrap prose page-intro">
     <p class="eyebrow">The series</p>
     <h1>About</h1>
@@ -23,14 +62,18 @@ const description =
     </p>
     <p>
       The sleep notes and listening guides are written by Vesa, Creator of Soft Glow Stories.
-      The notes begin with <a href="/notes/how-a-victorian-night-is-written/">how a Victorian night is written</a>
-      and <a href="/notes/why-there-is-no-music/">why there is no music</a>.
+      You can read <a href="/notes/how-a-victorian-night-is-written/">how a Victorian night is written</a>,
+      <a href="/notes/why-there-is-no-music/">why there is no music</a>,
+      <a href="/notes/rain-against-the-windowpane/">rain against the windowpane</a>,
+      <a href="/notes/a-lamp-and-the-rain/">a lamp, and the rain</a>, and
+      <a href="/notes/the-dark-screen-and-the-timer/">the dark screen and the timer</a>.
     </p>
     <h2>What is real</h2>
     <p>
-      The towns are real: Rye, Durham, Plymouth, Whitby, York, and the others. The streets you could walk are real.
-      The people in the rooms are invented, and so are the shops when a night says so. Each episode page keeps that
-      note, so a real place is not asked to carry a person who was never there.
+      The towns are real: Rye, Durham, Plymouth, Whitby, York, <a href="/places/edinburgh/">Edinburgh</a>,
+      <a href="/places/devizes/">Devizes</a>, and the others across <a href="/places/">all places</a>.
+      The streets you could walk are real. The people in the rooms are invented, and so are the shops when a night says so.
+      Each episode page keeps that note, so a real place is not asked to carry a person who was never there.
     </p>
     <h2>The voice</h2>
     <p>

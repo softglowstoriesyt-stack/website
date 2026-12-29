@@ -23,7 +23,7 @@ const { guide } = Astro.props;
 const guideNotes: Record<string, string[]> = {
   "sleep-stories-without-music": ["why-there-is-no-music"],
   "rain-sounds-for-sleep": ["rain-against-the-windowpane", "a-lamp-and-the-rain"],
-  "rain-sounds": ["rain-against-the-windowpane"],
+  "rain-sounds": ["rain-against-the-windowpane", "why-there-is-no-music"],
   "rain-sounds-with-or-without-thunder": ["rain-against-the-windowpane"],
   "sudden-loud-moments-in-a-sleep-story": ["rain-against-the-windowpane"],
   "dark-screen-sleep-stories": ["the-dark-screen-and-the-timer"],
@@ -31,7 +31,11 @@ const guideNotes: Record<string, string[]> = {
   "stop-youtube-autoplay-after-a-sleep-story": ["the-dark-screen-and-the-timer"],
   "historical-sleep-stories": ["how-a-victorian-night-is-written"],
   "wind-down": ["a-lamp-and-the-rain"],
-  "a-sleep-story": ["a-lamp-and-the-rain"],
+  "a-sleep-story": ["a-lamp-and-the-rain", "how-a-victorian-night-is-written", "why-there-is-no-music"],
+  "calm-bedtime-stories": ["a-lamp-and-the-rain", "why-there-is-no-music"],
+  "christmas-sleep-stories": ["how-a-victorian-night-is-written", "a-lamp-and-the-rain"],
+  "long-sleep-story-compilations": ["the-dark-screen-and-the-timer", "rain-against-the-windowpane"],
+  "scottish-and-northern-sleep-stories": ["how-a-victorian-night-is-written"],
 };
 const allNotes = notesData as { slug: string; title: string; draft: boolean }[];
 const sleepNotes = (guideNotes[guide.slug] ?? [])

@@ -7,7 +7,8 @@ const tonight = tonightEpisode();
 /** Same calm poster art as the homepage Tonight card: the Keswick still is swapped for the warm window crop. */
 const tonightPoster = tonight.slug === "keswick-pencil-works" ? "/images/stills/keswick-pencil-works-window.webp" : heroImage(tonight);
 const compilations = episodes.filter((episode) => episode.kind === "compilation" && episode.public !== false);
-const description = "A timer for the night. Choose 30, 60 or 90 minutes, or stop when the story ends.";
+const documentTitle = "Free Sleep Timer for Sleep Stories & Rain Sounds";
+const description = "Set a quiet 30, 60 or 90 minute sleep timer for Soft Glow Stories: dim the screen with Lights down and let the rain stop gently after you drift off.";
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -18,7 +19,7 @@ const crumbs = {
 };
 ---
 
-<Base preloadImage={tonightPoster} title="Sleep timer" description={description} jsonLd={crumbs}>
+<Base preloadImage={tonightPoster} title="Sleep timer" documentTitle={documentTitle} description={description} jsonLd={[crumbs, { "@context": "https://schema.org", "@type": "WebApplication", name: "Soft Glow Stories Sleep Timer", url: new URL("/sleep-timer/", Astro.site).href, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", isAccessibleForFree: true, description }]}>
   <div class="wrap page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / Sleep timer</p>
     <h1>Sleep timer</h1>
@@ -59,6 +60,13 @@ const crumbs = {
       </ul>
     </section>
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
+      <h2>How to use the sleep timer at bedtime</h2>
+    <p>
+      Start any night on this site, pick 30, 60 or 90 minutes beside the player, and turn on Lights down in the header if the room is already dark. Then set the phone face down so you are not watching the clock.
+    </p>
+    <p>
+      Where the browser allows it, the sound eases down gently before pausing. On an iPhone, the recording pauses cleanly without a sudden chime. For more detail on keeping the screen dim and stopping YouTube autoplay, read <a href="/guides/how-to-use-a-sleep-timer/">how to use a sleep timer</a>, <a href="/guides/stop-youtube-autoplay-after-a-sleep-story/">how to stop YouTube autoplay</a>, or the sleep note <a href="/notes/the-dark-screen-and-the-timer/">The dark screen and the timer</a>.
+    </p>
   </div>
 </Base>
 

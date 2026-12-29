@@ -426,6 +426,13 @@ export const towns = [
   { slug: "cambridge", name: "Cambridge", match: "cambridge" },
   { slug: "dundee", name: "Dundee", match: "dundee" },
   { slug: "berwick-upon-tweed", name: "Berwick-upon-Tweed", match: "berwick" },
+  { slug: "exeter", name: "Exeter", match: "exeter" },
+  { slug: "devizes", name: "Devizes", match: "devizes" },
+  { slug: "keswick", name: "Keswick", match: "keswick" },
+  { slug: "stamford", name: "Stamford", match: "stamford" },
+  { slug: "wimborne", name: "Wimborne", match: "wimborne" },
+  { slug: "ripon", name: "Ripon", match: "ripon" },
+  { slug: "hawes", name: "Hawes", match: "hawes" },
 ] as const;
 
 /**

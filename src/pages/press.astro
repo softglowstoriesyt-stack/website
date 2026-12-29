@@ -14,9 +14,17 @@ const platforms = [
 ].filter((row) => row.href);
 
 const description = "Facts about Soft Glow Stories for writers: the series, where to find the nights, and pictures.";
+const pageUrl = new URL("/press/", Astro.site).href;
+const pressLd = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Press · Soft Glow Stories", description, url: pageUrl, inLanguage: "en-GB" },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Press", item: pageUrl }
+  ] }
+];
 ---
 
-<Base title="Press" description={description}>
+<Base title="Press" description={description} jsonLd={pressLd}>
   <div class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / Press</p>
     <p class="eyebrow">For writers</p>

@@ -2,6 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
 import { episodes, nightsInTown, placeMatches, storyName, towns } from "../../lib/episodes";
+import { placeDetails } from "../../data/places";
+import { guides } from "../../data/guides";
 
 export function getStaticPaths() {
   return towns.map((town) => ({
@@ -16,31 +18,82 @@ interface Props {
 
 const { town } = Astro.props;
 const nights = nightsInTown(town.slug);
+const rainOnlyInTown = episodes.filter(
+  (item) => item.kind === "compilation" && item.rainOnly && item.public !== false && placeMatches(item.place, town.match),
+);
+const allTownNights = [...nights, ...rainOnlyInTown];
 const shorts = episodes.filter(
   (item) => item.kind === "short" && item.public !== false && placeMatches(item.place, town.match),
 );
 const otherTowns = towns.filter((item) => item.slug !== town.slug && nightsInTown(item.slug).length > 0);
-const titles = nights.slice(0, 2).map((item) => storyName(item)).join("; ");
+const info = placeDetails[town.slug];
+const townGuides = (info?.guides ?? [])
+  .map((slug) => guides.find((g) => g.slug === slug))
+  .filter((g): g is (typeof guides)[number] => Boolean(g));
+const titles = allTownNights.slice(0, 2).map((item) => storyName(item)).join("; ");
+const pageUrl = new URL(`/places/${town.slug}/`, Astro.site).href;
+const documentTitle = `${town.name} Sleep Stories: Rainy Victorian Nights`;
 const description =
-  "Nights set in " + town.name + ": " + nights.length + (nights.length === 1 ? " sleep story" : " sleep stories") +
-  (titles ? ", including " + titles : "") + ". One soft British voice.";
+  `Rainy Victorian sleep stories set in ${town.name}${info ? `, ${info.county}` : ""}: ` +
+  allTownNights.length + (allTownNights.length === 1 ? " calm night" : " calm nights") +
+  (titles ? `, including ${titles}` : "") + ". One soft British voice, steady rain, no music.";
+
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
-    { "@type": "ListItem", position: 2, name: town.name, item: new URL(`/places/${town.slug}/`, Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Places", item: new URL("/places/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: town.name, item: pageUrl },
   ],
 };
+
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: documentTitle,
+  description,
+  url: pageUrl,
+  inLanguage: "en-GB",
+  about: {
+    "@type": "Place",
+    name: info ? `${town.name}, ${info.county}` : town.name,
+  },
+};
+
+const itemList = allTownNights.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${town.name} sleep stories`,
+      numberOfItems: allTownNights.length,
+      itemListElement: allTownNights.map((episode, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: episode.seoTitle || storyName(episode),
+        url: new URL(`/nights/${episode.slug}/`, Astro.site).href,
+      })),
+    }
+  : undefined;
+
+const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
 ---
 
-<Base title={town.name} description={description} jsonLd={crumbs}>
+<Base title={town.name} documentTitle={documentTitle} description={description} jsonLd={jsonLd}>
   <div class="wrap page-intro">
-    <p class="crumbs"><a href="/">Tonight</a> / {town.name}</p>
-    <h1>{town.name}</h1>
+    <p class="crumbs"><a href="/">Tonight</a> / <a href="/places/">Places</a> / {town.name}</p>
+    {info && <p class="eyebrow">{info.county} · {info.region}</p>}
+    <h1>{town.name} sleep stories</h1>
     <p class="lede">{description}</p>
+    {
+      info && (
+        <div class="prose">
+          {info.intro.map((p) => <p>{p}</p>)}
+        </div>
+      )
+    }
     <ul class="grid">
-      {nights.map((episode) => <NightCard episode={episode} />)}
+      {allTownNights.map((episode) => <NightCard episode={episode} />)}
     </ul>
     {
       shorts.length > 0 && (
@@ -52,11 +105,31 @@ const crumbs = {
         </section>
       )
     }
-    {nights.length === 0 && <p class="empty">No public night is filed under this town yet.</p>}
+    {allTownNights.length === 0 && <p class="empty">No public night is filed under this town yet.</p>}
+    {
+      townGuides.length > 0 && (
+        <section class="prose">
+          <h2>Listening guides for {town.name}</h2>
+          <ul>
+            {townGuides.map((guide) => (
+              <li>
+                <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
     <nav class="hub-links" aria-label="Other places">
       <a href="/places/">All places</a>
       {otherTowns.map((item) => <a href={"/places/" + item.slug + "/"}>{item.name}</a>)}
     </nav>
+    <section class="prose">
+      <h2>Listening to a {town.name} sleep story tonight</h2>
+      <p>
+        Every Soft Glow Stories night set in {town.name} is designed to be played with the screen face down: set the volume low so the voice sits gently beside the rain, dim the page with Lights down in the header, or set a 30, 60 or 90 minute <a href="/sleep-timer/">sleep timer</a>. The narration fades after an hour and the rain carries on without music or sudden noises.
+      </p>
+    </section>
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
   </div>
 </Base>

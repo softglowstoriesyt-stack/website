@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NightCard from "../../components/NightCard.astro";
-import { nightsForTheme, themeHubs } from "../../lib/episodes";
+import { nightsForTheme, storyName, themeHubs } from "../../lib/episodes";
 import { guides } from "../../data/guides";
 
 export function getStaticPaths() {
@@ -16,6 +16,14 @@ interface Props {
 }
 
 const { theme } = Astro.props;
+const themeTitles: Record<string, string> = {
+  rain: "Rain Sleep Stories: Rainy Victorian Rooms",
+  sea: "Lighthouse & Sea Sleep Stories: Rainy Harbours",
+  train: "Night Train Sleep Stories: Victorian Mail Carriages",
+  libraries: "Library & Bookshop Sleep Stories: Quiet Rooms",
+  inns: "Coaching Inn & Tavern Sleep Stories: Rainy Nights",
+  christmas: "Christmas & Winter Sleep Stories: Victorian Nights",
+};
 const themeMeta: Record<string, string> = {
   rain: "Rainy Victorian sleep stories for bedtime: tea rooms, mills, and rooms with the window shut against the rain. Soft British voice, no music.",
   sea: "Victorian sleep stories by the sea: harbours, ships' cabins, and a lamp above the water, with rain or waves outside. Soft British voice, no music.",
@@ -23,6 +31,33 @@ const themeMeta: Record<string, string> = {
   libraries: "Library and bookshop sleep stories: rainy Victorian shelves, bindings, and a lamp left on after closing. Soft British voice, no music.",
   inns: "Inn and tavern sleep stories: rainy Victorian coaching inns, taverns, and a fire banked for the night. Soft British voice, no music.",
   christmas: "Christmas and winter Victorian sleep stories: holly, snow, and December rain in quiet British towns. Soft British voice, no music.",
+};
+const themeIntro: Record<string, string[]> = {
+  rain: [
+    "Every night on this shelf keeps the rain outside the windowpane while the room indoors stays dry and lamplit. There is no thunder and no music, only one soft British voice describing small, unhurried evening tasks before fading away so the steady rain carries on.",
+    "Whether you prefer a bookshop, a lock cottage, a dairy, or a bakehouse, these rainy Victorian sleep stories are built so you can set the screen face down and drift off at any minute.",
+  ],
+  sea: [
+    "Harbours, lighthouses, and ships at anchor have a natural quiet after dark. Outside the thick glass, coastal rain and tide carry on through the night; inside, a single warm lamp lights a dry cabin or watch room.",
+    "Each coastal sleep story is told slowly in one soft British voice with no music and no sudden sounds, letting the rhythm of rain and sea settle the end of the day.",
+  ],
+  train: [
+    "Victorian night mail trains and quiet railway offices have a gentle, steady cadence that suits bedtime. Letters are sorted by lamplight, the rain runs along the carriage glass, and the stops along the line pass without hurry.",
+    "Our night train and postal sleep stories keep the pace low and even: one soft British voice, steady rain outside the window, no music, and no plot to follow if you fall asleep in the first twenty minutes.",
+    "Set the volume low, turn on Lights down if the room is dark, and put the phone face down. Whether you choose a sorting carriage or a late letter window in Edinburgh, the voice fades gently after an hour and leaves the steady rain to carry on.",
+  ],
+  libraries: [
+    "Quiet bookshops, lending libraries, and cathedral reading rooms after closing time make some of the easiest places to fall asleep. Shelves are straightened, ledgers are closed, and one desk lamp stays lit while rain taps against the panes.",
+    "Each library and bookshop sleep story is narrated in one soft British voice with steady rain sounds and no music, fading gently after an hour while the rain continues.",
+  ],
+  inns: [
+    "Once the last coach has pulled into the yard and the shutters are fastened against the rain, a Victorian coaching inn or tavern parlour turns warm and still. A banked fire, a quiet counter, and rain on the market square outside ask nothing of you.",
+    "These coaching inn and tavern sleep stories use one soft British voice and steady rain with no music, giving you a calm room to settle into at the end of a long day.",
+  ],
+  christmas: [
+    "Winter evenings in Victorian British towns were quiet affairs: spiced loaves cooling in a warm bakehouse, holly above a dry hearth, snow on the Pennine moors, or soft December rain against a tea-room window.",
+    "Our Christmas and winter sleep stories keep the season gentle and unhurried, with one soft British voice, steady winter weather outside the glass, and no music.",
+  ],
 };
 const nights = nightsForTheme(theme.slug);
 const guideForTheme: Record<string, string> = {
@@ -37,7 +72,7 @@ const guide = guides.find((item) => item.slug === guideForTheme[theme.slug]);
 const moreGuidesForTheme: Record<string, string[]> = {
   rain: ["tea-room-sleep-stories", "bakehouse-sleep-stories", "free-sleep-stories-on-youtube-and-spotify", "shorter-sleep-stories", "night-watch-sleep-stories", "sleep-stories-with-a-british-voice", "dark-screen-sleep-stories", "sleep-stories-for-shift-workers", "sleep-stories-for-waking-in-the-night", "sleep-stories-for-falling-asleep"],
   sea: ["southern-england-sleep-stories", "bakehouse-sleep-stories", "night-watch-sleep-stories", "east-anglia-sleep-stories"],
-  train: ["three-hour-sleep-stories"],
+  train: ["three-hour-sleep-stories", "scottish-and-northern-sleep-stories"],
   christmas: ["bakehouse-sleep-stories", "tea-room-sleep-stories", "midlands-and-lincolnshire-sleep-stories", "shorter-sleep-stories"],
   libraries: ["southern-england-sleep-stories", "east-anglia-sleep-stories", "three-hour-sleep-stories"],
   inns: ["east-anglia-sleep-stories", "three-hour-sleep-stories", "shorter-sleep-stories"],
@@ -45,21 +80,53 @@ const moreGuidesForTheme: Record<string, string[]> = {
 const moreGuides = (moreGuidesForTheme[theme.slug] ?? [])
   .map((slug) => guides.find((item) => item.slug === slug))
   .filter((item) => item !== undefined);
+
+const pageUrl = new URL(`/themes/${theme.slug}/`, Astro.site).href;
+const documentTitle = themeTitles[theme.slug] ?? `${theme.name} Sleep Stories`;
+const description = themeMeta[theme.slug] ?? theme.blurb;
+
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Tonight", item: new URL("/", Astro.site).href },
-    { "@type": "ListItem", position: 2, name: theme.name, item: new URL(`/themes/${theme.slug}/`, Astro.site).href },
+    { "@type": "ListItem", position: 2, name: theme.name, item: pageUrl },
   ],
+};
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: documentTitle,
+  description,
+  url: pageUrl,
+  inLanguage: "en-GB",
+};
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: documentTitle,
+  numberOfItems: nights.length,
+  itemListElement: nights.map((episode, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: episode.seoTitle || storyName(episode),
+    url: new URL(`/nights/${episode.slug}/`, Astro.site).href,
+  })),
 };
 ---
 
-<Base title={theme.name} description={themeMeta[theme.slug] ?? theme.blurb} jsonLd={crumbs}>
+<Base title={theme.name} documentTitle={documentTitle} description={description} jsonLd={[collection, crumbs, itemList]}>
   <div class="wrap page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / {theme.name}</p>
     <h1>{theme.name}</h1>
     <p class="lede">{theme.blurb}</p>
+    {
+      themeIntro[theme.slug] && (
+        <div class="prose">
+          {themeIntro[theme.slug].map((p) => <p>{p}</p>)}
+        </div>
+      )
+    }
     {guide && <p class="voice-note">Guide: <a href={`/guides/${guide.slug}/`}>{guide.title}</a></p>}
     {
       moreGuides.length > 0 && (
