@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import SubscribeButton from "../../components/SubscribeButton.astro";
 import { guides } from "../../data/guides";
 import lastmod from "../../data/lastmod.json";
+import notesData from "../../data/notes.json";
 import { cardImage, heroImage, episodeBySlug, imageAlt, kindLabel, prettyLength, storyName, ogCard } from "../../lib/episodes";
 
 export function getStaticPaths() {
@@ -18,6 +19,24 @@ interface Props {
 
 const { guide } = Astro.props;
 /** The night this guide recommends first, offered as a calm "Listen tonight" card near the top. */
+/** Sleep notes that belong with a guide, linked so the notes are reachable from indexed guide pages. */
+const guideNotes: Record<string, string[]> = {
+  "sleep-stories-without-music": ["why-there-is-no-music"],
+  "rain-sounds-for-sleep": ["rain-against-the-windowpane", "a-lamp-and-the-rain"],
+  "rain-sounds": ["rain-against-the-windowpane"],
+  "rain-sounds-with-or-without-thunder": ["rain-against-the-windowpane"],
+  "sudden-loud-moments-in-a-sleep-story": ["rain-against-the-windowpane"],
+  "dark-screen-sleep-stories": ["the-dark-screen-and-the-timer"],
+  "how-to-use-a-sleep-timer": ["the-dark-screen-and-the-timer"],
+  "stop-youtube-autoplay-after-a-sleep-story": ["the-dark-screen-and-the-timer"],
+  "historical-sleep-stories": ["how-a-victorian-night-is-written"],
+  "wind-down": ["a-lamp-and-the-rain"],
+  "a-sleep-story": ["a-lamp-and-the-rain"],
+};
+const allNotes = notesData as { slug: string; title: string; draft: boolean }[];
+const sleepNotes = (guideNotes[guide.slug] ?? [])
+  .map((slug) => allNotes.find((note) => note.slug === slug && !note.draft))
+  .filter((note): note is { slug: string; title: string; draft: boolean } => Boolean(note));
 const listenPick = guide.nights.map((slug) => episodeBySlug(slug)).find((episode) => episode && episode.public !== false);
 /** A text-free 16:9 crop for the listen card, where the banner still carries title lettering at its left edge. */
 const listenCardImages: Record<string, string> = {
@@ -172,6 +191,20 @@ const documentTitle = guide.metaTitle ?? undefined;
     <p class="subscribe-row">
       <SubscribeButton />
     </p>
+    {
+      sleepNotes.length > 0 && (
+        <p class="guide-notes voice-note">
+          From the sleep notes:{" "}
+          {sleepNotes.map((note, index) => (
+            <>
+              {index > 0 ? (index === sleepNotes.length - 1 ? " and " : ", ") : ""}
+              <a href={"/notes/" + note.slug + "/"}>{note.title}</a>
+            </>
+          ))}
+          .
+        </p>
+      )
+    }
     <aside class="guide-author" aria-label="About the author">
       <p>Written by <a href="/about/">Vesa, Creator of Soft Glow Stories</a>.</p>
       <p>These guides describe how the rainy Victorian nights are made and how they are meant to be heard. More about the series is on <a href="/about/">About</a>.</p>

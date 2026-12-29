@@ -713,7 +713,7 @@ function bindCadence() {
     return;
   }
   document.querySelectorAll<HTMLElement>("[data-local-time]").forEach((node) => {
-    node.textContent = `(that's ${local} where you are)`;
+    node.textContent = ` (that's ${local} where you are) `;
   });
 }
 

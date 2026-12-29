@@ -380,7 +380,7 @@
     "place": "Edinburgh",
     "year": 1884,
     "summary": "Rain on the late letter window of the General Post Office on Waterloo Place in Edinburgh, after the night mail has gone.",
-    "description": "Midlothian, 1884. Edinburgh, Waterloo Place, the General Post Office, Register House, Princes Street, the Scott Monument, Princes Street Gardens, Edinburgh Castle, Calton Hill, Waverley Station, the Firth of Forth, Leith, the High Street, the Tron Kirk and St Mary's Street are real; Walter Affleck, Jeanie Meikle, Hugh Lithgow and the lodging stair off St Mary's Street are invented.\n\nThe voice fades at 01:03:16 and the rain carries on alone to the two-hour mark.",
+    "description": "Midlothian, 1884. Edinburgh, Waterloo Place, the General Post Office, Register House, Princes Street, the Scott Monument, Princes Street Gardens, Edinburgh Castle, Calton Hill, Waverley Station, the Firth of Forth, Leith, the High Street, the Tron Kirk and St Mary's Street are real; Walter Affleck, Jeanie Meikle, Hugh Lithgow and the lodging stair off St Mary's Street are invented.\n\nInside the General Post Office the hall stays dry and lamplit, with cocoa warming on a spirit lamp, while the November rain falls on Waterloo Place outside the late letter window. The voice fades at 01:03:16 and the rain carries on alone to the two-hour mark.",
     "opening": "Rain on the late letter window of the General Post Office on Waterloo Place in Edinburgh, after the night mail has gone.\n\nTonight a November rain comes in over the Firth of Forth, the travelling post office has left, and the late-letter clerk keeps one brass grille open for the morning letters.\n\nAfter the night mail has gone down to Waverley, Walter Affleck takes a few last letters through the late window of the Edinburgh General Post Office, drinks cocoa on a spirit lamp, leaves Jeanie Meikle mopping the hall, walks along wet Princes Street, and sleeps in a stair off St Mary's Street. No plot, no danger, nothing to follow tonight.",
     "settle": "Edinburgh, 1884. November rain on the late letter window of the General Post Office on Waterloo Place. One brass grille still open for the morning letters. Set the phone face down.",
     "voiceFadesAt": "01:03:16",
@@ -922,7 +922,7 @@
     "night": 26,
     "slug": "durham-bakehouse",
     "title": "Durham at Christmas: The Baker Who Kept the Ovens Warm",
-    "seoTitle": "Durham Bakehouse at Christmas | Rainy Victorian Sleep Story",
+    "seoTitle": "Historic Durham Christmas Baking: A Rainy Sleep Story",
     "spotifyUrl": "https://open.spotify.com/episode/0ZrpTDVl7C5jD4uf45mCMH",
     "published": "2026-12-01",
     "durationSeconds": 7801,
@@ -933,7 +933,7 @@
     "place": "Durham",
     "year": 1884,
     "summary": "Rain on a bakehouse in a lane below Durham Cathedral, one gold lamp in the window.",
-    "description": "Rain on a bakehouse in a lane below Durham Cathedral, one gold lamp in the window.\n\nCounty Durham, 1884. Durham, the Wear, the cathedral, the castle, the bridges and the streets are real; Bainbridge's Bakehouse, Mr Thomas Bainbridge, Ned Fawcett, Mrs Alice Liddle and the neighbours Robinson, Pattison, Kirton and Armstrong are invented.\n\nA gold lamp in a bakehouse window below the cathedral, dough rising under cloths, neighbours' Christmas dinners on the shelf, midnight bells over the Wear, and sleep in the armchair by the ovens. No plot, no danger, nothing to follow tonight. The voice fades at 01:14:37 and the rain carries on alone to the 2:10 mark.",
+    "description": "Rain on a bakehouse in a lane below Durham Cathedral, one gold lamp in the window.\n\nCounty Durham, 1884. Durham, the Wear, the cathedral, the castle, the bridges and the streets are real; Bainbridge's Bakehouse, Mr Thomas Bainbridge, Ned Fawcett, Mrs Alice Liddle and the neighbours Robinson, Pattison, Kirton and Armstrong are invented.\n\nA gold lamp in a bakehouse window below the cathedral, dough rising under cloths, neighbours' Christmas dinners on the shelf, midnight bells over the Wear, and sleep in the armchair by the ovens. The Christmas baking is slow and ordinary: mince pies, spiced loaves and the Christmas bread, kept warm through the night in this historic Durham bakehouse. No plot, no danger, nothing to follow tonight. The voice fades at 01:14:37 and the rain carries on alone to the 2:10 mark.",
     "opening": "Tonight Christmas Eve rain falls over Durham, the bakehouse lamp stays gold, and the ovens keep the bread warm until morning.",
     "voiceFadesAt": "01:14:37",
     "chapters": [
@@ -985,7 +985,7 @@
     "featured": false,
     "still": "/images/stills/durham-bakehouse.webp",
     "storyOpening": "The rain had come in from the west a little after three in the afternoon, when the light was already going, and it had settled over the city as though it meant to stay the whole night through. It was a soft rain and a steady one. It came down over the moors and the low green hills of the county, over the pit villages with their long grey rows of cottages and their winding wheels standing still for Christmas, over the farms and the hedges and the bare dark woods, and it came down at last over Durham, where the river Wear makes its great slow loop around a high rock, and the cathedral and the castle stand together on the top of it.\n\nIt fell on the cathedral first, because the cathedral was the highest thing for miles. It fell on the great central tower and on the two western towers, on the long roof of the nave and on the round stone windows, and it ran down the old carved stone in small dark threads and dripped from the gutters and the gargoyles into the green below. The cathedral had stood on its rock for very nearly eight hundred years, and it had seen a great many rainy Christmas Eves, and it stood in this one as it stood in all the others, broad and grey and patient, with a faint gold light behind some of its windows where the vergers were setting out the candles for the morning.\n\nIt fell on the castle beside it, on the round keep and the old walls and the great hall where the young gentlemen of the university ate their dinners, though most of them had gone home for Christmas now and the hall was dark.",
-    "metaDescription": "Durham at Christmas, the baker who kept the ovens warm: a rainy Victorian sleep story in one soft British voice, with rain on the cathedral towers.",
+    "metaDescription": "Historic Durham Christmas baking in a lamplit bakehouse: mince pies, spiced loaves and warm ovens, told as a rainy Victorian sleep story in one soft voice.",
     "keepStill": true
   },
   {
