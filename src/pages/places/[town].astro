@@ -136,7 +136,7 @@ const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
       {otherTowns.map((item) => <a href={"/places/" + item.slug + "/"}>{item.name}</a>)}
     </nav>
     <section class="prose">
-      <h2>Listening to a {town.name} sleep story tonight</h2>
+      <h2>Listening to {/^[AEIOU]/.test(town.name) ? "an" : "a"} {town.name} sleep story tonight</h2>
       <p>
         Every Soft Glow Stories night set in {town.name} is designed to be played with the screen face down: set the volume low so the voice sits gently beside the rain, dim the page with Lights down in the header, or set a 30, 60 or 90 minute <a href="/sleep-timer/">sleep timer</a>. The narration fades after an hour and the rain carries on without music or sudden noises.
       </p>

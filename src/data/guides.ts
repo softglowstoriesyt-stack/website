@@ -224,7 +224,7 @@ export const guides: Guide[] = [
     slug: "calm-bedtime-stories",
     title: "Stories to read to fall asleep: calm bedtime stories for tonight",
     metaTitle: "Stories to Read to Fall Asleep: Calm Bedtime Stories & Texts",
-    description: "Calm stories to read to fall asleep, plus a short text to read to fall asleep in bed: quiet bedtime stories to read or listen to, with one soft voice and rain.",
+    description: "Stories to read to fall asleep, right here on the page: two quiet bedtime texts to read in bed, from a Devizes lock cottage and the Wimborne chained library.",
     published: "2026-12-15",
     updated: "2026-12-30",
     nights: ["wimborne-chained-library", "ripon-coaching-inn", "rye-tea-room"],
