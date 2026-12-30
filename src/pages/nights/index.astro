@@ -7,7 +7,7 @@ import { episodes, placeNames, shelves, siteLinks, storyName } from "../../lib/e
 const groups = shelves(episodes.filter((episode) => episode.public !== false));
 const places = placeNames();
 const description =
-  "Every Soft Glow Stories night: rainy Victorian sleep stories by town and theme, with rain, sea, train, snow and long nights. Soft British voice, no music.";
+  "Every Soft Glow Stories night: rainy Victorian sleep stories by town and theme, with rain, sea, night train, snow and long compilations of eight and nine hours. One soft British voice, steady rain at the windows and no music, for bedtime and falling asleep.";
 
 const publicNights = episodes.filter((episode) => episode.public !== false);
 const collectionLd = {
@@ -33,7 +33,7 @@ const collectionLd = {
 
 ---
 
-<Base title="All nights" description={description} jsonLd={collectionLd}>
+<Base title="All nights" documentTitle="All Nights: Rainy Victorian Sleep Stories by Town and Theme" description={description} jsonLd={collectionLd}>
   <div class="wrap" data-catalogue>
     <header class="page-intro" id="places">
       <p class="eyebrow">By place and theme</p>

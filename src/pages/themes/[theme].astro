@@ -24,13 +24,21 @@ const themeTitles: Record<string, string> = {
   inns: "Coaching Inn & Tavern Sleep Stories: Rainy Nights",
   christmas: "Christmas & Winter Sleep Stories: Victorian Nights",
 };
+const themeH1: Record<string, string> = {
+  rain: "Rain sleep stories: rainy Victorian rooms",
+  sea: "Lighthouse and sea sleep stories: rainy harbours",
+  train: "Night train sleep stories: Victorian mail carriages",
+  libraries: "Library and bookshop sleep stories: quiet rooms",
+  inns: "Coaching inn and tavern sleep stories: rainy nights",
+  christmas: "Christmas and winter sleep stories: Victorian nights",
+};
 const themeMeta: Record<string, string> = {
-  rain: "Rainy Victorian sleep stories for bedtime: tea rooms, mills, and rooms with the window shut against the rain. Soft British voice, no music.",
-  sea: "Victorian sleep stories by the sea: harbours, ships' cabins, and a lamp above the water, with rain or waves outside. Soft British voice, no music.",
-  train: "Night train and mail sleep stories: rainy Victorian sorting carriages, stations, and a quiet berth. Soft British voice, no music.",
-  libraries: "Library and bookshop sleep stories: rainy Victorian shelves, bindings, and a lamp left on after closing. Soft British voice, no music.",
-  inns: "Inn and tavern sleep stories: rainy Victorian coaching inns, taverns, and a fire banked for the night. Soft British voice, no music.",
-  christmas: "Christmas and winter Victorian sleep stories: holly, snow, and December rain in quiet British towns. Soft British voice, no music.",
+  rain: "Rain sleep stories for bedtime: rainy Victorian sleep stories set in tea rooms, mills, bakehouses and quiet rooms with the window shut against the rain. One soft British voice, steady rain sounds for sleep, and no music, so each night is easy to fall asleep to.",
+  sea: "Lighthouse and sea sleep stories: Victorian sleep stories by the sea, in harbours, ships' cabins and lighthouse watch rooms, with a lamp above the water and rain or waves outside. One soft British voice, no music, and calm nights for bedtime.",
+  train: "Night train and night mail sleep stories: rainy Victorian sorting carriages, sleeper compartments, stations and quiet platforms, from Carlisle and Edinburgh to Berwick and Bath. One soft British voice, rain on the carriage glass, no music, for bedtime and falling asleep.",
+  libraries: "Library and bookshop sleep stories: rainy Victorian shelves, bindings, chained libraries and a lamp left on after closing, in Exeter, Oxford, Winchester, Wimborne and Norwich. One soft British voice, rain on tall windows, no music, for a calm bedtime.",
+  inns: "Coaching inn and tavern sleep stories, rainy inn nights in Victorian York, Ripon, Cambridge, Chester and Haworth: the last coach gone, a fire banked for the night and rain on the yard. One soft British voice, no music, for bedtime and falling asleep.",
+  christmas: "Christmas and winter sleep stories: Victorian Christmas nights with holly, snow and December rain in quiet British towns such as Berwick, Haworth, Durham and Chester. One soft British voice, no music, for calm December bedtimes.",
 };
 const themeIntro: Record<string, string[]> = {
   rain: [
@@ -118,7 +126,7 @@ const itemList = {
 <Base title={theme.name} documentTitle={documentTitle} description={description} jsonLd={[collection, crumbs, itemList]}>
   <div class="wrap page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / {theme.name}</p>
-    <h1>{theme.slug === "train" ? "Night train sleep stories: Victorian mail carriages" : theme.name}</h1>
+    <h1>{themeH1[theme.slug] ?? theme.name}</h1>
     <p class="lede">{theme.blurb}</p>
     {
       themeIntro[theme.slug] && (

@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { episodes, nightsInTown, placeMatches, storyName, towns } from "../../lib/episodes";
 
-const description = "Every town and city in the Soft Glow Stories catalogue, with the rainy nights and short clips set in each one.";
+const description = "Sleep stories by town: every British town and city in the Soft Glow Stories catalogue, from York and Exeter to Edinburgh and Keswick, with the rainy Victorian sleep stories and short clips set in each one. One soft British voice, rain at the windows, no music.";
 const listed = towns
   .map((town) => ({
     town,
@@ -23,7 +23,7 @@ const crumbs = {
 };
 ---
 
-<Base title="Places" description={description} jsonLd={crumbs}>
+<Base title="Places" documentTitle="Sleep Stories by Town: Rainy Victorian Nights Across Britain" description={description} jsonLd={crumbs}>
   <div class="wrap prose page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / Places</p>
     <p class="eyebrow">Where the nights are set</p>

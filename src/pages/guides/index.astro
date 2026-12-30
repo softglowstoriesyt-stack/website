@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import { guides, type Guide } from "../../data/guides";
 import { cardImage, episodeBySlug } from "../../lib/episodes";
 
-const description = "Short guides for listening at night: rain sounds for sleep, calm bedtime stories, lighthouse, bookshop, inn, Christmas and Scottish nights.";
+const description = "Sleep story guides for listening at night: rain sounds for sleep, calm bedtime stories, stories to fall asleep to, and lighthouse, bookshop, inn, night train, Christmas and Scottish Victorian nights, all in one soft British voice with no music.";
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -265,7 +265,7 @@ const collection = {
 };
 ---
 
-<Base title="Guides" description={description} jsonLd={[collection, crumbs]}>
+<Base title="Guides" documentTitle="Sleep Story Guides: Rain Sounds, Bedtime and Victorian Nights" description={description} jsonLd={[collection, crumbs]}>
   <div class="wrap prose page-intro guides-index" id="guides-top">
     <p class="crumbs"><a href="/">Tonight</a> / Guides</p>
     <p class="eyebrow">Listening</p>

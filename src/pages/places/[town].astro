@@ -38,9 +38,8 @@ const description =
   allTownNights.length + (allTownNights.length === 1 ? " calm night" : " calm nights") +
   (titles ? `, including ${titles}` : "") + ". One soft British voice, steady rain, no music.";
 const metaDescription =
-  `Rainy Victorian sleep stories set in ${town.name}${info ? `, ${info.county}` : ""}: ` +
-  allTownNights.length + (allTownNights.length === 1 ? " calm night" : " calm nights") +
-  ". One soft British voice, steady rain, no music.";
+  description.replace(/ One soft British voice, steady rain, no music\.$/, "") +
+  ` A calm ${town.name} sleep story for bedtime, told in one soft British voice with steady rain at the windows and no music, for falling asleep.`;
 
 const crumbs = {
   "@context": "https://schema.org",
