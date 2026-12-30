@@ -127,6 +127,15 @@ const itemList = {
         </div>
       )
     }
+    {
+      theme.slug === "train" && (
+        <p class="voice-note">
+          Newest on the rails: <a href="/nights/carlisle-night-train/">the last night train to Carlisle in the rain</a>, a dry, lamplit
+          compartment on the overnight train north from Settle, with November rain on the carriage glass outside. Its town page is{" "}
+          <a href="/places/carlisle/">Carlisle nights</a>.
+        </p>
+      )
+    }
     {guide && <p class="voice-note">Guide: <a href={`/guides/${guide.slug}/`}>{guide.title}</a></p>}
     {
       moreGuides.length > 0 && (

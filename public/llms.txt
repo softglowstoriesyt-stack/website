@@ -12,7 +12,7 @@ Soft Glow Stories is a series of slow bedtime stories. Each night is one quiet r
 - [Start here](https://softglowstories.com/start/): where to begin, and answers to common questions
 - [About](https://softglowstories.com/about/): the series, the voice, and what is real
 - [Guides](https://softglowstories.com/guides/): short guides for listening at night
-- [Places](https://softglowstories.com/places/): 28 real British towns with rainy Victorian sleep stories (including [Edinburgh](https://softglowstories.com/places/edinburgh/), [Durham](https://softglowstories.com/places/durham/), [Exeter](https://softglowstories.com/places/exeter/), and [Devizes](https://softglowstories.com/places/devizes/))
+- [Places](https://softglowstories.com/places/): 29 real British towns with rainy Victorian sleep stories (including [Edinburgh](https://softglowstories.com/places/edinburgh/), [Durham](https://softglowstories.com/places/durham/), [Exeter](https://softglowstories.com/places/exeter/), and [Devizes](https://softglowstories.com/places/devizes/))
 - [Sleep timer](https://softglowstories.com/sleep-timer/): free dark-screen 30, 60 or 90 minute bedtime timer
 
 ## Guides
@@ -66,5 +66,6 @@ Soft Glow Stories is a series of slow bedtime stories. Each night is one quiet r
 
 ## Recent nights
 
+- [The Last Night Train to Carlisle in the Rain](https://softglowstories.com/nights/carlisle-night-train/)
 - [The Lock-Keeper of Devizes on a Rainy Night](https://softglowstories.com/nights/devizes-locks/)
 - [A Rainy Night at the Late Letter Window in Edinburgh](https://softglowstories.com/nights/edinburgh-late-letter-window/)

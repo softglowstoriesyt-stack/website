@@ -433,6 +433,7 @@ export const towns = [
   { slug: "wimborne", name: "Wimborne", match: "wimborne" },
   { slug: "ripon", name: "Ripon", match: "ripon" },
   { slug: "hawes", name: "Hawes", match: "hawes" },
+  { slug: "carlisle", name: "Carlisle", match: "carlisle" },
 ] as const;
 
 /**

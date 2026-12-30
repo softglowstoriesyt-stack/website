@@ -213,6 +213,15 @@ export const placeDetails: Record<string, PlaceInfo> = {
     ],
     guides: ["southern-england-sleep-stories", "village-sleep-stories", "rain-sounds-for-sleep"],
   },
+  carlisle: {
+    county: "Cumbria",
+    region: "North West England",
+    intro: [
+      "Carlisle stands where the River Eden runs toward the Solway Firth, an old border city whose red sandstone Citadel Station has welcomed trains from the south since the Victorian years. The Settle and Carlisle line comes down the Eden Valley to reach it, crossing high moorland and long stone viaducts on the way.",
+      "Our Carlisle sleep story rides the last north-bound train of a November night in 1891. A retired railway surveyor sits in a dry, lamplit sleeping compartment while steady rain falls on the carriage glass outside, from Settle and Ribblehead down to the long quiet halt under the glass roof of Citadel Station. One soft British voice, steady rain, and no music.",
+    ],
+    guides: ["night-train-sleep-stories", "scottish-and-northern-sleep-stories", "rain-sounds-for-sleep"],
+  },
   keswick: {
     county: "Cumbria",
     region: "Lake District",
