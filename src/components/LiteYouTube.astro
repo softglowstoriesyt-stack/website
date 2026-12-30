@@ -12,8 +12,13 @@ interface Props {
   depth?: boolean;
   /** Hide the "Off" chip, for the dedicated sleep timer page. */
   hideOff?: boolean;
+  /**
+   * Night pages: put the real YouTube player in the page from the start, visible without a click,
+   * so the page can appear in Google video results. Nothing plays until the listener presses play.
+   */
+  inline?: boolean;
 }
-const { id, title, playLabel = "Play", timerDefault = "0", eager = false, poster, posterAlt = "", posterFocus, depth = false, hideOff = false } = Astro.props;
+const { id, title, playLabel = "Play", timerDefault = "0", eager = false, poster, posterAlt = "", posterFocus, depth = false, hideOff = false, inline = false } = Astro.props;
 const preview = poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const chips = [
   { value: "0", label: "Off" },
@@ -26,6 +31,17 @@ const chips = [
 
 <div class="listen">
   <div class="embed" data-youtube={id}>
+    {inline ? (
+      <iframe
+        src={"https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1"}
+        title={title}
+        width="1280"
+        height="720"
+        loading="eager"
+        allow="encrypted-media; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    ) : (
     <img src={preview} alt={posterAlt} width="1280" height="720" loading={eager ? "eager" : "lazy"} decoding="async" data-depth={depth ? "" : undefined} style={posterFocus ? "object-position: " + posterFocus : undefined} />
     <button type="button" class="play play-poster" data-title={title}>
       <span class="play-disc" aria-hidden="true"></span>
@@ -40,6 +56,7 @@ const chips = [
         allow="encrypted-media; picture-in-picture"
         allowfullscreen></iframe>
     </noscript>
+    )}
   </div>
   <div class="listen-tools">
     <button type="button" class="timer-toggle" data-timer-toggle aria-expanded="false">Sleep timer</button>

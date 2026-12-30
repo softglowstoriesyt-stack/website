@@ -109,7 +109,7 @@ const videoLd: Record<string, unknown> = {
   description: schemaDescription,
   thumbnailUrl: [thumb, `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`],
   uploadDate: episode.publishedAt ?? `${episode.published}T00:30:00+00:00`,
-  embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeId}`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeId}?enablejsapi=1`,
   contentUrl: youtubeWatchUrl(episode.youtubeId),
   url: pageUrl,
   inLanguage: "en-GB",
@@ -260,6 +260,7 @@ const themeLine = episode.themes
         posterAlt={imageAlt(episode)}
         posterFocus={posterFocus[episode.slug]}
         timerDefault={episode.kind === "compilation" ? "end" : "0"}
+        inline
       />
       <p class="subscribe-row">
         <SubscribeButton />
