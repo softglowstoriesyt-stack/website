@@ -92,6 +92,12 @@ const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
       info && (
         <div class="prose">
           {info.intro.map((p) => <p>{p}</p>)}
+          {town.slug === "york" && (
+            <p>
+              Read the opening of <a href="/nights/york-coaching-inn/#story-opening">the rainy inn sleep story from York</a>,
+              then listen as Mrs Hannah Harker closes the Grey Mare for the night.
+            </p>
+          )}
           {town.slug === "durham" && (
             <p>
               The night itself, <a href="/nights/durham-bakehouse/">historic Durham Christmas baking</a> in the
