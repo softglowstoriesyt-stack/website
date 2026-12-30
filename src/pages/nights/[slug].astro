@@ -129,7 +129,19 @@ const crumbsLd = {
 };
 
 // The unlisted old Edinburgh night mail stays out of video markup, as it stays out of listings and sitemaps.
-const jsonLd: Record<string, unknown>[] = isPublic ? [videoLd, crumbsLd] : [crumbsLd];
+const webPageLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: publicName,
+  description,
+  url: pageUrl,
+  inLanguage: "en-GB",
+  datePublished: episode.publishedAt ?? episode.published,
+  dateModified: nightModified && nightModified > episode.published ? nightModified : episode.published,
+  primaryImageOfPage: new URL(shareImage ? ownCard : banner, Astro.site).href,
+  isPartOf: { "@type": "WebSite", name: "Soft Glow Stories", url: "https://softglowstories.com/" },
+};
+const jsonLd: Record<string, unknown>[] = isPublic ? [videoLd, crumbsLd, webPageLd] : [crumbsLd];
 if (isPublic && episode.spotifyUrl?.includes("/episode/")) {
   const podcast: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -163,13 +175,6 @@ if (isPublic && episode.spotifyUrl?.includes("/episode/")) {
 const about = paragraphs(episode.description).filter((paragraph) => paragraph !== episode.summary);
 const opening = storyParagraphs(episode);
 
-/** First three sentences of the full story opening, for the short teaser above the player. */
-function openingExcerpt(text: string, count = 3): string {
-  const flat = text.replace(/\s+/g, " ").trim();
-  const sentences = flat.match(/[^.!?]+[.!?]+(?:["”’])?/g);
-  if (!sentences) return flat;
-  return sentences.slice(0, count).map((sentence) => sentence.trim()).join(" ");
-}
 const spotify = spotifyHref(episode);
 
 const town = townFor(episode);
@@ -272,7 +277,7 @@ const themeLine = episode.themes
       episode.storyOpening?.trim() && (
         <section class="story reading" id="story-opening">
           <h2>The story opening</h2>
-          <p>{openingExcerpt(episode.storyOpening)}</p>
+          {paragraphs(episode.storyOpening).map((paragraph) => <p>{paragraph}</p>)}
         </section>
       )
     }
@@ -418,6 +423,26 @@ const themeLine = episode.themes
           <a href="/guides/night-train-sleep-stories/">night train sleep stories</a> and the{" "}
           <a href="/themes/train/">train and mail nights</a>.
         </p>
+      )
+    }
+    {
+      episode.slug === "york-coaching-inn" && (
+        <section class="prose" style="margin-top:1.6rem;">
+          <h2>What you hear in this rainy inn sleep story</h2>
+          <p>
+            This rainy inn sleep story follows Mrs Hannah Harker as she closes the Grey Mare, an invented coaching inn just inside Micklegate Bar in York, in November 1889.
+            She banks the parlour stove, tends the lamps, puts away the boots and closes the ledger. One soft British voice tells the story with no music, then rain heard through the windows carries on alone.
+          </p>
+          <h2>More rainy inn sleep stories</h2>
+          <p>
+            For another night at an inn, try{" "}
+            <a href="/nights/ripon-coaching-inn/">the coaching inn on Ripon's Market Place</a> or{" "}
+            <a href="/nights/cambridge-tavern/">the rainy tavern in Cambridge</a>.{" "}
+            <a href="/nights/haworth-snowed-in/">The village inn at Haworth</a> stays by the fire while snow falls outside.
+            See all the <a href="/guides/coaching-inn-and-tavern-sleep-stories/">coaching inn and tavern sleep stories</a>, or find out{" "}
+            <a href="/guides/a-sleep-story/">how to fall asleep to a sleep story</a>.
+          </p>
+        </section>
       )
     }
     {

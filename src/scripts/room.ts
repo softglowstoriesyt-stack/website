@@ -216,6 +216,8 @@ function bindExistingFrame(embed: HTMLElement, iframe: HTMLIFrameElement) {
       root.querySelectorAll<HTMLButtonElement>("[data-timer-value]").forEach((other) => {
         other.setAttribute("aria-pressed", other === chip ? "true" : "false");
       });
+      // Show the chosen timer at once; the YouTube player can take a few seconds to become ready.
+      writeStatus();
       if (choice() !== "0") await ensurePlayer();
       schedule();
     });
