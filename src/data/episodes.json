@@ -1,5 +1,83 @@
 [
   {
+    "youtubeId": "Rkq8xVIcKXk",
+    "kind": "night",
+    "night": 44,
+    "slug": "carlisle-night-train",
+    "title": "The Last Night Train to Carlisle in the Rain | Victorian Sleep Story",
+    "seoTitle": "The Last Night Train to Carlisle in the Rain | Sleep Story",
+    "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
+    "published": "2026-12-30",
+    "publishedAt": "2026-12-30T02:30:18+02:00",
+    "durationSeconds": 6300,
+    "lengthLabel": "1 h 45 min",
+    "themes": [
+      "rain",
+      "train"
+    ],
+    "place": "Carlisle",
+    "year": 1891,
+    "summary": "Rain on a timber sleeping compartment of the overnight Midland train bound for Carlisle, one brass lamp swinging gently above the green baize table.",
+    "description": "Cumberland and the Yorkshire Dales, 1891. Carlisle, Citadel Station, Settle, Ribblehead, Dentdale, the Eden Valley, and the River Eden are real; Edward Halstead and the compartment ledger are invented.\n\nRain ticking against the mahogany window frame, the low hush of the steam heater beneath the seat, a leather Gladstone bag on the rack, distant station lamps passing in the mist, a mug of lukewarm tea poured from a wicker flask, and the long quiet halt under the glass roof of Carlisle. The voice fades at 57:48 and the rain carries on alone to 1:45.",
+    "opening": "Rain on a timber sleeping compartment of the overnight Midland train bound for Carlisle, one brass lamp swinging gently above the green baize table.\n\nTonight on the Settle and Carlisle line: rain on the carriage glass as the last north-bound train climbs past Ribblehead and descends the Eden Valley, and a retired railway surveyor checks his brass pocket timetable, warms his boots on a tin foot-warmer, and listens to the rain settle over Citadel Station.",
+    "settle": "Carlisle, 1891. Rain on the carriage glass of the last train north from Settle. A long quiet halt under the glass roof of Citadel Station. Set the phone face down.",
+    "voiceFadesAt": "57:48",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "The Last Train to Carlisle"
+      },
+      {
+        "at": "8:55",
+        "title": "Leaving Settle in the Rain"
+      },
+      {
+        "at": "17:24",
+        "title": "Across Ribblehead in the Dark"
+      },
+      {
+        "at": "24:27",
+        "title": "The Brass Timetable and the Foot-Warmer"
+      },
+      {
+        "at": "31:51",
+        "title": "Down the Eden Valley"
+      },
+      {
+        "at": "37:46",
+        "title": "Through the Wet Woods of Lazonby"
+      },
+      {
+        "at": "42:20",
+        "title": "Armathwaite and the River Eden"
+      },
+      {
+        "at": "46:15",
+        "title": "Approaching the Lights of Carlisle"
+      },
+      {
+        "at": "48:28",
+        "title": "Under the Glass Roof at Citadel Station"
+      },
+      {
+        "at": "53:00",
+        "title": "A Night Train Gone to Sleep"
+      },
+      {
+        "at": "57:48",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n44",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/carlisle-night-train.webp",
+    "storyOpening": "Mr Edward Halstead lays his brass timetable beside a tin foot-warmer on the north-bound Midland train to Carlisle, November rain slanting past Settle Station while one gold lamp glows inside his compartment. Inside the warm mahogany carriage, Mr Edward Halstead settles quietly for the evening run.\n\nOutside the mahogany frame, the Yorkshire Dales lie wrapped in grey mist and steady rain. Wet stone walls run along the embankment, shining faintly wherever the carriage lamps throw a strip of amber across the grass. High above the viaduct at Ribblehead, low cloud drifts across the moor, and every gutter along the station platforms ahead carries a soft, even trickle into the dark. Inside the compartment, the air is dry and warm, smelling faintly of woollen upholstery, cedar panelling, and hot water from the copper foot-warmer resting beneath the rug. The rain taps steadily on the outer pane, keeping an unhurried rhythm as the line turns north toward the Eden Valley.\n\nIt is a little past nine o'clock on a mild November evening in eighteen ninety-one, the sort of late-autumn night in the north of England when the wind has died away altogether and only a soft, vertical rain remains, falling from low cloud onto limestone, slate, and iron rail alike. There is no haste anywhere along the platform at Settle. The day's market crowds went home hours ago. The milk churns and parcel baskets have already been stacked inside the luggage van behind the tender, their wicker lids fastened neatly with leather straps. Only three passengers boarded here for the overnight run north to Carlisle, and the other two chose carriages farther back along the train, leaving Edward Halstead entirely to himself in the second compartment of the first-class bogie coach.",
+    "metaDescription": "The last night train to Carlisle: a rainy Victorian sleep story in a quiet sleeping compartment, with rain on the carriage glass from Settle to Carlisle."
+  },
+  {
     "youtubeId": "NsfESGL5mxw",
     "kind": "night",
     "night": 40,
