@@ -118,7 +118,7 @@ const itemList = {
 <Base title={theme.name} documentTitle={documentTitle} description={description} jsonLd={[collection, crumbs, itemList]}>
   <div class="wrap page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / {theme.name}</p>
-    <h1>{theme.name}</h1>
+    <h1>{theme.slug === "train" ? "Night train sleep stories: Victorian mail carriages" : theme.name}</h1>
     <p class="lede">{theme.blurb}</p>
     {
       themeIntro[theme.slug] && (
