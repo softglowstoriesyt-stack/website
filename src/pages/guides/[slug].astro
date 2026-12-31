@@ -142,6 +142,12 @@ const renderParagraph = (text: string) =>
 /** Stable anchor for each heading, so readers can jump straight to a section. */
 const headingId = (heading: string) =>
   heading.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const directGuideLinks: Record<string, { href: string; label: string }[]> = {
+  "sleep-stories-on-amazon-music": [
+    { href: "https://music.amazon.com/podcasts/5c19185e-2c98-48d6-b8f8-56db4b86cd58", label: "Open Soft Glow Stories on Amazon Music" },
+  ],
+};
+const directLinks = directGuideLinks[guide.slug] ?? [];
 // Search titles stay as written (no brand suffix) so they are not cut off in results.
 const documentTitle = guide.metaTitle ?? undefined;
 ---
@@ -172,7 +178,7 @@ const documentTitle = guide.metaTitle ?? undefined;
       )
     }
     <div data-guide-body>
-      {guide.paragraphs.map((paragraph) => (paragraph.startsWith("## ") ? <h2 id={headingId(paragraph.slice(3))}>{paragraph.slice(3)}</h2> : <p set:html={renderParagraph(paragraph)} />))}
+      {guide.paragraphs.map((paragraph, index) => (<><Fragment>{paragraph.startsWith("## ") ? <h2 id={headingId(paragraph.slice(3))}>{paragraph.slice(3)}</h2> : <p set:html={renderParagraph(paragraph)} />}</Fragment>{index === 0 && directLinks.map((link) => <p><a href={link.href} rel="noopener">{link.label}</a></p>)}</>))}
       <p>
         {guide.close}{" "}
         {
@@ -189,7 +195,7 @@ const documentTitle = guide.metaTitle ?? undefined;
     {
       guide.youtube?.length ? (
         <section class="guide-youtube" aria-labelledby="guide-youtube-title">
-          <h2 id="guide-youtube-title">Listen on YouTube</h2>
+          <h2 id="guide-youtube-title">{guide.slug === "sleep-stories-on-amazon-music" ? "Listen on Amazon Music or YouTube" : "Listen on YouTube"}</h2>
           <ul class="guide-list">
             {guide.youtube.map((link) => (
               <li>
@@ -204,6 +210,9 @@ const documentTitle = guide.metaTitle ?? undefined;
     <p class="subscribe-row">
       <SubscribeButton />
     </p>
+    {guide.slug === "stop-youtube-autoplay-after-a-sleep-story" && (
+      <p class="guide-notes voice-note">Source for the device settings: <a href="https://support.google.com/youtube/answer/6327615?hl=en" rel="noopener">YouTube Help, Autoplay videos</a>, checked 31 December 2026.</p>
+    )}
     {
       sleepNotes.length > 0 && (
         <p class="guide-notes voice-note">
