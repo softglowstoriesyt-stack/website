@@ -59,6 +59,8 @@ interface Props {
 }
 
 const { episode } = Astro.props;
+const relatedCollections: Record<string, string[]> = {"durham-bakehouse": ["victorian-food-and-drink-sleep-stories"], "scarborough-bakehouse": ["victorian-food-and-drink-sleep-stories"], "hawes-dairy": ["victorian-food-and-drink-sleep-stories"], "rye-tea-room": ["victorian-food-and-drink-sleep-stories"], "harrogate-tea-room": ["victorian-food-and-drink-sleep-stories"], "essex-tide-mill": ["victorian-food-and-drink-sleep-stories"], "devizes-locks": ["victorian-food-and-drink-sleep-stories"], "lincoln-clockmaker": ["victorian-lighting-sleep-stories"], "grasmere-cottage": ["victorian-lighting-sleep-stories"], "exeter-bookshop": ["victorian-lighting-sleep-stories"], "wimborne-chained-library": ["victorian-lighting-sleep-stories"], "dundee-lighthouse": ["victorian-lighting-sleep-stories"], "edinburgh-late-letter-window": ["victorian-lighting-sleep-stories"]};
+const collectionGuides = (relatedCollections[episode.slug] ?? []).map((slug) => guides.find((guide) => guide.slug === slug)).filter((guide) => guide !== undefined);
 const fullNight = episodeById(episode.fullNightId);
 const shortVersions = episodes.filter((item) => item.kind === "short" && item.fullNightId === episode.id && item.public !== false);
 const related = relatedEpisodes(episode);
@@ -443,6 +445,20 @@ const themeLine = episode.themes
             <a href="/guides/a-sleep-story/">how to fall asleep to a sleep story</a>.
           </p>
         </section>
+      )
+    }
+    {
+      collectionGuides.length > 0 && (
+        <p class="voice-note">
+          This night also belongs to:{" "}
+          {collectionGuides.map((guide, index) => (
+            <>
+              {index > 0 && " and "}
+              <a href={"/guides/" + guide.slug + "/"}>{guide.slug === "victorian-food-and-drink-sleep-stories" ? "Victorian food and drink sleep stories" : "Victorian lighting sleep stories by lamplight"}</a>
+            </>
+          ))}
+          .
+        </p>
       )
     }
     {

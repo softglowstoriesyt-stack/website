@@ -13,6 +13,8 @@ export type Episode = {
   /** Exact YouTube title. */
   title: string;
   seoTitle: string;
+  /** Optional shorter <title> used only for search results; does not change displayed story names. */
+  searchTitle?: string;
   youtubeId: string;
   /** Spotify episode URL when one exists. Empty uses the show. */
   spotifyUrl: string;
@@ -203,6 +205,7 @@ export function storyName(episode: Episode): string {
 }
 
 export function documentTitle(episode: Episode): string {
+  if (episode.searchTitle) return episode.searchTitle;
   if (episode.seoTitle && episode.seoTitle !== episode.title) return episode.seoTitle;
   return `${episode.title} | Rain Sleep Story, Soft British Voice`;
 }

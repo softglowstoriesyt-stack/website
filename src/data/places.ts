@@ -22,7 +22,7 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Rye rises on a sandstone hill above Romney Marsh, a tight web of cobbled lanes, timber-framed houses, and old red-brick chimneys that once looked straight out to the Channel. When December rain comes off the marsh, the lanes empty early and the lamps behind small-paned windows throw a quiet yellow light across the cobbles.",
       "Our Rye bedtime nights settle inside a dry, warm room while the rain gathers on the windowpane outside. One soft British voice describes ordinary evening work finished without hurry, with no music and no sudden sounds, before leaving the rain to run on into the night.",
     ],
-    guides: ["tea-room-sleep-stories", "southern-england-sleep-stories", "christmas-sleep-stories"],
+    guides: ["tea-room-sleep-stories", "southern-england-sleep-stories", "christmas-sleep-stories", "victorian-food-and-drink-sleep-stories"],
   },
   chester: {
     county: "Cheshire",
@@ -85,7 +85,7 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Durham sits on a wooded peninsula looped by the River Wear, with narrow cobbled lanes climbing toward the Norman cathedral and castle. In Victorian Decembers, small bakehouses tucked below the cathedral walls stayed warm late into the night, turning out spiced loaves and mince pies while winter rain fell outside.",
       "Our Durham sleep story brings you into that lamplit bakehouse after the street has gone quiet: dry stone floor, warm ovens, and rain against the window glass. One soft British voice narrates without hurry or music, then fades so the rain carries on.",
     ],
-    guides: ["bakehouse-sleep-stories", "christmas-sleep-stories", "cathedral-and-minster-town-sleep-stories"],
+    guides: ["bakehouse-sleep-stories", "christmas-sleep-stories", "cathedral-and-minster-town-sleep-stories", "victorian-food-and-drink-sleep-stories"],
   },
   haworth: {
     county: "West Yorkshire",
@@ -130,7 +130,7 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Lincoln rises steeply up Steep Hill to the triple towers of its cathedral, overlooking the wide flats of the Witham valley. In nineteenth-century workshops along the hill, clockmakers and craftsmen worked beneath a single brass lamp long after rain had emptied the cobbles.",
       "Our Lincoln sleep story settles inside a dry clockmaker's workshop as rain falls against the windowpane and the quiet work of the evening finishes. One soft British voice, steady rain, and no music leave your mind free to let go.",
     ],
-    guides: ["midlands-and-lincolnshire-sleep-stories", "victorian-workshop-and-craft-sleep-stories", "cathedral-and-minster-town-sleep-stories"],
+    guides: ["midlands-and-lincolnshire-sleep-stories", "victorian-workshop-and-craft-sleep-stories", "cathedral-and-minster-town-sleep-stories", "victorian-lighting-sleep-stories"],
   },
   grasmere: {
     county: "Cumbria",
@@ -139,7 +139,7 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Grasmere lies in a ring of slate fells in the heart of the Lake District, where cloud and soft rain arrive quietly over the water. A stone cottage with a banked peat fire and a single oil lamp feels doubly sheltered once dusk closes in across the valley.",
       "Our Grasmere sleep story stays beside the hearth in a dry Lake District cottage while steady rain runs down the small windowpanes. Told in one soft British voice with no music, it fades gently so the rain can carry you through the night.",
     ],
-    guides: ["lake-district-sleep-stories", "fireside-and-hearth-sleep-stories", "village-sleep-stories"],
+    guides: ["lake-district-sleep-stories", "fireside-and-hearth-sleep-stories", "village-sleep-stories", "victorian-lighting-sleep-stories"],
   },
   bristol: {
     county: "Bristol",
@@ -247,7 +247,7 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Wimborne Minster is a calm Dorset market town gathered around its twin-towered minster church, home to one of England's oldest chained libraries. When rain settles onto the lead roofs overhead, the small upper reading room feels hushed, dry, and far removed from the busy world.",
       "Our Wimborne sleep story stays inside that lamplit chained library as rain taps steadily on the leads and window glass. Read in one soft British voice with no music, it is one of the calmest rooms in the series.",
     ],
-    guides: ["library-and-bookshop-sleep-stories", "cathedral-and-minster-town-sleep-stories", "calm-bedtime-stories"],
+    guides: ["library-and-bookshop-sleep-stories", "cathedral-and-minster-town-sleep-stories", "calm-bedtime-stories", "victorian-lighting-sleep-stories"],
   },
   ripon: {
     county: "North Yorkshire",
@@ -265,6 +265,6 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Hawes sits high in Wensleydale in the Yorkshire Dales, a stone market town surrounded by dry-stone walls, pastures, and wide northern skies. On a wet Victorian evening, a lamplit dairy with clean flagstones and wooden shelves feels warm, dry, and deeply peaceful.",
       "Our Hawes sleep story stays inside that quiet Wensleydale dairy as steady Dales rain falls against the windowpanes outside. One soft British voice narrates without hurry or music, then fades to leave the rain alone.",
     ],
-    guides: ["yorkshire-sleep-stories", "village-sleep-stories", "rain-sounds-for-sleep"],
+    guides: ["yorkshire-sleep-stories", "village-sleep-stories", "rain-sounds-for-sleep", "victorian-food-and-drink-sleep-stories"],
   },
 };
