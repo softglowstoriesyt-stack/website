@@ -1,5 +1,83 @@
 [
   {
+    "youtubeId": "8PbKnRVF_-0",
+    "kind": "night",
+    "night": 45,
+    "slug": "oban-harbour-inn",
+    "title": "New Year's Eve at an Oban Harbour Inn, Rain on the Bay | Victorian Sleep Story",
+    "seoTitle": "New Year's Eve at an Oban Harbour Inn | Sleep Story",
+    "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
+    "published": "2027-01-01",
+    "publishedAt": "2027-01-01T02:30:35+02:00",
+    "durationSeconds": 6300,
+    "lengthLabel": "1 h 45 min",
+    "themes": [
+      "rain",
+      "sea"
+    ],
+    "place": "Oban",
+    "year": 1894,
+    "summary": "Rain on a stone harbour inn along Corran Esplanade in Oban on New Year's Eve, 1894, one warm oil lamp burning beside the deep window overlooking the bay.",
+    "description": "Argyllshire, Scotland, 31 December 1894. Oban, Oban Bay, Kerrera, Corran Esplanade, the North Pier, and the Sound of Kerrera are real; Duncan MacRae and the Anchor and Peat Inn are invented.\n\nRain drumming softly on slate sills above Oban Bay, harbour lanterns reflected in the dark water toward Kerrera, a simmering kettle on the hob, thick woollen blankets aired in the upper parlour, a quiet ledger closed on 1894, and the steady coastal rain carrying on into January. The voice fades at 58:19 and the rain carries on alone to 1:45.",
+    "opening": "Rain on a stone harbour inn along Corran Esplanade in Oban on New Year's Eve, 1894, one warm oil lamp burning beside the deep window overlooking the bay.\n\nTonight in Oban: Atlantic winter rain tapping against the harbour inn glass on the last night of 1894, the mail steamer safely moored at the North Pier, and an elderly innkeeper banks the peat hearth, sets out clean stoneware mugs for the harbour pilots, and listens to the rain greet the new year.",
+    "settle": "Oban, 1894. Atlantic winter rain on the harbour inn glass on the last night of the year. The mail steamer safely moored at the North Pier. Set the phone face down.",
+    "voiceFadesAt": "58:19",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "New Year's Eve 1894 in Oban"
+      },
+      {
+        "at": "7:49",
+        "title": "Rain over Oban Bay and Kerrera"
+      },
+      {
+        "at": "14:41",
+        "title": "The Mail Steamer at the North Pier"
+      },
+      {
+        "at": "20:38",
+        "title": "Stoneware Mugs for the Harbour Pilots"
+      },
+      {
+        "at": "26:13",
+        "title": "Banking the Peat Hearth"
+      },
+      {
+        "at": "31:57",
+        "title": "Airing the Upper Parlour"
+      },
+      {
+        "at": "37:59",
+        "title": "Closing the 1894 Inn Ledger"
+      },
+      {
+        "at": "43:21",
+        "title": "Midnight Rain Along Corran Esplanade"
+      },
+      {
+        "at": "48:21",
+        "title": "Turning Down the Brass Lamp"
+      },
+      {
+        "at": "53:05",
+        "title": "A Harbour Inn Gone to Sleep"
+      },
+      {
+        "at": "58:19",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n45",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/oban-harbour-inn.webp",
+    "storyOpening": "Mr Duncan MacRae banks the peat fire beside the rain-streaked window of his stone harbour inn in Oban, one gold lamp burning over the quiet bay on New Year's Eve. Inside the warm parlour, Mr Duncan MacRae closes the year's ledger.\n\nOut beyond the North Pier, the Sound of Kerrera lies dark and calm beneath a steady western rain. The masts of the winter mail steamer sway gently beside the wet granite quays, their riding lights drawing pale amber ribbons across the tide. Along the curved sweep of Corran Esplanade, shop shutters are bolted for the last night of the year, and rain runs smoothly from the slate eaves into the stone gutters. Inside the inn parlour, the walls are thick against the coastal air, the brass kettle hums softly on the hob, and the warm peat glow settles over the dry floorboards while the harbour clock waits for midnight.\n\nIt is Monday, the thirty-first of December, eighteen ninety-four, and Oban has settled early into the dark. On a west-coast night in winter, the daylight never stays long enough to grow proud of itself; by half past three the grey sky over Mull had already lowered into the Firth of Lorn, and by four o'clock the first fine Atlantic rain was tapping on the slates along George Street and darkening the stone seawall all the way round the bay. Nobody in Oban minds a wet Hogmanay. A dry frost is all very well for inland towns where folk have nothing better to look at than their own chimneys, but a harbour town understands rain as an old neighbour who arrives without knocking and stays as long as the wind holds to the west. Tonight the wind is scarcely a wind at all—only a slow, salt-soft drift off the Sound, just enough to carry the rain in an even, patient slant against the glass, with no gust in it, no rattle at the casements, and nothing to trouble a moored hull or a sleeping roof.",
+    "metaDescription": "New Year's Eve at an Oban harbour inn: a rainy Victorian sleep story with rain on the bay, a warm peat hearth and an old innkeeper by the window. A calm Oban sleep story of 1 hour 45 minutes for bedtime and falling asleep, with rain at the window and no music."
+  },
+  {
     "youtubeId": "Rkq8xVIcKXk",
     "kind": "night",
     "night": 44,
