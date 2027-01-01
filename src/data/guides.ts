@@ -2043,7 +2043,7 @@ export const guides: Guide[] = [
     metaTitle: "Stories to Listen to While Falling Asleep: Calm Audio",
     description: "Stories to listen to while falling asleep: slow audio bedtime stories with one soft British voice and steady rain, no music, where to listen for free, and a simple way to listen tonight. If you would rather read, four stories to read are on their own page.",
     published: "2026-12-28",
-    updated: "2026-12-31",
+    updated: "2027-01-01",
     nights: [
       "lending-library",
       "exeter-bookshop",
@@ -2074,6 +2074,8 @@ export const guides: Guide[] = [
       "If you would rather not look at anything at all, listening is the simpler choice. Start the story, turn the screen face down or let it go dark, and let the voice do the rest.",
       "## Where to listen to stories while falling asleep",
       "You can listen to these stories in several places. Each night has its own page on this site, with a player, a sleep timer and the opening of the story to read. The same nights are on YouTube, and the show is on Spotify, Apple Podcasts and Amazon Music, so you can use the app you already have at bedtime. The [links page](/links/) gathers them in one place. For a podcast app, [how to use a sleep timer](/guides/how-to-use-a-sleep-timer/) shows where the timer is, and [sleep stories on a TV](/guides/sleep-stories-on-a-tv/) covers listening from across the room.",
+      "## A short passage to hear the pace",
+      "This is how the lending library night begins, so you can hear how slowly a story to listen to moves before you press play: “The rain had already decided the hour in Saltwick-on-Stour. It came down Bell Lane without hurry. It filled the ruts between the cobbles. It found the windows of the parish lending library and stayed. The sound was steady.” The rest of the opening is on [the lending library night page](/nights/lending-library/), and every other night page has its own opening to read.",
       "## Quiet rooms to listen to tonight",
       "In [the lending library](/nights/lending-library/) in Saltwick-on-Stour, Miss Ada Halley closes the card drawers and sets the reading room straight while rain falls outside. It is the first room in the series and a gentle place to begin.",
       "At [the bookshop by Exeter Cathedral](/nights/exeter-bookshop/), Mr Silas Harford tidies the counter by lamplight, with rain in the Close. At [the Rye tea room](/nights/rye-tea-room/), Miss Harriet Ashdown puts the cups away after closing, and one gold lamp stays in the bow window.",
