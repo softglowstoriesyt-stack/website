@@ -203,5 +203,53 @@
     "imageCaption": "A dim bedroom at midnight, low embers and rain on the window.",
     "listen": "dark-screen-rainy-nights",
     "updated": "2026-12-29"
+  },
+  {
+    "slug": "rain-sounds-without-thunder-and-sleep-stories-with-no-music",
+    "title": "Rain sounds without thunder and sleep stories with no music",
+    "description": "Rain sounds without thunder for when you want no voice, or sleep stories with no music when you would like a quiet voice first. How to choose for tonight.",
+    "date": "2027-01-01",
+    "draft": false,
+    "paragraphs": [
+      "Some evenings you would like a voice to keep you company for a while. On others, even a quiet voice feels like something to listen to, and rain alone is enough. This note helps you choose between rain sounds without thunder and sleep stories with no music, before you turn the light down.",
+      "## When you want rain sounds without thunder",
+      "If you already feel drowsy, begin with the rain itself. [Rain on an Exeter Bookshop Window](/nights/exeter-bookshop-rain/) is nine hours of rain on a bookshop window, with one lamp lit inside. It has no spoken story, no music and no thunder. The room stays dry, and the rain is heard through the glass.",
+      "Thunder changes the sound suddenly, which is one reason steady rain is often the gentler choice when you wake easily. The guide to [rain sounds with or without thunder](/guides/rain-sounds-with-or-without-thunder/) compares the two in more detail.",
+      "## When you would like a sleep story with no music",
+      "If your thoughts are still busy, start with one soft British voice. Every narrated Soft Glow Stories night stays with one room and the small things being finished there. There is no plot to follow, and no music underneath the words.",
+      "In [the Rye tea room](/nights/rye-tea-room/), the last customers have left, the cups are washed and set to dry, and lemon cake waits for the morning. The voice fades after about 1 hour 12 minutes, and the rain carries on alone until the end of the two-hour night. In [the Grasmere cottage](/nights/grasmere-cottage/), there is a settle by the fire and a quiet book; the voice fades after about 1 hour 28 minutes of a night that runs for 2 hours 10 minutes.",
+      "If you would like to compare more rooms, the guide to [sleep stories without music](/guides/sleep-stories-without-music/) lists several, along with the time each voice fades.",
+      "## Set the sound once",
+      "Keep the volume low. With a story, the voice should be just clear enough to follow if you choose to listen, with the rain soft behind it. Then put the phone face down or let the screen go dark. There is nothing you need to watch, and no need to go back for a part you missed.",
+      "## Decide how the night will end",
+      "The [sleep timer](/sleep-timer/) on this website can pause a recording after thirty, sixty or ninety minutes. Set it before you settle down if you would like silence later. If you would rather leave the rain playing, you do not need a timer.",
+      "To keep another video with different sounds from starting afterwards, open a single night rather than a mixed playlist, and see how to [stop YouTube autoplay](/guides/stop-youtube-autoplay-after-a-sleep-story/).",
+      "## If you wake later",
+      "If the rain is still playing, there is nothing to do. If the room is silent and you would like rain again, the Exeter bookshop window begins with rain only, without a voice. You can choose differently from one night to the next; neither choice is the right one for every evening.",
+      "Listen only when it is safe to fall asleep. Press play, lights down."
+    ],
+    "related": [
+      {
+        "href": "/guides/rain-sounds-with-or-without-thunder/",
+        "label": "Guide: rain with or without thunder"
+      },
+      {
+        "href": "/guides/sleep-stories-without-music/",
+        "label": "Guide: sleep stories without music"
+      },
+      {
+        "href": "/nights/exeter-bookshop-rain/",
+        "label": "Rain on an Exeter Bookshop Window"
+      },
+      {
+        "href": "/nights/rye-tea-room/",
+        "label": "The Rye Tea Room on a December Night"
+      }
+    ],
+    "image": "/images/notes/a-lamp-and-the-rain.webp",
+    "imageAlt": "A small brass oil lamp glowing on a dark oak bedside table beside a leaded-glass window, with steady rain on the dark glass outside.",
+    "imageCaption": "A bedside oil lamp, and rain on the leaded glass outside.",
+    "listen": "exeter-bookshop-rain",
+    "updated": "2027-01-01"
   }
 ]

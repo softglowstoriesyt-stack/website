@@ -267,9 +267,52 @@ const collection = {
     })),
   },
 };
+const guideFaqSource: { q: string; a: string }[] = [
+  {
+    "q": "Where should I begin if this is my first visit?",
+    "a": "Begin with the six featured guides under Start here, which cover rain and soundscapes, bedtime stories, listening with the screen off, Victorian places, stories with no music, and how to use a sleep story. You can also go straight to [all nights](/nights/) and listen."
+  },
+  {
+    "q": "How do I find a guide about a particular topic?",
+    "a": "Use the keyword filter to search for a word such as rain, York or timer, or choose a theme. The guides are grouped into rain and soundscapes, Victorian places and settings, regions of Britain, bedtime stories and sleep habits, and screen-off listening and devices, with a further section for more guides."
+  },
+  {
+    "q": "Which guide should I read if I only want to hear the rain?",
+    "a": "Read [rain sounds with or without thunder](/guides/rain-sounds-with-or-without-thunder/). Rain on an Exeter Bookshop Window has nine hours of rain only, with no voice. For more about listening to rain, see the rain and soundscapes section."
+  },
+  {
+    "q": "Where can I find help with timers and listening on different devices?",
+    "a": "Open the screen-off listening and devices section. It includes guides to [using a sleep timer](/guides/how-to-use-a-sleep-timer/), listening on a TV, and stopping YouTube autoplay after a sleep story."
+  },
+  {
+    "q": "Is there shorter reading about how these nights are made?",
+    "a": "Yes. The [sleep notes](/notes/) are short pieces about how the rainy Victorian nights are made and how they are meant to be heard: the lamp, the rain, the voice and the timer."
+  }
+];
+const plainText = (text: string) => text.replace(/\[([^\]]+)\]\(\/[^)\s]*\)/g, "$1");
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: guideFaqSource.map((item) => ({
+    "@type": "Question",
+    name: plainText(item.q),
+    acceptedAnswer: { "@type": "Answer", text: plainText(item.a) },
+  })),
+};
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const renderParagraph = (text: string) =>
+  text
+    .split(/(\[[^\]]+\]\(\/[^)\s]*\))/g)
+    .map((part) => {
+      const match = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+      return match ? '<a href="' + escapeHtml(match[2]) + '">' + escapeHtml(match[1]) + "</a>" : escapeHtml(part);
+    })
+    .join("");
+
 ---
 
-<Base title="Guides" documentTitle="Sleep Story Guides: Rain Sounds and Victorian Nights" description={description} jsonLd={[collection, crumbs]}>
+<Base title="Guides" documentTitle="Sleep Story Guides: Rain Sounds and Victorian Nights" description={description} jsonLd={[collection, crumbs, faqLd]}>
   <div class="wrap prose page-intro guides-index" id="guides-top">
     <p class="crumbs"><a href="/">Tonight</a> / Guides</p>
     <p class="eyebrow">Listening</p>
@@ -395,8 +438,13 @@ const collection = {
       </div>
     </div>
 
+    <section aria-labelledby="common-questions-about-choosing-a-guide">
+      <h2 id="common-questions-about-choosing-a-guide">Common questions about choosing a guide</h2>
+      {guideFaqSource.map((item) => <p set:html={renderParagraph(item.q + " " + item.a)} />)}
+    </section>
+
     <p class="gi-foot">
-      Ready to listen? Browse <a href="/nights/">all nights</a>, or find shorter reading on <a href="/notes/">Sleep notes</a>: <a href="/notes/a-lamp-and-the-rain/">A lamp, and the rain</a>, <a href="/notes/why-there-is-no-music/">Why there is no music</a>, <a href="/notes/rain-against-the-windowpane/">Rain against the windowpane</a>, <a href="/notes/how-a-victorian-night-is-written/">How a Victorian night is written</a> and <a href="/notes/the-dark-screen-and-the-timer/">The dark screen and the timer</a>.
+      Ready to listen? Browse <a href="/nights/">all nights</a>, or find shorter reading on <a href="/notes/">Sleep notes</a>: <a href="/notes/a-lamp-and-the-rain/">A lamp, and the rain</a>, <a href="/notes/why-there-is-no-music/">Why there is no music</a>, <a href="/notes/rain-against-the-windowpane/">Rain against the windowpane</a>, <a href="/notes/how-a-victorian-night-is-written/">How a Victorian night is written</a>, <a href="/notes/the-dark-screen-and-the-timer/">The dark screen and the timer</a> and <a href="/notes/rain-sounds-without-thunder-and-sleep-stories-with-no-music/">Rain sounds without thunder and sleep stories with no music</a>.
     </p>
   </div>
 </Base>

@@ -21,11 +21,12 @@ const { guide } = Astro.props;
 /** The night this guide recommends first, offered as a calm "Listen tonight" card near the top. */
 /** Sleep notes that belong with a guide, linked so the notes are reachable from indexed guide pages. */
 const guideNotes: Record<string, string[]> = {
-  "sleep-stories-without-music": ["why-there-is-no-music"],
+  "sleep-stories-without-music": ["why-there-is-no-music", "rain-sounds-without-thunder-and-sleep-stories-with-no-music"],
   "rain-sounds-for-sleep": ["rain-against-the-windowpane", "a-lamp-and-the-rain"],
   "rain-sounds": ["rain-against-the-windowpane", "why-there-is-no-music"],
-  "rain-sounds-with-or-without-thunder": ["rain-against-the-windowpane"],
+  "rain-sounds-with-or-without-thunder": ["rain-against-the-windowpane", "rain-sounds-without-thunder-and-sleep-stories-with-no-music"],
   "sudden-loud-moments-in-a-sleep-story": ["rain-against-the-windowpane"],
+  "sleep-stories-for-waking-in-the-night": ["rain-sounds-without-thunder-and-sleep-stories-with-no-music"],
   "dark-screen-sleep-stories": ["the-dark-screen-and-the-timer"],
   "how-to-use-a-sleep-timer": ["the-dark-screen-and-the-timer"],
   "stop-youtube-autoplay-after-a-sleep-story": ["the-dark-screen-and-the-timer"],
