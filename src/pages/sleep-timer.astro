@@ -9,6 +9,22 @@ const tonightPoster = tonight.slug === "keswick-pencil-works" ? "/images/stills/
 const compilations = episodes.filter((episode) => episode.kind === "compilation" && episode.public !== false);
 const documentTitle = "Free Sleep Timer for Sleep Stories & Rain Sounds";
 const description = "Set a quiet 30, 60 or 90 minute sleep timer for Soft Glow Stories: dim the screen with Lights down and let the rain stop gently after you drift off. A free sleep timer for sleep stories and rain sounds for sleep, with no app to install.";
+const faq: [string, string][] = [
+  ["How do I set a sleep timer for a sleep story on this site?", "Start any night on this page or on its own night page, then choose 30, 60 or 90 minutes beside the player, or Stop when the story ends. The timer loads only after you choose a length."],
+  ["Does the sleep timer fade out the sound?", "Where the browser allows it, the sound eases down gently before the story pauses. On an iPhone, the recording pauses cleanly without a fade and without a sudden chime."],
+  ["Can I stop the story when it ends?", "Yes. Choose Stop when the story ends, and the recording pauses at the end of the night instead of carrying on."],
+  ["Can I set a sleep timer by voice?", "Yes. With Alexa, say “Alexa, set a sleep timer for 1 hour” while the story is playing."],
+  ["Where is the sleep timer in podcast apps?", "Podcast apps have their own timers. The guide on how to use a sleep timer explains where to find them on Apple Podcasts, Spotify and YouTube."],
+];
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -19,7 +35,7 @@ const crumbs = {
 };
 ---
 
-<Base preloadImage={tonightPoster} title="Sleep timer" documentTitle={documentTitle} description={description} jsonLd={[crumbs, { "@context": "https://schema.org", "@type": "WebApplication", name: "Soft Glow Stories Sleep Timer", url: new URL("/sleep-timer/", Astro.site).href, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", isAccessibleForFree: true, description }]}>
+<Base preloadImage={tonightPoster} title="Sleep timer" documentTitle={documentTitle} description={description} jsonLd={[crumbs, faqLd, { "@context": "https://schema.org", "@type": "WebApplication", name: "Soft Glow Stories Sleep Timer", url: new URL("/sleep-timer/", Astro.site).href, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", isAccessibleForFree: true, description }]}>
   <div class="wrap page-intro">
     <p class="crumbs"><a href="/">Tonight</a> / Sleep timer</p>
     <h1>Sleep timer</h1>
@@ -67,6 +83,19 @@ const crumbs = {
     <p>
       Where the browser allows it, the sound eases down gently before pausing. On an iPhone, the recording pauses cleanly without a sudden chime. For more detail on keeping the screen dim and stopping YouTube autoplay, read <a href="/guides/how-to-use-a-sleep-timer/">how to use a sleep timer</a>, <a href="/guides/stop-youtube-autoplay-after-a-sleep-story/">how to stop YouTube autoplay</a>, or the sleep note <a href="/notes/the-dark-screen-and-the-timer/">The dark screen and the timer</a>.
     </p>
+    <section class="prose">
+      <h2>Common questions about the sleep timer</h2>
+      {faq.map(([question, answer], index) => (
+        <>
+          <h3>{question}</h3>
+          {index === 4 ? (
+            <p>Podcast apps have their own timers. The guide on <a href="/guides/how-to-use-a-sleep-timer/">how to use a sleep timer</a> explains where to find them on Apple Podcasts, Spotify and YouTube.</p>
+          ) : (
+            <p>{answer}</p>
+          )}
+        </>
+      ))}
+    </section>
   </div>
 </Base>
 
