@@ -79,7 +79,34 @@ const itemList = allTownNights.length
     }
   : undefined;
 
-const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
+const faq = info?.faq ?? [];
+const faqLd = faq.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faq.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    }
+  : undefined;
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const renderLinks = (text: string) =>
+  text
+    .split(/(\[[^\]]+\]\(\/[^)\s]*\))/g)
+    .map((part) => {
+      const match = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+      return match ? '<a href="' + escapeHtml(match[2]) + '">' + escapeHtml(match[1]) + "</a>" : escapeHtml(part);
+    })
+    .join("");
+const jsonLd = [
+  collection,
+  crumbs,
+  ...(itemList ? [itemList] : []),
+  ...(faqLd ? [faqLd] : []),
+];
 ---
 
 <Base title={town.name} documentTitle={documentTitle} description={description} metaDescription={metaDescription} jsonLd={jsonLd}>
@@ -136,6 +163,14 @@ const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
         </section>
       )
     }
+    {
+      info?.passage && (
+        <section class="prose story reading">
+          <h2>{info.passage.heading}</h2>
+          {info.passage.paragraphs.map((paragraph) => <p set:html={renderLinks(paragraph)} />)}
+        </section>
+      )
+    }
     <nav class="hub-links" aria-label="Other places">
       <a href="/places/">All places</a>
       {otherTowns.map((item) => <a href={"/places/" + item.slug + "/"}>{item.name}</a>)}
@@ -146,6 +181,19 @@ const jsonLd = itemList ? [collection, crumbs, itemList] : [collection, crumbs];
         Every Soft Glow Stories night set in {town.name} is designed to be played with the screen face down: set the volume low so the voice sits gently beside the rain, dim the page with Lights down in the header, or set a 30, 60 or 90 minute <a href="/sleep-timer/">sleep timer</a>. The narration fades after an hour and the rain carries on without music or sudden noises.
       </p>
     </section>
+    {
+      faq.length > 0 && (
+        <section class="prose">
+          <h2>Common questions about {town.name} sleep stories</h2>
+          {faq.map(([question, answer]) => (
+            <>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </>
+          ))}
+        </section>
+      )
+    }
     <p class="voice-note">Listen only when it is safe to fall asleep.</p>
   </div>
 </Base>

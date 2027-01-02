@@ -3,6 +3,10 @@ export type PlaceInfo = {
   region: string;
   intro: string[];
   guides: string[];
+  /** Optional readable passage from the town's story opening. */
+  passage?: { heading: string; paragraphs: string[] };
+  /** Optional visible questions, also emitted as FAQPage schema. */
+  faq?: [string, string][];
 };
 
 export const placeDetails: Record<string, PlaceInfo> = {
@@ -68,6 +72,17 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Our Edinburgh Victorian sleep story stays behind the late letter window after the last post has left, with the rain kept outside the glass and one soft British voice moving at an unhurried pace. There is no music, no thunder, and no plot to follow.",
     ],
     guides: ["scottish-and-northern-sleep-stories", "night-train-sleep-stories", "sleep-stories-without-music"],
+    passage: {
+      heading: "Read the opening of the Edinburgh sleep story",
+      paragraphs: [
+        "The General Post Office has stood on Waterloo Place, at the east end of Princes Street, since the eighteen-sixties. A long pale front of stone looks down toward Waverley, where the night mails leave for the south. Tonight those mails have already gone, and one late letter window is still open in the rain.",
+        "The rest of the opening is on [the late letter window in Edinburgh](/nights/edinburgh-late-letter-window/#story-opening), and the same opening can be read as one of the [stories to read to fall asleep](/guides/calm-bedtime-stories/#the-late-letter-window-in-edinburgh-on-a-rainy-november-night).",
+      ],
+    },
+    faq: [
+      ["Is there an Edinburgh sleep story?", "Yes. A Rainy Night at the Late Letter Window in Edinburgh is set in the General Post Office on Waterloo Place in 1884, after the night mail has gone. It runs for 1 hour 55 minutes, in one soft British voice, with rain outside and no music."],
+      ["When does the voice fade in the Edinburgh night?", "The voice fades after about 1 hour 3 minutes, and the rain on Waterloo Place carries on alone until the end of the recording."],
+    ],
   },
   scarborough: {
     county: "North Yorkshire",
@@ -239,6 +254,17 @@ export const placeDetails: Record<string, PlaceInfo> = {
       "Our Stamford sleep story lingers in a quiet Victorian schoolhouse after the pupils have gone home: neat slates, a warm stove, and steady rain against the tall windows. One soft British voice and no music carry you gently into sleep.",
     ],
     guides: ["midlands-and-lincolnshire-sleep-stories", "village-sleep-stories", "calm-bedtime-stories"],
+    passage: {
+      heading: "Read the opening of the Stamford sleep story",
+      paragraphs: [
+        "In a limestone schoolhouse north of the Welland in Stamford, the stove is still warm, and the rain is falling on the Collyweston slates, and the long room is empty, the last lesson having ended that afternoon.",
+        "The rest of the opening is on [the Stamford schoolhouse night](/nights/stamford-schoolhouse/#story-opening).",
+      ],
+    },
+    faq: [
+      ["Is there a Stamford sleep story?", "Yes. A Rainy Night in the Stamford Schoolhouse is set in an empty limestone schoolhouse on the first evening of the Christmas holiday, with the stove still warm. It runs for 1 hour 30 minutes, in one soft British voice, with rain on the slates and no music."],
+      ["When does the voice fade in the Stamford night?", "The voice fades after about 44 minutes, and the rain carries on alone until the end of the recording."],
+    ],
   },
   wimborne: {
     county: "Dorset",
