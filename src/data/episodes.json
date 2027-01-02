@@ -1,5 +1,72 @@
 [
   {
+    "youtubeId": "TFiMWqCNu0c",
+    "kind": "night",
+    "night": 47,
+    "slug": "stromness-ferry-cottage",
+    "title": "A Rainy Night at a Ferry Cottage in Stromness | Victorian Sleep Story",
+    "seoTitle": "A Rainy Night at a Ferry Cottage in Stromness | Sleep Story",
+    "spotifyUrl": "https://open.spotify.com/show/1PtPXQpX4rpw5nSCNLfUca",
+    "published": "2027-01-02",
+    "publishedAt": "2027-01-02T02:30:14+02:00",
+    "durationSeconds": 7200,
+    "lengthLabel": "2 h",
+    "themes": [
+      "rain",
+      "sea"
+    ],
+    "place": "Stromness",
+    "year": 1890,
+    "summary": "Rain on a low stone ferry cottage above the harbour of Stromness in Orkney, February 1890, one brass oil lamp burning in the small front room facing the pier.",
+    "description": "Orkney, 1890. Stromness, its stone-flagged main street, the harbour pier, Hoy Sound, the island of Hoy, Scapa Flow and Kirkwall are real; Magnus Isbister and the ferry cottage ledger are invented.\n\nSteady rain falling over Hoy Sound and the stone flags of Stromness pier, a wooden rowing ferry tucked beneath its brown canvas tarpaulin, a quiet peat fire banked in the hearth, a closed leather ledger beside a brass oil lamp, and a low Orkney cottage settling into the night. The voice fades at 57:32 and the rain carries on alone to the two-hour mark.",
+    "opening": "Rain on a low stone ferry cottage above the harbour of Stromness in Orkney, February 1890, one brass oil lamp burning in the small front room facing the pier.\n\nTonight in Stromness: steady rain drifting in across Hoy Sound, and the harbour ferryman comes home from the last crossing, hangs his oilskin by the door, trims the brass lamp, and writes the evening's crossings into the cottage ledger before the fire settles.",
+    "settle": "Stromness, 1890. Steady rain drifting in across Hoy Sound to the ferry cottage above the harbour. The harbour ferryman home from the last crossing. Set the phone face down.",
+    "voiceFadesAt": "57:32",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "The Ferry Cottage above Stromness Harbour"
+      },
+      {
+        "at": "10:24",
+        "title": "The Last Crossing from the Pier"
+      },
+      {
+        "at": "19:19",
+        "title": "Hanging the Oilskin by the Door"
+      },
+      {
+        "at": "27:01",
+        "title": "Trimming the Brass Lamp"
+      },
+      {
+        "at": "34:53",
+        "title": "The Cottage Ledger and the Evening Crossings"
+      },
+      {
+        "at": "42:47",
+        "title": "Rain over Hoy Sound"
+      },
+      {
+        "at": "49:09",
+        "title": "A Ferry Cottage Gone to Sleep"
+      },
+      {
+        "at": "57:32",
+        "title": "Rain only, after the voice fades"
+      }
+    ],
+    "id": "n47",
+    "fullNightId": null,
+    "spotifyNote": "show",
+    "public": true,
+    "featured": false,
+    "still": "/images/stills/stromness-ferry-cottage.webp",
+    "keepStill": true,
+    "storyOpening": "Rain drifts in tonight across Hoy Sound to the harbour of Stromness, February rain softening the stone pier, and one brass lamp glowing in the front room of the ferry cottage above the water. Inside, Magnus Isbister hangs his wet oilskin by the door and trims the lamp.\n\nBeyond the small front window, the harbour lies dark and quiet, the last ferry drawn up at the pier with its oars shipped and a tarpaulin pulled over the thwarts. Rain beads on the outer pane and runs in slow threads down the glass, and the harbour lamps lay long amber ribbons across the water toward the low outline of Hoy. Along the narrow main street, the stone flags shine faintly, and every roof sends a soft trickle from its gutter into the lane below. Inside the cottage, the air is dry and warm, smelling of peat smoke, damp wool, and tea under a knitted cosy. The fire settles with a small sigh, and the rain keeps its unhurried rhythm over the harbour.\n\nThe cottage sits on a low shelf of Orkney flagstone half a dozen steps above the harbour wall, angled slightly so its thick gable meets the western weather while its front window looks straight out across the moored boats toward the pier. It is an old house, built of split grey stone from the hillside of Brinkie's Brae behind the town, mortared deep and whitewashed on the inside until the walls have the soft, rounded look of linen folded many times. Nothing inside is hurried or grand. The ceiling beams are low and dark with seventy winters of peat smoke, hung with a coil of spare hemp line on one wooden peg and a folded woollen plaid on another. The floor is laid with wide flagstones worn smooth around the hearth and covered beside the table with a braided rag rug made from old sea-serge and flannel.",
+    "metaDescription": "A rainy night at a ferry cottage in Stromness, Orkney: a Victorian sleep story in which ferryman Magnus Isbister comes home from the last crossing. A calm Stromness sleep story of 2 hours for bedtime and falling asleep, with rain at the window and no music."
+  },
+  {
     "youtubeId": "8PbKnRVF_-0",
     "kind": "night",
     "night": 45,

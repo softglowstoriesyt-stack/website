@@ -61,6 +61,7 @@ LOCAL_SLUG = {
     "short-durham-christmas": ROOT / "scripts/assets/durham-bakehouse-dry.jpg",
     "haworth-snowed-in": ROOT / "scripts/assets/haworth-snowed-in-dry.jpg",
     "short-haworth-snow": ROOT / "scripts/assets/haworth-snowed-in-dry.jpg",
+    "stromness-ferry-cottage": ROOT / "scripts/assets/stromness-ferry-cottage-B-mmfix.jpg",
 }
 
 
